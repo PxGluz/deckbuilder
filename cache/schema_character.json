@@ -1,0 +1,5370 @@
+{
+ "key": "character",
+ "path": "C:\\Users\\BaddD\\Downloads\\Template_Character_New_V1.2.psd",
+ "size": [
+  1800,
+  2514
+ ],
+ "layers": [
+  {
+   "name": "Card/Picture",
+   "path": "/Card/Picture",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    0,
+    0,
+    1800,
+    2514
+   ],
+   "children": [
+    {
+     "name": "Base",
+     "path": "/Card/Picture/Base",
+     "kind": "pixel",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      1800,
+      2514
+     ]
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Rarity Borders",
+   "path": "/Rarity Borders",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    0,
+    0,
+    1800,
+    2514
+   ],
+   "children": [
+    {
+     "name": "Regular",
+     "path": "/Rarity Borders/Regular",
+     "kind": "pixel",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      1800,
+      2514
+     ]
+    },
+    {
+     "name": "SR",
+     "path": "/Rarity Borders/SR",
+     "kind": "pixel",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      1800,
+      2514
+     ]
+    },
+    {
+     "name": "SEC",
+     "path": "/Rarity Borders/SEC",
+     "kind": "pixel",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      1800,
+      2514
+     ]
+    },
+    {
+     "name": "PRB02",
+     "path": "/Rarity Borders/PRB02",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "PRB02",
+       "path": "/Rarity Borders/PRB02/PRB02",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        1800,
+        2514
+       ]
+      },
+      {
+       "name": "Curves 1",
+       "path": "/Rarity Borders/PRB02/Curves 1",
+       "kind": "curves",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Prizing Border",
+     "path": "/Rarity Borders/Prizing Border",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Silver Border Counterless",
+       "path": "/Rarity Borders/Prizing Border/Silver Border Counterless",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        1803,
+        2514
+       ]
+      },
+      {
+       "name": "Silver Border",
+       "path": "/Rarity Borders/Prizing Border/Silver Border",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        1803,
+        2514
+       ]
+      },
+      {
+       "name": "Gold Overlay",
+       "path": "/Rarity Borders/Prizing Border/Gold Overlay",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        -4,
+        -4,
+        1807,
+        2518
+       ]
+      },
+      {
+       "name": "Long Type Section",
+       "path": "/Rarity Borders/Prizing Border/Long Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        417,
+        2322,
+        1387,
+        2414
+       ]
+      },
+      {
+       "name": "Silver Hexagon",
+       "path": "/Rarity Borders/Prizing Border/Silver Hexagon",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        44,
+        2278,
+        227,
+        2482
+       ]
+      },
+      {
+       "name": "Color Group",
+       "path": "/Rarity Borders/Prizing Border/Color Group",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Silver Yellow",
+         "path": "/Rarity Borders/Prizing Border/Color Group/Silver Yellow",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          283,
+          2364
+         ]
+        },
+        {
+         "name": "Silver Black",
+         "path": "/Rarity Borders/Prizing Border/Color Group/Silver Black",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          283,
+          2422
+         ]
+        },
+        {
+         "name": "Silver Purple",
+         "path": "/Rarity Borders/Prizing Border/Color Group/Silver Purple",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          283,
+          2468
+         ]
+        },
+        {
+         "name": "Silver Blue",
+         "path": "/Rarity Borders/Prizing Border/Color Group/Silver Blue",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          283,
+          2463
+         ]
+        },
+        {
+         "name": "Silver Green",
+         "path": "/Rarity Borders/Prizing Border/Color Group/Silver Green",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          283,
+          2422
+         ]
+        },
+        {
+         "name": "Silver Red",
+         "path": "/Rarity Borders/Prizing Border/Color Group/Silver Red",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          283,
+          2369
+         ]
+        }
+       ],
+       "radio": true
+      }
+     ],
+     "radio": false
+    }
+   ],
+   "radio": true
+  },
+  {
+   "name": "Outer Text",
+   "path": "/Outer Text",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    1744,
+    218,
+    1769,
+    2431
+   ],
+   "children": [
+    {
+     "name": "Copyright",
+     "path": "/Outer Text/Copyright",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      1745,
+      1715,
+      1769,
+      2431
+     ],
+     "children": [
+      {
+       "name": "©EO/S   ©E.O./S., T.A.",
+       "path": "/Outer Text/Copyright/©EO/S   ©E.O./S., T.A.",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1745,
+        2128,
+        1769,
+        2431
+       ],
+       "text": "©EO/S   ©E.O./S., T.A.",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "Roboto-Regular",
+         "MyriadPro-Regular"
+        ],
+        "size": 29.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 15.0,
+        "justify": 0,
+        "origin": [
+         1742.92,
+         2431.68
+        ]
+       }
+      },
+      {
+       "name": "BANDAI MADE IN JAPAN",
+       "path": "/Outer Text/Copyright/BANDAI MADE IN JAPAN",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1746,
+        1715,
+        1765,
+        2068
+       ],
+       "text": "bandai made in japan",
+       "editable": false,
+       "type": {
+        "fonts": [
+         "Roboto-Regular",
+         "MyriadPro-Regular"
+        ],
+        "size": 29.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 15.0,
+        "justify": 0,
+        "origin": [
+         1742.92,
+         2070.68
+        ]
+       }
+      },
+      {
+       "name": "EN",
+       "path": "/Outer Text/Copyright/EN",
+       "kind": "type",
+       "visible": false,
+       "bbox": [
+        1746,
+        1649,
+        1765,
+        1684
+       ],
+       "text": "EN",
+       "editable": false,
+       "type": {
+        "fonts": [
+         "Roboto-Regular",
+         "MyriadPro-Regular"
+        ],
+        "size": 29.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 15.0,
+        "justify": 0,
+        "origin": [
+         1742.92,
+         1686.68
+        ]
+       }
+      },
+      {
+       "name": "JP",
+       "path": "/Outer Text/Copyright/JP",
+       "kind": "type",
+       "visible": false,
+       "bbox": [
+        1746,
+        1650,
+        1765,
+        1686
+       ],
+       "text": "JP",
+       "editable": false,
+       "type": {
+        "fonts": [
+         "Roboto-Regular",
+         "MyriadPro-Regular"
+        ],
+        "size": 29.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 15.0,
+        "justify": 0,
+        "origin": [
+         1742.92,
+         1686.68
+        ]
+       }
+      },
+      {
+       "name": "NOT FOR SALE",
+       "path": "/Outer Text/Copyright/NOT FOR SALE",
+       "kind": "type",
+       "visible": false,
+       "bbox": [
+        1745,
+        1433,
+        1765,
+        1643
+       ],
+       "text": "NOT FOR SALE",
+       "editable": false,
+       "type": {
+        "fonts": [
+         "Roboto-Regular",
+         "MyriadPro-Regular"
+        ],
+        "size": 29.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 15.0,
+        "justify": 0,
+        "origin": [
+         1742.92,
+         1645.68
+        ]
+       }
+      },
+      {
+       "name": "Creator Credit",
+       "path": "/Outer Text/Copyright/Creator Credit",
+       "kind": "type",
+       "visible": false,
+       "bbox": [
+        1743,
+        1380,
+        1769,
+        1643
+       ],
+       "text": "EDITED BY [NAME]",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "Roboto-Regular",
+         "MyriadPro-Regular"
+        ],
+        "size": 29.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 15.0,
+        "justify": 0,
+        "origin": [
+         1742.92,
+         1645.68
+        ]
+       }
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Artist Name",
+     "path": "/Outer Text/Artist Name",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      1744,
+      218,
+      1765,
+      299
+     ],
+     "text": "Name",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Regular",
+       "MyriadPro-Regular"
+      ],
+      "size": 29.17,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": 40.0,
+      "justify": 1,
+      "origin": [
+       1742.92,
+       763.55
+      ]
+     }
+    },
+    {
+     "name": "Artist+Pen",
+     "path": "/Outer Text/Artist+Pen",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Artist Name copy",
+       "path": "/Outer Text/Artist+Pen/Artist Name copy",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1744,
+        275,
+        1765,
+        356
+       ],
+       "text": "Name",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "Roboto-Regular",
+         "MyriadPro-Regular"
+        ],
+        "size": 29.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 40.0,
+        "justify": 1,
+        "origin": [
+         1742.92,
+         820.55
+        ]
+       }
+      },
+      {
+       "name": "Pen Symbol",
+       "path": "/Outer Text/Artist+Pen/Pen Symbol",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1741,
+        218,
+        1768,
+        263
+       ]
+      }
+     ],
+     "radio": false
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Attribute",
+   "path": "/Attribute",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    1565,
+    28,
+    1746,
+    194
+   ],
+   "children": [
+    {
+     "name": "Original",
+     "path": "/Attribute/Original",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      1565,
+      28,
+      1746,
+      194
+     ],
+     "children": [
+      {
+       "name": "Strike (OG)",
+       "path": "/Attribute/Original/Strike (OG)",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1565,
+        28,
+        1746,
+        194
+       ]
+      },
+      {
+       "name": "Slash (OG)",
+       "path": "/Attribute/Original/Slash (OG)",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1564,
+        29,
+        1749,
+        192
+       ]
+      },
+      {
+       "name": "Special (OG)",
+       "path": "/Attribute/Original/Special (OG)",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1567,
+        30,
+        1745,
+        191
+       ]
+      },
+      {
+       "name": "Wisdom (OG)",
+       "path": "/Attribute/Original/Wisdom (OG)",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1565,
+        29,
+        1749,
+        194
+       ]
+      },
+      {
+       "name": "Ranged (OG)",
+       "path": "/Attribute/Original/Ranged (OG)",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1565,
+        30,
+        1749,
+        194
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "Digital",
+     "path": "/Attribute/Digital",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Strike",
+       "path": "/Attribute/Digital/Strike",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1559,
+        4,
+        1752,
+        199
+       ]
+      },
+      {
+       "name": "Slash",
+       "path": "/Attribute/Digital/Slash",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        0,
+        1752,
+        199
+       ]
+      },
+      {
+       "name": "Special",
+       "path": "/Attribute/Digital/Special",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        8,
+        1752,
+        199
+       ]
+      },
+      {
+       "name": "Wisdom",
+       "path": "/Attribute/Digital/Wisdom",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        9,
+        1752,
+        199
+       ]
+      },
+      {
+       "name": "Ranged",
+       "path": "/Attribute/Digital/Ranged",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        0,
+        1752,
+        199
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "Dual Attributes",
+     "path": "/Attribute/Dual Attributes",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Strike/Special",
+       "path": "/Attribute/Dual Attributes/Strike/Special",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1555,
+        18,
+        1766,
+        190
+       ]
+      },
+      {
+       "name": "Strike/Wisdom",
+       "path": "/Attribute/Dual Attributes/Strike/Wisdom",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1555,
+        19,
+        1766,
+        193
+       ]
+      },
+      {
+       "name": "Slash/Strike",
+       "path": "/Attribute/Dual Attributes/Slash/Strike",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1555,
+        30,
+        1766,
+        189
+       ]
+      },
+      {
+       "name": "Slash/Special",
+       "path": "/Attribute/Dual Attributes/Slash/Special",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1553,
+        27,
+        1769,
+        191
+       ]
+      },
+      {
+       "name": "Slash/Wisdom",
+       "path": "/Attribute/Dual Attributes/Slash/Wisdom",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1555,
+        17,
+        1764,
+        189
+       ]
+      }
+     ],
+     "radio": true
+    }
+   ],
+   "radio": true
+  },
+  {
+   "name": "Colored Frames",
+   "path": "/Colored Frames",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    42,
+    42,
+    1724,
+    2486
+   ],
+   "children": [
+    {
+     "name": "Yellow",
+     "path": "/Colored Frames/Yellow",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Foil Frame",
+       "path": "/Colored Frames/Yellow/Foil Frame",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Foil",
+         "path": "/Colored Frames/Yellow/Foil Frame/SP Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          283,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless Foil",
+         "path": "/Colored Frames/Yellow/Foil Frame/Counterless Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        },
+        {
+         "name": "Standard Foil",
+         "path": "/Colored Frames/Yellow/Foil Frame/Standard Foil",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Normal Frame",
+       "path": "/Colored Frames/Yellow/Normal Frame",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP",
+         "path": "/Colored Frames/Yellow/Normal Frame/SP",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          41,
+          40,
+          283,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless",
+         "path": "/Colored Frames/Yellow/Normal Frame/Counterless",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          41,
+          40,
+          1724,
+          2486
+         ]
+        },
+        {
+         "name": "Standard",
+         "path": "/Colored Frames/Yellow/Normal Frame/Standard",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          41,
+          40,
+          1724,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Short Type Section",
+       "path": "/Colored Frames/Yellow/Short Type Section",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        550,
+        2323,
+        1259,
+        2426
+       ]
+      },
+      {
+       "name": "Long Type Section",
+       "path": "/Colored Frames/Yellow/Long Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        399,
+        2326,
+        1383,
+        2421
+       ]
+      },
+      {
+       "name": "Yellow SP Type Section",
+       "path": "/Colored Frames/Yellow/Yellow SP Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        277,
+        2140,
+        1523,
+        2369
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Black",
+     "path": "/Colored Frames/Black",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Foil Frame",
+       "path": "/Colored Frames/Black/Foil Frame",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Foil",
+         "path": "/Colored Frames/Black/Foil Frame/SP Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          284,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless Foil",
+         "path": "/Colored Frames/Black/Foil Frame/Counterless Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        },
+        {
+         "name": "Standard Foil",
+         "path": "/Colored Frames/Black/Foil Frame/Standard Foil",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Normal Frame",
+       "path": "/Colored Frames/Black/Normal Frame",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP",
+         "path": "/Colored Frames/Black/Normal Frame/SP",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          286,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless",
+         "path": "/Colored Frames/Black/Normal Frame/Counterless",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        },
+        {
+         "name": "Standard",
+         "path": "/Colored Frames/Black/Normal Frame/Standard",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Short Type Section",
+       "path": "/Colored Frames/Black/Short Type Section",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        547,
+        2317,
+        1254,
+        2422
+       ]
+      },
+      {
+       "name": "Long Type Section",
+       "path": "/Colored Frames/Black/Long Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        410,
+        2318,
+        1393,
+        2427
+       ]
+      },
+      {
+       "name": "Black SP Type Section",
+       "path": "/Colored Frames/Black/Black SP Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        277,
+        2140,
+        1523,
+        2369
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Purple",
+     "path": "/Colored Frames/Purple",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Foil Frame",
+       "path": "/Colored Frames/Purple/Foil Frame",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Foil",
+         "path": "/Colored Frames/Purple/Foil Frame/SP Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          297,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless Foiled",
+         "path": "/Colored Frames/Purple/Foil Frame/Counterless Foiled",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        },
+        {
+         "name": "Standard Foiled",
+         "path": "/Colored Frames/Purple/Foil Frame/Standard Foiled",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Normal Frame",
+       "path": "/Colored Frames/Purple/Normal Frame",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP",
+         "path": "/Colored Frames/Purple/Normal Frame/SP",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          284,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless",
+         "path": "/Colored Frames/Purple/Normal Frame/Counterless",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        },
+        {
+         "name": "Standard",
+         "path": "/Colored Frames/Purple/Normal Frame/Standard",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Short Type Section",
+       "path": "/Colored Frames/Purple/Short Type Section",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        543,
+        2324,
+        1252,
+        2421
+       ]
+      },
+      {
+       "name": "Long Type Section",
+       "path": "/Colored Frames/Purple/Long Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        412,
+        2324,
+        1388,
+        2428
+       ]
+      },
+      {
+       "name": "Purple SP Type Section",
+       "path": "/Colored Frames/Purple/Purple SP Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        277,
+        2140,
+        1523,
+        2369
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Blue",
+     "path": "/Colored Frames/Blue",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Foil Frame",
+       "path": "/Colored Frames/Blue/Foil Frame",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Foil",
+         "path": "/Colored Frames/Blue/Foil Frame/SP Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          283,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless Foil",
+         "path": "/Colored Frames/Blue/Foil Frame/Counterless Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        },
+        {
+         "name": "Standard Foil",
+         "path": "/Colored Frames/Blue/Foil Frame/Standard Foil",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Normal Frame",
+       "path": "/Colored Frames/Blue/Normal Frame",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP",
+         "path": "/Colored Frames/Blue/Normal Frame/SP",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          299,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless",
+         "path": "/Colored Frames/Blue/Normal Frame/Counterless",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1722,
+          2486
+         ]
+        },
+        {
+         "name": "Standard",
+         "path": "/Colored Frames/Blue/Normal Frame/Standard",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1722,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Long Type Section",
+       "path": "/Colored Frames/Blue/Long Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        412,
+        2323,
+        1394,
+        2422
+       ]
+      },
+      {
+       "name": "Short Type Section",
+       "path": "/Colored Frames/Blue/Short Type Section",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        541,
+        2322,
+        1253,
+        2416
+       ]
+      },
+      {
+       "name": "Blue SP Type Section",
+       "path": "/Colored Frames/Blue/Blue SP Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        277,
+        2140,
+        1523,
+        2369
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Green",
+     "path": "/Colored Frames/Green",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Foil Frame",
+       "path": "/Colored Frames/Green/Foil Frame",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Foil",
+         "path": "/Colored Frames/Green/Foil Frame/SP Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          43,
+          43,
+          282,
+          283
+         ]
+        },
+        {
+         "name": "Counterless Foil",
+         "path": "/Colored Frames/Green/Foil Frame/Counterless Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        },
+        {
+         "name": "Standard Foil",
+         "path": "/Colored Frames/Green/Foil Frame/Standard Foil",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Normal Frame",
+       "path": "/Colored Frames/Green/Normal Frame",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP",
+         "path": "/Colored Frames/Green/Normal Frame/SP",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          283,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless",
+         "path": "/Colored Frames/Green/Normal Frame/Counterless",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1725,
+          2486
+         ]
+        },
+        {
+         "name": "Standard",
+         "path": "/Colored Frames/Green/Normal Frame/Standard",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1725,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Short Type Section",
+       "path": "/Colored Frames/Green/Short Type Section",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        526,
+        2314,
+        1252,
+        2422
+       ]
+      },
+      {
+       "name": "Long Type Section",
+       "path": "/Colored Frames/Green/Long Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        412,
+        2322,
+        1386,
+        2421
+       ]
+      },
+      {
+       "name": "Green SP Type Section",
+       "path": "/Colored Frames/Green/Green SP Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        277,
+        2140,
+        1523,
+        2369
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Red",
+     "path": "/Colored Frames/Red",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      42,
+      42,
+      1724,
+      2486
+     ],
+     "children": [
+      {
+       "name": "Foil Frame",
+       "path": "/Colored Frames/Red/Foil Frame",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Foil",
+         "path": "/Colored Frames/Red/Foil Frame/SP Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          41,
+          42,
+          284,
+          2485
+         ]
+        },
+        {
+         "name": "Counterless Foil",
+         "path": "/Colored Frames/Red/Foil Frame/Counterless Foil",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          41,
+          42,
+          1725,
+          2485
+         ]
+        },
+        {
+         "name": "Standard Foil",
+         "path": "/Colored Frames/Red/Foil Frame/Standard Foil",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          41,
+          42,
+          1725,
+          2485
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Normal Frame",
+       "path": "/Colored Frames/Red/Normal Frame",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        42,
+        42,
+        1724,
+        2486
+       ],
+       "children": [
+        {
+         "name": "SP",
+         "path": "/Colored Frames/Red/Normal Frame/SP",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          283,
+          2486
+         ]
+        },
+        {
+         "name": "Counterless",
+         "path": "/Colored Frames/Red/Normal Frame/Counterless",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        },
+        {
+         "name": "Standard",
+         "path": "/Colored Frames/Red/Normal Frame/Standard",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          42,
+          42,
+          1724,
+          2486
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Short Type Section",
+       "path": "/Colored Frames/Red/Short Type Section",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        550,
+        2325,
+        1250,
+        2424
+       ]
+      },
+      {
+       "name": "Long Type Section",
+       "path": "/Colored Frames/Red/Long Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        412,
+        2321,
+        1400,
+        2422
+       ]
+      },
+      {
+       "name": "Red SP Type Section",
+       "path": "/Colored Frames/Red/Red SP Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        277,
+        2140,
+        1523,
+        2369
+       ]
+      }
+     ],
+     "radio": false
+    }
+   ],
+   "radio": true
+  },
+  {
+   "name": "Big Trigger",
+   "path": "/Big Trigger",
+   "kind": "group",
+   "visible": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "name": "Big Trigger Border",
+     "path": "/Big Trigger/Big Trigger Border",
+     "kind": "pixel",
+     "visible": true,
+     "bbox": [
+      117,
+      1889,
+      1689,
+      2066
+     ]
+    },
+    {
+     "name": "Trigger Effect ",
+     "path": "/Big Trigger/Trigger Effect ",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      359,
+      1915,
+      726,
+      1971
+     ],
+     "text": "               Trigger Effect.",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 58.33,
+      "color": [
+       255,
+       255,
+       255
+      ],
+      "tracking": 0.0,
+      "justify": 0,
+      "origin": [
+       142.0,
+       1915.38
+      ]
+     }
+    },
+    {
+     "name": "Trigger",
+     "path": "/Big Trigger/Trigger",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      137,
+      1918,
+      296,
+      1964
+     ],
+     "text": "Trigger",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 50.0,
+      "color": [
+       25,
+       12,
+       7
+      ],
+      "tracking": 0.0,
+      "justify": 0,
+      "origin": [
+       136.0,
+       1953.71
+      ]
+     }
+    },
+    {
+     "name": "Big Trigger Text Box",
+     "path": "/Big Trigger/Big Trigger Text Box",
+     "kind": "shape",
+     "visible": false,
+     "bbox": [
+      115,
+      1529,
+      1689,
+      1874
+     ]
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Small Trigger",
+   "path": "/Small Trigger",
+   "kind": "group",
+   "visible": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "name": "Small Trigger Border",
+     "path": "/Small Trigger/Small Trigger Border",
+     "kind": "pixel",
+     "visible": true,
+     "bbox": [
+      117,
+      1973,
+      1689,
+      2066
+     ]
+    },
+    {
+     "name": "Trigger Effect",
+     "path": "/Small Trigger/Trigger Effect",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      354,
+      1999,
+      721,
+      2055
+     ],
+     "text": "Trigger Effect.",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 58.33,
+      "color": [
+       255,
+       255,
+       255
+      ],
+      "tracking": 0.0,
+      "justify": 0,
+      "origin": [
+       353.06,
+       2043.13
+      ]
+     }
+    },
+    {
+     "name": "Trigger",
+     "path": "/Small Trigger/Trigger",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      137,
+      2002,
+      296,
+      2048
+     ],
+     "text": "Trigger",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 50.0,
+      "color": [
+       25,
+       12,
+       7
+      ],
+      "tracking": 0.0,
+      "justify": 0,
+      "origin": [
+       136.0,
+       2037.71
+      ]
+     }
+    },
+    {
+     "name": "Small Trigger Text Box",
+     "path": "/Small Trigger/Small Trigger Text Box",
+     "kind": "shape",
+     "visible": false,
+     "bbox": [
+      115,
+      1529,
+      1689,
+      1956
+     ]
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Effect Text",
+   "path": "/Effect Text",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    115,
+    1529,
+    1689,
+    2071
+   ],
+   "children": [
+    {
+     "name": "Normal Text Box",
+     "path": "/Effect Text/Normal Text Box",
+     "kind": "shape",
+     "visible": true,
+     "bbox": [
+      115,
+      1529,
+      1689,
+      2071
+     ]
+    },
+    {
+     "name": "Keyword Placeholders",
+     "path": "/Effect Text/Keyword Placeholders",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      137,
+      1579,
+      351,
+      2050
+     ],
+     "children": [
+      {
+       "name": "Keyword Placeholder 6",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 6",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1994,
+        351,
+        2050
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 5",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 5",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1911,
+        351,
+        1967
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 4",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 4",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1828,
+        351,
+        1884
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 3",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 3",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1745,
+        351,
+        1801
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 2",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 2",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1662,
+        351,
+        1718
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 1",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 1",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1579,
+        351,
+        1635
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Effect Text",
+     "path": "/Effect Text/Effect Text",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      373,
+      1584,
+      662,
+      1629
+     ],
+     "text": "                Effect Text.",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 58.33,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": 0.0,
+      "justify": 0,
+      "origin": [
+       137.0,
+       1584.54
+      ]
+     }
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Labels",
+   "path": "/Labels",
+   "kind": "group",
+   "visible": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "name": "WINNER (Right)",
+     "path": "/Labels/WINNER (Right)",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "yellow",
+       "path": "/Labels/WINNER (Right)/yellow",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        836,
+        1391,
+        1664,
+        1558
+       ]
+      },
+      {
+       "name": "black",
+       "path": "/Labels/WINNER (Right)/black",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        836,
+        1391,
+        1664,
+        1557
+       ]
+      },
+      {
+       "name": "purple",
+       "path": "/Labels/WINNER (Right)/purple",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        836,
+        1391,
+        1664,
+        1558
+       ]
+      },
+      {
+       "name": "blue",
+       "path": "/Labels/WINNER (Right)/blue",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        836,
+        1391,
+        1664,
+        1558
+       ]
+      },
+      {
+       "name": "green",
+       "path": "/Labels/WINNER (Right)/green",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        837,
+        1391,
+        1664,
+        1557
+       ]
+      },
+      {
+       "name": "red",
+       "path": "/Labels/WINNER (Right)/red",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        836,
+        1391,
+        1664,
+        1558
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "WINNER (Left)",
+     "path": "/Labels/WINNER (Left)",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "yellow",
+       "path": "/Labels/WINNER (Left)/yellow",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        154,
+        1391,
+        982,
+        1558
+       ]
+      },
+      {
+       "name": "black",
+       "path": "/Labels/WINNER (Left)/black",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        154,
+        1391,
+        982,
+        1557
+       ]
+      },
+      {
+       "name": "purple",
+       "path": "/Labels/WINNER (Left)/purple",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        154,
+        1391,
+        982,
+        1558
+       ]
+      },
+      {
+       "name": "blue",
+       "path": "/Labels/WINNER (Left)/blue",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        154,
+        1391,
+        982,
+        1558
+       ]
+      },
+      {
+       "name": "green",
+       "path": "/Labels/WINNER (Left)/green",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        155,
+        1391,
+        982,
+        1557
+       ]
+      },
+      {
+       "name": "red",
+       "path": "/Labels/WINNER (Left)/red",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        154,
+        1391,
+        982,
+        1558
+       ]
+      }
+     ],
+     "radio": true
+    }
+   ],
+   "radio": true
+  },
+  {
+   "name": "Characteristics",
+   "path": "/Characteristics",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    83,
+    65,
+    1698,
+    2422
+   ],
+   "children": [
+    {
+     "name": "Card Number/Rarity",
+     "path": "/Characteristics/Card Number/Rarity",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      1389,
+      2349,
+      1698,
+      2422
+     ],
+     "children": [
+      {
+       "name": "TR",
+       "path": "/Characteristics/Card Number/Rarity/TR",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "TR Container 2",
+         "path": "/Characteristics/Card Number/Rarity/TR/TR Container 2",
+         "kind": "shape",
+         "visible": false,
+         "bbox": [
+          1387,
+          2343,
+          1442,
+          2376
+         ]
+        },
+        {
+         "name": "TR 2",
+         "path": "/Characteristics/Card Number/Rarity/TR/TR 2",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1400,
+          2350,
+          1430,
+          2370
+         ],
+         "text": "TR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1414.67,
+           2370.0
+          ]
+         }
+        },
+        {
+         "name": "TR Container 1",
+         "path": "/Characteristics/Card Number/Rarity/TR/TR Container 1",
+         "kind": "shape",
+         "visible": true,
+         "bbox": [
+          1328,
+          2382,
+          1383,
+          2414
+         ]
+        },
+        {
+         "name": "TR 1",
+         "path": "/Characteristics/Card Number/Rarity/TR/TR 1",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1341,
+          2388,
+          1371,
+          2408
+         ],
+         "text": "TR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1355.67,
+           2408.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "SP",
+       "path": "/Characteristics/Card Number/Rarity/SP",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Container 2",
+         "path": "/Characteristics/Card Number/Rarity/SP/SP Container 2",
+         "kind": "shape",
+         "visible": false,
+         "bbox": [
+          1387,
+          2343,
+          1442,
+          2376
+         ]
+        },
+        {
+         "name": "SP 2",
+         "path": "/Characteristics/Card Number/Rarity/SP/SP 2",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1400,
+          2350,
+          1429,
+          2370
+         ],
+         "text": "SP",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1414.67,
+           2370.0
+          ]
+         }
+        },
+        {
+         "name": "SP Container 1",
+         "path": "/Characteristics/Card Number/Rarity/SP/SP Container 1",
+         "kind": "shape",
+         "visible": true,
+         "bbox": [
+          1328,
+          2382,
+          1383,
+          2414
+         ]
+        },
+        {
+         "name": "SP 1",
+         "path": "/Characteristics/Card Number/Rarity/SP/SP 1",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1341,
+          2388,
+          1370,
+          2408
+         ],
+         "text": "SP",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1355.67,
+           2408.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Devil Fruit Container",
+       "path": "/Characteristics/Card Number/Rarity/Devil Fruit Container",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1639,
+        2349,
+        1698,
+        2422
+       ]
+      },
+      {
+       "name": "Block Number",
+       "path": "/Characteristics/Card Number/Rarity/Block Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1655,
+        2378,
+        1677,
+        2411
+       ],
+       "text": "4",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 58.33,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 0.0,
+        "justify": 2,
+        "origin": [
+         1651.96,
+         2367.5
+        ]
+       }
+      },
+      {
+       "name": "Alt Star White",
+       "path": "/Characteristics/Card Number/Rarity/Alt Star White",
+       "kind": "shape",
+       "visible": false,
+       "bbox": [
+        1582,
+        2343,
+        1622,
+        2381
+       ]
+      },
+      {
+       "name": "Rarity Container",
+       "path": "/Characteristics/Card Number/Rarity/Rarity Container",
+       "kind": "shape",
+       "visible": true,
+       "bbox": [
+        1575,
+        2382,
+        1628,
+        2414
+       ]
+      },
+      {
+       "name": "Rarities",
+       "path": "/Characteristics/Card Number/Rarity/Rarities",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        1594,
+        2387,
+        1610,
+        2409
+       ],
+       "children": [
+        {
+         "name": "P",
+         "path": "/Characteristics/Card Number/Rarity/Rarities/P",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1594,
+          2387,
+          1609,
+          2408
+         ],
+         "text": "P",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Black",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1601.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "SEC",
+         "path": "/Characteristics/Card Number/Rarity/Rarities/SEC",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1579,
+          2387,
+          1625,
+          2410
+         ],
+         "text": "SEC",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 37.5,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1601.67,
+           2409.0
+          ]
+         }
+        },
+        {
+         "name": "SR",
+         "path": "/Characteristics/Card Number/Rarity/Rarities/SR",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1586,
+          2387,
+          1616,
+          2408
+         ],
+         "text": "SR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1600.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "R",
+         "path": "/Characteristics/Card Number/Rarity/Rarities/R",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1596,
+          2387,
+          1610,
+          2408
+         ],
+         "text": "R",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1602.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "UC",
+         "path": "/Characteristics/Card Number/Rarity/Rarities/UC",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1587,
+          2387,
+          1618,
+          2409
+         ],
+         "text": "UC",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1601.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "C",
+         "path": "/Characteristics/Card Number/Rarity/Rarities/C",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1594,
+          2387,
+          1610,
+          2409
+         ],
+         "text": "C",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Black",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1601.67,
+           2408.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Card Number",
+       "path": "/Characteristics/Card Number/Rarity/Card Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1389,
+        2381,
+        1567,
+        2414
+       ],
+       "text": "OP00-000",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 54.17,
+        "color": [
+         255,
+         255,
+         255
+        ],
+        "tracking": -10.0,
+        "justify": 1,
+        "origin": [
+         1569.85,
+         2413.3
+        ]
+       }
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Card Number/Rarity (PRB)",
+     "path": "/Characteristics/Card Number/Rarity (PRB)",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "TR",
+       "path": "/Characteristics/Card Number/Rarity (PRB)/TR",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "TR Container 2",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/TR/TR Container 2",
+         "kind": "shape",
+         "visible": false,
+         "bbox": [
+          1387,
+          2343,
+          1442,
+          2376
+         ]
+        },
+        {
+         "name": "TR 2",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/TR/TR 2",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1400,
+          2350,
+          1430,
+          2370
+         ],
+         "text": "TR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1414.67,
+           2370.0
+          ]
+         }
+        },
+        {
+         "name": "TR Container 1",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/TR/TR Container 1",
+         "kind": "shape",
+         "visible": true,
+         "bbox": [
+          1328,
+          2382,
+          1383,
+          2414
+         ]
+        },
+        {
+         "name": "TR 1",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/TR/TR 1",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1341,
+          2388,
+          1371,
+          2408
+         ],
+         "text": "TR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1355.67,
+           2408.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "SP",
+       "path": "/Characteristics/Card Number/Rarity (PRB)/SP",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Container 2",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/SP/SP Container 2",
+         "kind": "shape",
+         "visible": false,
+         "bbox": [
+          1387,
+          2343,
+          1442,
+          2376
+         ]
+        },
+        {
+         "name": "SP 2",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/SP/SP 2",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1400,
+          2350,
+          1429,
+          2370
+         ],
+         "text": "SP",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1414.67,
+           2370.0
+          ]
+         }
+        },
+        {
+         "name": "SP Container 1",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/SP/SP Container 1",
+         "kind": "shape",
+         "visible": true,
+         "bbox": [
+          1328,
+          2382,
+          1383,
+          2414
+         ]
+        },
+        {
+         "name": "SP 1",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/SP/SP 1",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1341,
+          2388,
+          1370,
+          2408
+         ],
+         "text": "SP",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1355.67,
+           2408.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Devil Fruit Container",
+       "path": "/Characteristics/Card Number/Rarity (PRB)/Devil Fruit Container",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1639,
+        2299,
+        1698,
+        2372
+       ]
+      },
+      {
+       "name": "Block Number",
+       "path": "/Characteristics/Card Number/Rarity (PRB)/Block Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1655,
+        2328,
+        1677,
+        2361
+       ],
+       "text": "4",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 58.33,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 0.0,
+        "justify": 2,
+        "origin": [
+         1651.96,
+         2317.5
+        ]
+       }
+      },
+      {
+       "name": "Alt rarity",
+       "path": "/Characteristics/Card Number/Rarity (PRB)/Alt rarity",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Devil Fruit Container copy",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/Alt rarity/Devil Fruit Container copy",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          1639,
+          2266,
+          1698,
+          2339
+         ]
+        },
+        {
+         "name": "Block Number copy",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/Alt rarity/Block Number copy",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1655,
+          2295,
+          1677,
+          2328
+         ],
+         "text": "4",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 58.33,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1651.96,
+           2284.5
+          ]
+         }
+        },
+        {
+         "name": "Alt Star White",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/Alt rarity/Alt Star White",
+         "kind": "shape",
+         "visible": true,
+         "bbox": [
+          1645,
+          2340,
+          1684,
+          2378
+         ]
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Rarity Container",
+       "path": "/Characteristics/Card Number/Rarity (PRB)/Rarity Container",
+       "kind": "shape",
+       "visible": true,
+       "bbox": [
+        1638,
+        2381,
+        1691,
+        2413
+       ]
+      },
+      {
+       "name": "Rarities",
+       "path": "/Characteristics/Card Number/Rarity (PRB)/Rarities",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "P",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/Rarities/P",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1657,
+          2386,
+          1672,
+          2407
+         ],
+         "text": "P",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Black",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1664.67,
+           2407.0
+          ]
+         }
+        },
+        {
+         "name": "SEC",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/Rarities/SEC",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1642,
+          2386,
+          1688,
+          2409
+         ],
+         "text": "SEC",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 37.5,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1664.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "SR",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/Rarities/SR",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1649,
+          2386,
+          1679,
+          2407
+         ],
+         "text": "SR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1663.67,
+           2407.0
+          ]
+         }
+        },
+        {
+         "name": "R",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/Rarities/R",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1659,
+          2386,
+          1673,
+          2407
+         ],
+         "text": "R",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1665.67,
+           2407.0
+          ]
+         }
+        },
+        {
+         "name": "UC",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/Rarities/UC",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1650,
+          2386,
+          1681,
+          2408
+         ],
+         "text": "UC",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1664.67,
+           2407.0
+          ]
+         }
+        },
+        {
+         "name": "C",
+         "path": "/Characteristics/Card Number/Rarity (PRB)/Rarities/C",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1657,
+          2386,
+          1673,
+          2408
+         ],
+         "text": "C",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Black",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1664.67,
+           2407.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Card Number",
+       "path": "/Characteristics/Card Number/Rarity (PRB)/Card Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1428,
+        2381,
+        1629,
+        2414
+       ],
+       "text": "PRB00-000",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 54.17,
+        "color": [
+         255,
+         255,
+         255
+        ],
+        "tracking": -10.0,
+        "justify": 1,
+        "origin": [
+         1631.85,
+         2413.3
+        ]
+       }
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Counter",
+     "path": "/Characteristics/Counter",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      83,
+      900,
+      151,
+      1409
+     ],
+     "children": [
+      {
+       "name": "Counter Digital",
+       "path": "/Characteristics/Counter/Counter Digital",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Counter  +2000",
+         "path": "/Characteristics/Counter/Counter Digital/Counter  +2000",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          89,
+          911,
+          139,
+          1351
+         ],
+         "text": "Counter  +2000",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 95.83,
+          "color": [
+           255,
+           255,
+           255
+          ],
+          "tracking": -30.0,
+          "justify": 0,
+          "origin": [
+           95.16,
+           1352.08
+          ]
+         }
+        },
+        {
+         "name": "Counter  +1000",
+         "path": "/Characteristics/Counter/Counter Digital/Counter  +1000",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          89,
+          911,
+          139,
+          1351
+         ],
+         "text": "Counter  +1000",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 95.83,
+          "color": [
+           255,
+           255,
+           255
+          ],
+          "tracking": -30.0,
+          "justify": 0,
+          "origin": [
+           95.16,
+           1352.08
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Counter Symbol",
+       "path": "/Characteristics/Counter/Counter Symbol",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        83,
+        1362,
+        151,
+        1409
+       ]
+      },
+      {
+       "name": "Counter +2000",
+       "path": "/Characteristics/Counter/Counter +2000",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        83,
+        900,
+        142,
+        1352
+       ]
+      },
+      {
+       "name": "Counter +1000",
+       "path": "/Characteristics/Counter/Counter +1000",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        83,
+        900,
+        142,
+        1352
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Cost",
+     "path": "/Characteristics/Cost",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      115,
+      90,
+      187,
+      230
+     ],
+     "children": [
+      {
+       "name": "10",
+       "path": "/Characteristics/Cost/10",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        72,
+        91,
+        256,
+        235
+       ]
+      },
+      {
+       "name": "9",
+       "path": "/Characteristics/Cost/9",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        105,
+        90,
+        224,
+        236
+       ]
+      },
+      {
+       "name": "8",
+       "path": "/Characteristics/Cost/8",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        105,
+        91,
+        224,
+        235
+       ]
+      },
+      {
+       "name": "7",
+       "path": "/Characteristics/Cost/7",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        108,
+        93,
+        221,
+        232
+       ]
+      },
+      {
+       "name": "6",
+       "path": "/Characteristics/Cost/6",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        92,
+        223,
+        234
+       ]
+      },
+      {
+       "name": "5",
+       "path": "/Characteristics/Cost/5",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        92,
+        222,
+        234
+       ]
+      },
+      {
+       "name": "4",
+       "path": "/Characteristics/Cost/4",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        100,
+        91,
+        221,
+        229
+       ]
+      },
+      {
+       "name": "3",
+       "path": "/Characteristics/Cost/3",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        108,
+        89,
+        221,
+        231
+       ]
+      },
+      {
+       "name": "2",
+       "path": "/Characteristics/Cost/2",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        91,
+        221,
+        229
+       ]
+      },
+      {
+       "name": "1",
+       "path": "/Characteristics/Cost/1",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        115,
+        90,
+        187,
+        230
+       ]
+      },
+      {
+       "name": "0",
+       "path": "/Characteristics/Cost/0",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        92,
+        223,
+        234
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "Type",
+     "path": "/Characteristics/Type",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      842,
+      2353,
+      958,
+      2401
+     ],
+     "text": "Type",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Regular",
+       "MyriadPro-Regular"
+      ],
+      "size": 52.08,
+      "color": [
+       255,
+       255,
+       255
+      ],
+      "tracking": -20.0,
+      "justify": 2,
+      "origin": [
+       900.63,
+       2389.5
+      ]
+     }
+    },
+    {
+     "name": "Name",
+     "path": "/Characteristics/Name",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      743,
+      2213,
+      1053,
+      2294
+     ],
+     "text": "Name",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 112.5,
+      "color": [
+       255,
+       255,
+       255
+      ],
+      "tracking": -20.0,
+      "justify": 2,
+      "origin": [
+       102.0,
+       2208.14
+      ]
+     }
+    },
+    {
+     "name": "CHARCTER Logo",
+     "path": "/Characteristics/CHARCTER Logo",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      725,
+      2113,
+      1068,
+      2155
+     ],
+     "text": "character",
+     "editable": false,
+     "type": {
+      "fonts": [
+       "EurostileCondensedBQ-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 56.25,
+      "color": [
+       255,
+       255,
+       255
+      ],
+      "tracking": 490.0,
+      "justify": 2,
+      "origin": [
+       427.59,
+       2113.38
+      ]
+     }
+    },
+    {
+     "name": "Power",
+     "path": "/Characteristics/Power",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      1209,
+      65,
+      1544,
+      180
+     ],
+     "text": "X000",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 100.0,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -60.0,
+      "justify": 1,
+      "origin": [
+       988.88,
+       74.85
+      ]
+     }
+    },
+    {
+     "name": "Power (5 Digits)",
+     "path": "/Characteristics/Power (5 Digits)",
+     "kind": "type",
+     "visible": false,
+     "bbox": [
+      1183,
+      65,
+      1545,
+      180
+     ],
+     "text": "10000",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 100.0,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -60.0,
+      "justify": 1,
+      "origin": [
+       1161.88,
+       74.85
+      ]
+     }
+    },
+    {
+     "name": "Power (Zero)",
+     "path": "/Characteristics/Power (Zero)",
+     "kind": "type",
+     "visible": false,
+     "bbox": [
+      1342,
+      65,
+      1418,
+      180
+     ],
+     "text": "0",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 100.0,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -60.0,
+      "justify": 2,
+      "origin": [
+       1323.38,
+       74.85
+      ]
+     }
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Characteristics (For Yellow)",
+   "path": "/Characteristics (For Yellow)",
+   "kind": "group",
+   "visible": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "name": "Card Number/Rarity",
+     "path": "/Characteristics (For Yellow)/Card Number/Rarity",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "TR",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity/TR",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "TR Long Type",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/TR/TR Long Type",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          1389,
+          2345,
+          1440,
+          2375
+         ]
+        },
+        {
+         "name": "TR Regular",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/TR/TR Regular",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          1330,
+          2383,
+          1381,
+          2413
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "SP",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity/SP",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Long Type",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/SP/SP Long Type",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          1389,
+          2345,
+          1440,
+          2375
+         ]
+        },
+        {
+         "name": "SP Regular",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/SP/SP Regular",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          1330,
+          2383,
+          1381,
+          2413
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Devil Fruit Container",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity/Devil Fruit Container",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1639,
+        2349,
+        1698,
+        2422
+       ]
+      },
+      {
+       "name": "Block Number",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity/Block Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1655,
+        2378,
+        1677,
+        2411
+       ],
+       "text": "4",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 58.33,
+        "color": [
+         255,
+         255,
+         255
+        ],
+        "tracking": 0.0,
+        "justify": 2,
+        "origin": [
+         1651.96,
+         2367.5
+        ]
+       }
+      },
+      {
+       "name": "Alt Star White",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity/Alt Star White",
+       "kind": "shape",
+       "visible": false,
+       "bbox": [
+        1582,
+        2343,
+        1622,
+        2381
+       ]
+      },
+      {
+       "name": "Rarity Container",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity/Rarity Container",
+       "kind": "shape",
+       "visible": true,
+       "bbox": [
+        1575,
+        2382,
+        1628,
+        2414
+       ]
+      },
+      {
+       "name": "Rarities",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity/Rarities",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "P",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/Rarities/P",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1594,
+          2387,
+          1609,
+          2408
+         ],
+         "text": "P",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Black",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1601.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "SEC",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/Rarities/SEC",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1579,
+          2387,
+          1625,
+          2410
+         ],
+         "text": "SEC",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 37.5,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1601.67,
+           2409.0
+          ]
+         }
+        },
+        {
+         "name": "SR",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/Rarities/SR",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1586,
+          2387,
+          1616,
+          2408
+         ],
+         "text": "SR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1600.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "R",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/Rarities/R",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1596,
+          2387,
+          1610,
+          2408
+         ],
+         "text": "R",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1602.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "UC",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/Rarities/UC",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1587,
+          2387,
+          1618,
+          2409
+         ],
+         "text": "UC",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1601.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "C",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity/Rarities/C",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1594,
+          2387,
+          1610,
+          2409
+         ],
+         "text": "C",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Black",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1601.67,
+           2408.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Card Number",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity/Card Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1389,
+        2381,
+        1567,
+        2414
+       ],
+       "text": "OP00-000",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 54.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": -10.0,
+        "justify": 1,
+        "origin": [
+         1569.85,
+         2413.3
+        ]
+       }
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Card Number/Rarity (PRB)",
+     "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "TR",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/TR",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "TR Container 2",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/TR/TR Container 2",
+         "kind": "shape",
+         "visible": false,
+         "bbox": [
+          1387,
+          2343,
+          1442,
+          2376
+         ]
+        },
+        {
+         "name": "TR 2",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/TR/TR 2",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1400,
+          2350,
+          1430,
+          2370
+         ],
+         "text": "TR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1414.67,
+           2370.0
+          ]
+         }
+        },
+        {
+         "name": "TR Container 1",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/TR/TR Container 1",
+         "kind": "shape",
+         "visible": true,
+         "bbox": [
+          1328,
+          2382,
+          1383,
+          2414
+         ]
+        },
+        {
+         "name": "TR 1",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/TR/TR 1",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1341,
+          2388,
+          1371,
+          2408
+         ],
+         "text": "TR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1355.67,
+           2408.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "SP",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/SP",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "SP Container 2",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/SP/SP Container 2",
+         "kind": "shape",
+         "visible": false,
+         "bbox": [
+          1387,
+          2343,
+          1442,
+          2376
+         ]
+        },
+        {
+         "name": "SP 2",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/SP/SP 2",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1400,
+          2350,
+          1429,
+          2370
+         ],
+         "text": "SP",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1414.67,
+           2370.0
+          ]
+         }
+        },
+        {
+         "name": "SP Container 1",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/SP/SP Container 1",
+         "kind": "shape",
+         "visible": true,
+         "bbox": [
+          1328,
+          2382,
+          1383,
+          2414
+         ]
+        },
+        {
+         "name": "SP 1",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/SP/SP 1",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1341,
+          2388,
+          1370,
+          2408
+         ],
+         "text": "SP",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 35.42,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1355.67,
+           2408.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Devil Fruit Container",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Devil Fruit Container",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1639,
+        2299,
+        1698,
+        2372
+       ]
+      },
+      {
+       "name": "Block Number",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Block Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1655,
+        2328,
+        1677,
+        2361
+       ],
+       "text": "4",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 58.33,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 0.0,
+        "justify": 2,
+        "origin": [
+         1651.96,
+         2317.5
+        ]
+       }
+      },
+      {
+       "name": "Alt rarity",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Alt rarity",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Devil Fruit Container copy",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Alt rarity/Devil Fruit Container copy",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          1639,
+          2266,
+          1698,
+          2339
+         ]
+        },
+        {
+         "name": "Block Number copy",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Alt rarity/Block Number copy",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1655,
+          2295,
+          1677,
+          2328
+         ],
+         "text": "4",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 58.33,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1651.96,
+           2284.5
+          ]
+         }
+        },
+        {
+         "name": "Alt Star White",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Alt rarity/Alt Star White",
+         "kind": "shape",
+         "visible": true,
+         "bbox": [
+          1645,
+          2340,
+          1684,
+          2378
+         ]
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Rarity Container",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Rarity Container",
+       "kind": "shape",
+       "visible": true,
+       "bbox": [
+        1638,
+        2381,
+        1691,
+        2413
+       ]
+      },
+      {
+       "name": "Rarities",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Rarities",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "P",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Rarities/P",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1657,
+          2386,
+          1672,
+          2407
+         ],
+         "text": "P",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Black",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1664.67,
+           2407.0
+          ]
+         }
+        },
+        {
+         "name": "SEC",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Rarities/SEC",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1642,
+          2386,
+          1688,
+          2409
+         ],
+         "text": "SEC",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 37.5,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1664.67,
+           2408.0
+          ]
+         }
+        },
+        {
+         "name": "SR",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Rarities/SR",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1649,
+          2386,
+          1679,
+          2407
+         ],
+         "text": "SR",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1663.67,
+           2407.0
+          ]
+         }
+        },
+        {
+         "name": "R",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Rarities/R",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1659,
+          2386,
+          1673,
+          2407
+         ],
+         "text": "R",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1665.67,
+           2407.0
+          ]
+         }
+        },
+        {
+         "name": "UC",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Rarities/UC",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1650,
+          2386,
+          1681,
+          2408
+         ],
+         "text": "UC",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Bold",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": -50.0,
+          "justify": 2,
+          "origin": [
+           1664.67,
+           2407.0
+          ]
+         }
+        },
+        {
+         "name": "C",
+         "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Rarities/C",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1657,
+          2386,
+          1673,
+          2408
+         ],
+         "text": "C",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "RobotoCondensed-Black",
+           "MyriadPro-Regular"
+          ],
+          "size": 36.25,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 0.0,
+          "justify": 2,
+          "origin": [
+           1664.67,
+           2407.0
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Card Number",
+       "path": "/Characteristics (For Yellow)/Card Number/Rarity (PRB)/Card Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1428,
+        2381,
+        1629,
+        2414
+       ],
+       "text": "PRB00-000",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 54.17,
+        "color": [
+         255,
+         255,
+         255
+        ],
+        "tracking": -10.0,
+        "justify": 1,
+        "origin": [
+         1631.85,
+         2413.3
+        ]
+       }
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Counter",
+     "path": "/Characteristics (For Yellow)/Counter",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Counter Digital",
+       "path": "/Characteristics (For Yellow)/Counter/Counter Digital",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Counter  +2000",
+         "path": "/Characteristics (For Yellow)/Counter/Counter Digital/Counter  +2000",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          89,
+          911,
+          139,
+          1351
+         ],
+         "text": "Counter  +2000",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 95.83,
+          "color": [
+           255,
+           255,
+           255
+          ],
+          "tracking": -30.0,
+          "justify": 0,
+          "origin": [
+           95.16,
+           1352.08
+          ]
+         }
+        },
+        {
+         "name": "Counter  +1000",
+         "path": "/Characteristics (For Yellow)/Counter/Counter Digital/Counter  +1000",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          89,
+          911,
+          139,
+          1351
+         ],
+         "text": "Counter  +1000",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 95.83,
+          "color": [
+           255,
+           255,
+           255
+          ],
+          "tracking": -30.0,
+          "justify": 0,
+          "origin": [
+           95.16,
+           1352.08
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Counter Symbol",
+       "path": "/Characteristics (For Yellow)/Counter/Counter Symbol",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        83,
+        1362,
+        151,
+        1409
+       ]
+      },
+      {
+       "name": "Counter +2000",
+       "path": "/Characteristics (For Yellow)/Counter/Counter +2000",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        83,
+        900,
+        142,
+        1352
+       ]
+      },
+      {
+       "name": "Counter +1000",
+       "path": "/Characteristics (For Yellow)/Counter/Counter +1000",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        83,
+        900,
+        142,
+        1352
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Cost",
+     "path": "/Characteristics (For Yellow)/Cost",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "10",
+       "path": "/Characteristics (For Yellow)/Cost/10",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        78,
+        95,
+        244,
+        233
+       ]
+      },
+      {
+       "name": "9",
+       "path": "/Characteristics (For Yellow)/Cost/9",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        90,
+        216,
+        233
+       ]
+      },
+      {
+       "name": "8",
+       "path": "/Characteristics (For Yellow)/Cost/8",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        95,
+        217,
+        233
+       ]
+      },
+      {
+       "name": "7",
+       "path": "/Characteristics (For Yellow)/Cost/7",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        96,
+        214,
+        233
+       ]
+      },
+      {
+       "name": "6",
+       "path": "/Characteristics (For Yellow)/Cost/6",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        105,
+        91,
+        214,
+        233
+       ]
+      },
+      {
+       "name": "5",
+       "path": "/Characteristics (For Yellow)/Cost/5",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        92,
+        213,
+        233
+       ]
+      },
+      {
+       "name": "4",
+       "path": "/Characteristics (For Yellow)/Cost/4",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        102,
+        95,
+        217,
+        233
+       ]
+      },
+      {
+       "name": "3",
+       "path": "/Characteristics (For Yellow)/Cost/3",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        95,
+        212,
+        233
+       ]
+      },
+      {
+       "name": "2",
+       "path": "/Characteristics (For Yellow)/Cost/2",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        106,
+        95,
+        213,
+        233
+       ]
+      },
+      {
+       "name": "1",
+       "path": "/Characteristics (For Yellow)/Cost/1",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        113,
+        95,
+        188,
+        233
+       ]
+      },
+      {
+       "name": "0",
+       "path": "/Characteristics (For Yellow)/Cost/0",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        98,
+        95,
+        222,
+        233
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "Type",
+     "path": "/Characteristics (For Yellow)/Type",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      842,
+      2353,
+      958,
+      2401
+     ],
+     "text": "Type",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Regular",
+       "MyriadPro-Regular"
+      ],
+      "size": 52.08,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -20.0,
+      "justify": 2,
+      "origin": [
+       900.63,
+       2389.5
+      ]
+     }
+    },
+    {
+     "name": "Name",
+     "path": "/Characteristics (For Yellow)/Name",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      743,
+      2213,
+      1053,
+      2294
+     ],
+     "text": "Name",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 112.5,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -20.0,
+      "justify": 2,
+      "origin": [
+       102.0,
+       2208.14
+      ]
+     }
+    },
+    {
+     "name": "CHARCTER Logo",
+     "path": "/Characteristics (For Yellow)/CHARCTER Logo",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      725,
+      2113,
+      1068,
+      2155
+     ],
+     "text": "character",
+     "editable": false,
+     "type": {
+      "fonts": [
+       "EurostileCondensedBQ-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 56.25,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": 490.0,
+      "justify": 2,
+      "origin": [
+       427.59,
+       2113.38
+      ]
+     }
+    },
+    {
+     "name": "Power",
+     "path": "/Characteristics (For Yellow)/Power",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      1209,
+      65,
+      1544,
+      180
+     ],
+     "text": "X000",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 100.0,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -60.0,
+      "justify": 1,
+      "origin": [
+       988.88,
+       74.85
+      ]
+     }
+    },
+    {
+     "name": "Power Zero",
+     "path": "/Characteristics (For Yellow)/Power Zero",
+     "kind": "type",
+     "visible": false,
+     "bbox": [
+      1342,
+      65,
+      1418,
+      180
+     ],
+     "text": "0",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 100.0,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -60.0,
+      "justify": 2,
+      "origin": [
+       1323.38,
+       74.85
+      ]
+     }
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "FAQ Page",
+   "path": "/FAQ Page",
+   "kind": "pixel",
+   "visible": false,
+   "bbox": [
+    0,
+    0,
+    1800,
+    2514
+   ]
+  }
+ ]
+}

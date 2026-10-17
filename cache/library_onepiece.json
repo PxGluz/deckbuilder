@@ -1,0 +1,1155 @@
+{
+ "series": {
+  "569001": {
+   "label": "STARTER DECK -Straw Hat Crew- [ST-01]",
+   "fetched": "2026-10-07T21:47:52+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0,
+   "sets": [
+    "ST01"
+   ],
+   "meta": 17
+  },
+  "569302": {
+   "label": "PREMIUM BOOSTER -ONE PIECE CARD THE BEST vol.2- [PRB-02]",
+   "fetched": "2026-10-07T21:03:52+00:00",
+   "cards": 316,
+   "new": 316,
+   "failed": 0,
+   "sets": [
+    "EB01",
+    "EB02",
+    "OP01",
+    "OP02",
+    "OP03",
+    "OP04",
+    "OP05",
+    "OP06",
+    "OP07",
+    "OP08",
+    "OP09",
+    "OP10",
+    "P",
+    "PRB02",
+    "ST01",
+    "ST02",
+    "ST06",
+    "ST10",
+    "ST12",
+    "ST13",
+    "ST14",
+    "ST15",
+    "ST16",
+    "ST17",
+    "ST18",
+    "ST19",
+    "ST20",
+    "ST21"
+   ],
+   "meta": 316
+  },
+  "569301": {
+   "label": "PREMIUM BOOSTER -ONE PIECE CARD THE BEST- [PRB-01]",
+   "fetched": "2026-10-07T21:07:07+00:00",
+   "cards": 319,
+   "new": 319,
+   "failed": 0,
+   "sets": [
+    "EB01",
+    "OP01",
+    "OP02",
+    "OP03",
+    "OP04",
+    "OP05",
+    "OP06",
+    "P",
+    "PRB01",
+    "ST01",
+    "ST02",
+    "ST03",
+    "ST04",
+    "ST06",
+    "ST07",
+    "ST09",
+    "ST10",
+    "ST12"
+   ],
+   "meta": 319
+  },
+  "569203": {
+   "label": "EXTRA BOOSTER -ONE PIECE HEROINES EDITION- [EB-03]",
+   "fetched": "2026-10-07T21:08:14+00:00",
+   "cards": 90,
+   "new": 90,
+   "failed": 0,
+   "sets": [
+    "EB03"
+   ],
+   "meta": 90
+  },
+  "569202": {
+   "label": "EXTRA BOOSTER -Anime 25th Collection- [EB-02]",
+   "fetched": "2026-10-07T21:09:20+00:00",
+   "cards": 105,
+   "new": 105,
+   "failed": 0,
+   "sets": [
+    "EB01",
+    "EB02",
+    "OP05",
+    "OP06",
+    "OP07",
+    "OP08"
+   ],
+   "meta": 105
+  },
+  "569201": {
+   "label": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]",
+   "fetched": "2026-10-07T21:10:10+00:00",
+   "cards": 80,
+   "new": 80,
+   "failed": 0,
+   "sets": [
+    "EB01"
+   ],
+   "meta": 80
+  },
+  "569117": {
+   "label": "BOOSTER PACK -THE WORLD’S STRONGEST WARRIORS- [OP-17]",
+   "fetched": "2026-10-07T21:12:04+00:00",
+   "cards": 169,
+   "new": 169,
+   "failed": 0,
+   "sets": [
+    "EB04",
+    "OP12",
+    "OP13",
+    "OP14",
+    "OP16",
+    "OP17",
+    "P",
+    "ST27",
+    "ST31",
+    "ST32"
+   ],
+   "meta": 169
+  },
+  "569116": {
+   "label": "BOOSTER PACK -THE TIME OF BATTLE- [OP-16]",
+   "fetched": "2026-10-07T21:13:43+00:00",
+   "cards": 155,
+   "new": 155,
+   "failed": 0,
+   "sets": [
+    "EB04",
+    "OP10",
+    "OP11",
+    "OP14",
+    "OP16",
+    "ST15"
+   ],
+   "meta": 155
+  },
+  "569115": {
+   "label": "BOOSTER PACK -ADVENTURE ON KAMI’S ISLAND- [OP15-EB04]",
+   "fetched": "2026-10-07T21:15:49+00:00",
+   "cards": 196,
+   "new": 196,
+   "failed": 0,
+   "sets": [
+    "EB02",
+    "EB04",
+    "OP11",
+    "OP12",
+    "OP13",
+    "OP15",
+    "P",
+    "PRB02",
+    "ST26"
+   ],
+   "meta": 196
+  },
+  "569114": {
+   "label": "BOOSTER PACK -THE AZURE SEA’S SEVEN- [OP14-EB04]",
+   "fetched": "2026-10-07T21:17:56+00:00",
+   "cards": 199,
+   "new": 199,
+   "failed": 0,
+   "sets": [
+    "EB01",
+    "EB04",
+    "OP06",
+    "OP07",
+    "OP09",
+    "OP10",
+    "OP12",
+    "OP14",
+    "PRB02"
+   ],
+   "meta": 199
+  },
+  "569113": {
+   "label": "BOOSTER PACK -CARRYING ON HIS WILL- [OP-13]",
+   "fetched": "2026-10-07T21:19:47+00:00",
+   "cards": 175,
+   "new": 175,
+   "failed": 0,
+   "sets": [
+    "EB02",
+    "OP07",
+    "OP09",
+    "OP10",
+    "OP11",
+    "OP13"
+   ],
+   "meta": 175
+  },
+  "569112": {
+   "label": "BOOSTER PACK -LEGACY OF THE MASTER- [OP-12]",
+   "fetched": "2026-10-07T21:21:27+00:00",
+   "cards": 155,
+   "new": 155,
+   "failed": 0,
+   "sets": [
+    "OP06",
+    "OP09",
+    "OP10",
+    "OP12",
+    "ST13",
+    "ST18"
+   ],
+   "meta": 155
+  },
+  "569111": {
+   "label": "BOOSTER PACK -A FIST OF DIVINE SPEED- [OP-11]",
+   "fetched": "2026-10-07T21:23:07+00:00",
+   "cards": 156,
+   "new": 156,
+   "failed": 0,
+   "sets": [
+    "EB01",
+    "OP05",
+    "OP06",
+    "OP07",
+    "OP09",
+    "OP11",
+    "ST16",
+    "ST18"
+   ],
+   "meta": 156
+  },
+  "569110": {
+   "label": "BOOSTER PACK -ROYAL BLOOD- [OP-10]",
+   "fetched": "2026-10-07T21:24:40+00:00",
+   "cards": 151,
+   "new": 151,
+   "failed": 0,
+   "sets": [
+    "EB01",
+    "OP07",
+    "OP08",
+    "OP10",
+    "ST12",
+    "ST14",
+    "ST15",
+    "ST18"
+   ],
+   "meta": 151
+  },
+  "569109": {
+   "label": "BOOSTER PACK -EMPERORS IN THE NEW WORLD- [OP-09]",
+   "fetched": "2026-10-07T21:26:22+00:00",
+   "cards": 159,
+   "new": 159,
+   "failed": 0,
+   "sets": [
+    "OP04",
+    "OP05",
+    "OP07",
+    "OP08",
+    "OP09",
+    "ST18"
+   ],
+   "meta": 159
+  },
+  "569108": {
+   "label": "BOOSTER PACK -TWO LEGENDS- [OP-08]",
+   "fetched": "2026-10-07T21:28:04+00:00",
+   "cards": 151,
+   "new": 151,
+   "failed": 0,
+   "sets": [
+    "OP02",
+    "OP03",
+    "OP07",
+    "OP08",
+    "ST02",
+    "ST03",
+    "ST04",
+    "ST06"
+   ],
+   "meta": 151
+  },
+  "569107": {
+   "label": "BOOSTER PACK -500 YEARS IN THE FUTURE- [OP-07]",
+   "fetched": "2026-10-07T21:29:39+00:00",
+   "cards": 151,
+   "new": 151,
+   "failed": 0,
+   "sets": [
+    "OP01",
+    "OP03",
+    "OP05",
+    "OP06",
+    "OP07",
+    "ST10"
+   ],
+   "meta": 151
+  },
+  "569106": {
+   "label": "BOOSTER PACK -WINGS OF THE CAPTAIN- [OP-06]",
+   "fetched": "2026-10-07T21:31:16+00:00",
+   "cards": 151,
+   "new": 151,
+   "failed": 0,
+   "sets": [
+    "OP03",
+    "OP04",
+    "OP05",
+    "OP06",
+    "ST01"
+   ],
+   "meta": 151
+  },
+  "569105": {
+   "label": "BOOSTER PACK -AWAKENING OF THE NEW ERA- [OP-05]",
+   "fetched": "2026-10-07T21:32:54+00:00",
+   "cards": 154,
+   "new": 154,
+   "failed": 0,
+   "sets": [
+    "OP01",
+    "OP02",
+    "OP03",
+    "OP04",
+    "OP05",
+    "ST01"
+   ],
+   "meta": 154
+  },
+  "569104": {
+   "label": "BOOSTER PACK -KINGDOMS OF INTRIGUE- [OP-04]",
+   "fetched": "2026-10-07T21:34:28+00:00",
+   "cards": 149,
+   "new": 149,
+   "failed": 0,
+   "sets": [
+    "OP01",
+    "OP02",
+    "OP04"
+   ],
+   "meta": 149
+  },
+  "569103": {
+   "label": "BOOSTER PACK -PILLARS OF STRENGTH- [OP-03]",
+   "fetched": "2026-10-07T21:36:10+00:00",
+   "cards": 154,
+   "new": 154,
+   "failed": 0,
+   "sets": [
+    "OP01",
+    "OP03",
+    "ST01",
+    "ST03",
+    "ST04"
+   ],
+   "meta": 154
+  },
+  "569102": {
+   "label": "BOOSTER PACK -PARAMOUNT WAR- [OP-02]",
+   "fetched": "2026-10-07T21:38:28+00:00",
+   "cards": 154,
+   "new": 154,
+   "failed": 0,
+   "sets": [
+    "OP02"
+   ],
+   "meta": 154
+  },
+  "569101": {
+   "label": "BOOSTER PACK -ROMANCE DAWN- [OP-01]",
+   "fetched": "2026-10-07T21:40:02+00:00",
+   "cards": 154,
+   "new": 154,
+   "failed": 0,
+   "sets": [
+    "OP01"
+   ],
+   "meta": 154
+  },
+  "569036": {
+   "label": "STARTER DECK -YELLOW Eustass\"Captain\"Kid- [ST-36]",
+   "fetched": "2026-10-07T21:40:14+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP10",
+    "OP12",
+    "OP13",
+    "P",
+    "ST36"
+   ],
+   "meta": 15
+  },
+  "569035": {
+   "label": "STARTER DECK -RED/BLACK Sabo- [ST-35]",
+   "fetched": "2026-10-07T21:40:26+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP12",
+    "OP13",
+    "P",
+    "ST35"
+   ],
+   "meta": 15
+  },
+  "569034": {
+   "label": "STARTER DECK -PURPLE Charlotte Katakuri- [ST-34]",
+   "fetched": "2026-10-07T21:40:37+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "EB03",
+    "OP11",
+    "P",
+    "ST34"
+   ],
+   "meta": 15
+  },
+  "569033": {
+   "label": "STARTER DECK -BLUE Kuzan- [ST-33]",
+   "fetched": "2026-10-07T21:40:48+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "EB04",
+    "OP12",
+    "ST33"
+   ],
+   "meta": 15
+  },
+  "569032": {
+   "label": "STARTER DECK -GREEN Roronoa Zoro- [ST-32]",
+   "fetched": "2026-10-07T21:41:00+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP10",
+    "OP12",
+    "OP15",
+    "ST24",
+    "ST32"
+   ],
+   "meta": 15
+  },
+  "569031": {
+   "label": "STARTER DECK -RED Monkey.D.Luffy- [ST-31]",
+   "fetched": "2026-10-07T21:41:11+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP01",
+    "OP04",
+    "OP11",
+    "OP13",
+    "OP14",
+    "P",
+    "ST21",
+    "ST23",
+    "ST31"
+   ],
+   "meta": 15
+  },
+  "569030": {
+   "label": "STARTER DECK EX -Luffy & Ace- [ST-30]",
+   "fetched": "2026-10-07T21:41:36+00:00",
+   "cards": 34,
+   "new": 34,
+   "failed": 0,
+   "sets": [
+    "ST30"
+   ],
+   "meta": 34
+  },
+  "569029": {
+   "label": "STARTER DECK -Egghead- [ST-29]",
+   "fetched": "2026-10-07T21:41:57+00:00",
+   "cards": 31,
+   "new": 31,
+   "failed": 0,
+   "sets": [
+    "ST29"
+   ],
+   "meta": 31
+  },
+  "569028": {
+   "label": "STARTER DECK -GREEN/YELLOW Yamato- [ST-28]",
+   "fetched": "2026-10-07T21:42:08+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP06",
+    "OP07",
+    "OP09",
+    "ST13",
+    "ST28"
+   ],
+   "meta": 15
+  },
+  "569027": {
+   "label": "STARTER DECK -BLACK Marshall.D.Teach- [ST-27]",
+   "fetched": "2026-10-07T21:42:19+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP09",
+    "OP10",
+    "ST27"
+   ],
+   "meta": 15
+  },
+  "569026": {
+   "label": "STARTER DECK -PURPLE/BLACK Monkey.D.Luffy- [ST-26]",
+   "fetched": "2026-10-07T21:42:30+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP05",
+    "OP09",
+    "ST14",
+    "ST26"
+   ],
+   "meta": 15
+  },
+  "569025": {
+   "label": "STARTER DECK -BLUE Buggy- [ST-25]",
+   "fetched": "2026-10-07T21:42:41+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP09",
+    "P",
+    "ST25"
+   ],
+   "meta": 15
+  },
+  "569024": {
+   "label": "STARTER DECK -GREEN Jewelry Bonney- [ST-24]",
+   "fetched": "2026-10-07T21:42:52+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "EB01",
+    "OP07",
+    "ST24"
+   ],
+   "meta": 15
+  },
+  "569023": {
+   "label": "STARTER DECK -RED Shanks- [ST-23]",
+   "fetched": "2026-10-07T21:43:03+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP09",
+    "ST23"
+   ],
+   "meta": 15
+  },
+  "569022": {
+   "label": "STARTER DECK -Ace & Newgate- [ST-22]",
+   "fetched": "2026-10-07T21:43:24+00:00",
+   "cards": 31,
+   "new": 31,
+   "failed": 0,
+   "sets": [
+    "ST22"
+   ],
+   "meta": 31
+  },
+  "569021": {
+   "label": "STARTER DECK EX -GEAR5- [ST-21]",
+   "fetched": "2026-10-07T21:43:45+00:00",
+   "cards": 32,
+   "new": 32,
+   "failed": 0,
+   "sets": [
+    "ST21"
+   ],
+   "meta": 32
+  },
+  "569020": {
+   "label": "STARTER DECK -Yellow Charlotte Katakuri- [ST-20]",
+   "fetched": "2026-10-07T21:43:56+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP03",
+    "ST07",
+    "ST20"
+   ],
+   "meta": 15
+  },
+  "569019": {
+   "label": "STARTER DECK -Black Smoker- [ST-19]",
+   "fetched": "2026-10-07T21:44:07+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP02",
+    "OP03",
+    "ST19"
+   ],
+   "meta": 15
+  },
+  "569018": {
+   "label": "STARTER DECK -Purple Monkey.D.Luffy- [ST-18]",
+   "fetched": "2026-10-07T21:44:18+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP05",
+    "P",
+    "ST18"
+   ],
+   "meta": 15
+  },
+  "569017": {
+   "label": "STARTER DECK -Blue Donquixote Doflamingo- [ST-17]",
+   "fetched": "2026-10-07T21:44:29+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP01",
+    "OP02",
+    "P",
+    "ST03",
+    "ST17"
+   ],
+   "meta": 15
+  },
+  "569016": {
+   "label": "STARTER DECK -Green Uta- [ST-16]",
+   "fetched": "2026-10-07T21:44:40+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "P",
+    "ST11",
+    "ST16"
+   ],
+   "meta": 15
+  },
+  "569015": {
+   "label": "STARTER DECK -Red Edward.Newgate- [ST-15]",
+   "fetched": "2026-10-07T21:44:51+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP02",
+    "OP03",
+    "ST15"
+   ],
+   "meta": 15
+  },
+  "569014": {
+   "label": "STARTER DECK -3D2Y- [ST-14]",
+   "fetched": "2026-10-07T21:45:04+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0,
+   "sets": [
+    "ST14"
+   ],
+   "meta": 17
+  },
+  "569013": {
+   "label": "ULTRA DECK -The Three Brothers- [ST-13]",
+   "fetched": "2026-10-07T21:45:27+00:00",
+   "cards": 35,
+   "new": 35,
+   "failed": 0,
+   "sets": [
+    "ST13"
+   ],
+   "meta": 35
+  },
+  "569012": {
+   "label": "STARTER DECK -Zoro and Sanji- [ST-12]",
+   "fetched": "2026-10-07T21:45:39+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0,
+   "sets": [
+    "ST12"
+   ],
+   "meta": 17
+  },
+  "569011": {
+   "label": "STARTER DECK -Uta- [ST-11]",
+   "fetched": "2026-10-07T21:45:50+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "OP02",
+    "ST11"
+   ],
+   "meta": 15
+  },
+  "569010": {
+   "label": "ULTRA DECK -The Three Captains- [ST-10]",
+   "fetched": "2026-10-07T21:46:05+00:00",
+   "cards": 19,
+   "new": 19,
+   "failed": 0,
+   "sets": [
+    "OP01",
+    "ST10"
+   ],
+   "meta": 19
+  },
+  "569009": {
+   "label": "STARTER DECK -Yamato- [ST-09]",
+   "fetched": "2026-10-07T21:46:15+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "ST09"
+   ],
+   "meta": 15
+  },
+  "569008": {
+   "label": "STARTER DECK -Monkey D. Luffy- [ST-08]",
+   "fetched": "2026-10-07T21:46:26+00:00",
+   "cards": 15,
+   "new": 15,
+   "failed": 0,
+   "sets": [
+    "ST08"
+   ],
+   "meta": 15
+  },
+  "569007": {
+   "label": "STARTER DECK -Big Mom Pirates- [ST-07]",
+   "fetched": "2026-10-07T21:46:39+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0,
+   "sets": [
+    "ST07"
+   ],
+   "meta": 17
+  },
+  "569006": {
+   "label": "STARTER DECK -Absolute Justice- [ST-06]",
+   "fetched": "2026-10-07T21:46:52+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0,
+   "sets": [
+    "ST06"
+   ],
+   "meta": 17
+  },
+  "569005": {
+   "label": "STARTER DECK -ONE PIECE FILM edition- [ST-05]",
+   "fetched": "2026-10-07T21:47:04+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0,
+   "sets": [
+    "ST05"
+   ],
+   "meta": 17
+  },
+  "569004": {
+   "label": "STARTER DECK -Animal Kingdom Pirates- [ST-04]",
+   "fetched": "2026-10-07T21:47:16+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0,
+   "sets": [
+    "ST04"
+   ],
+   "meta": 17
+  },
+  "569003": {
+   "label": "STARTER DECK -The Seven Warlords of the Sea- [ST-03]",
+   "fetched": "2026-10-07T21:47:28+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0,
+   "sets": [
+    "ST03"
+   ],
+   "meta": 17
+  },
+  "569002": {
+   "label": "STARTER DECK -Worst Generation- [ST-02]",
+   "fetched": "2026-10-07T21:47:40+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0,
+   "sets": [
+    "ST02"
+   ],
+   "meta": 17
+  },
+  "569901": {
+   "label": "Promotion card",
+   "fetched": "2026-10-07T21:51:55+00:00",
+   "cards": 374,
+   "new": 374,
+   "failed": 0,
+   "sets": [
+    "EB01",
+    "EB02",
+    "OP01",
+    "OP02",
+    "OP03",
+    "OP04",
+    "OP05",
+    "OP06",
+    "OP07",
+    "OP08",
+    "OP09",
+    "OP10",
+    "OP11",
+    "OP12",
+    "OP14",
+    "P",
+    "ST01",
+    "ST02",
+    "ST03",
+    "ST04",
+    "ST06",
+    "ST07",
+    "ST10",
+    "ST11",
+    "ST12",
+    "ST13",
+    "ST15",
+    "ST17",
+    "ST18",
+    "ST19",
+    "ST21"
+   ],
+   "meta": 374
+  },
+  "569801": {
+   "label": "Other Product Card",
+   "fetched": "2026-10-07T21:53:49+00:00",
+   "cards": 177,
+   "new": 177,
+   "failed": 0,
+   "sets": [
+    "EB01",
+    "EB02",
+    "EB04",
+    "OP01",
+    "OP02",
+    "OP03",
+    "OP04",
+    "OP05",
+    "OP06",
+    "OP07",
+    "OP08",
+    "OP09",
+    "OP10",
+    "OP11",
+    "OP12",
+    "OP13",
+    "OP14",
+    "OP15",
+    "P",
+    "ST01",
+    "ST03",
+    "ST04",
+    "ST05",
+    "ST06",
+    "ST09",
+    "ST10",
+    "ST13",
+    "ST15",
+    "ST17",
+    "ST21"
+   ],
+   "meta": 177
+  }
+ },
+ "series_list": [
+  {
+   "id": "569302",
+   "label": "PREMIUM BOOSTER -ONE PIECE CARD THE BEST vol.2- [PRB-02]"
+  },
+  {
+   "id": "569301",
+   "label": "PREMIUM BOOSTER -ONE PIECE CARD THE BEST- [PRB-01]"
+  },
+  {
+   "id": "569203",
+   "label": "EXTRA BOOSTER -ONE PIECE HEROINES EDITION- [EB-03]"
+  },
+  {
+   "id": "569202",
+   "label": "EXTRA BOOSTER -Anime 25th Collection- [EB-02]"
+  },
+  {
+   "id": "569201",
+   "label": "EXTRA BOOSTER -MEMORIAL COLLECTION- [EB-01]"
+  },
+  {
+   "id": "569117",
+   "label": "BOOSTER PACK -THE WORLD’S STRONGEST WARRIORS- [OP-17]"
+  },
+  {
+   "id": "569116",
+   "label": "BOOSTER PACK -THE TIME OF BATTLE- [OP-16]"
+  },
+  {
+   "id": "569115",
+   "label": "BOOSTER PACK -ADVENTURE ON KAMI’S ISLAND- [OP15-EB04]"
+  },
+  {
+   "id": "569114",
+   "label": "BOOSTER PACK -THE AZURE SEA’S SEVEN- [OP14-EB04]"
+  },
+  {
+   "id": "569113",
+   "label": "BOOSTER PACK -CARRYING ON HIS WILL- [OP-13]"
+  },
+  {
+   "id": "569112",
+   "label": "BOOSTER PACK -LEGACY OF THE MASTER- [OP-12]"
+  },
+  {
+   "id": "569111",
+   "label": "BOOSTER PACK -A FIST OF DIVINE SPEED- [OP-11]"
+  },
+  {
+   "id": "569110",
+   "label": "BOOSTER PACK -ROYAL BLOOD- [OP-10]"
+  },
+  {
+   "id": "569109",
+   "label": "BOOSTER PACK -EMPERORS IN THE NEW WORLD- [OP-09]"
+  },
+  {
+   "id": "569108",
+   "label": "BOOSTER PACK -TWO LEGENDS- [OP-08]"
+  },
+  {
+   "id": "569107",
+   "label": "BOOSTER PACK -500 YEARS IN THE FUTURE- [OP-07]"
+  },
+  {
+   "id": "569106",
+   "label": "BOOSTER PACK -WINGS OF THE CAPTAIN- [OP-06]"
+  },
+  {
+   "id": "569105",
+   "label": "BOOSTER PACK -AWAKENING OF THE NEW ERA- [OP-05]"
+  },
+  {
+   "id": "569104",
+   "label": "BOOSTER PACK -KINGDOMS OF INTRIGUE- [OP-04]"
+  },
+  {
+   "id": "569103",
+   "label": "BOOSTER PACK -PILLARS OF STRENGTH- [OP-03]"
+  },
+  {
+   "id": "569102",
+   "label": "BOOSTER PACK -PARAMOUNT WAR- [OP-02]"
+  },
+  {
+   "id": "569101",
+   "label": "BOOSTER PACK -ROMANCE DAWN- [OP-01]"
+  },
+  {
+   "id": "569036",
+   "label": "STARTER DECK -YELLOW Eustass\"Captain\"Kid- [ST-36]"
+  },
+  {
+   "id": "569035",
+   "label": "STARTER DECK -RED/BLACK Sabo- [ST-35]"
+  },
+  {
+   "id": "569034",
+   "label": "STARTER DECK -PURPLE Charlotte Katakuri- [ST-34]"
+  },
+  {
+   "id": "569033",
+   "label": "STARTER DECK -BLUE Kuzan- [ST-33]"
+  },
+  {
+   "id": "569032",
+   "label": "STARTER DECK -GREEN Roronoa Zoro- [ST-32]"
+  },
+  {
+   "id": "569031",
+   "label": "STARTER DECK -RED Monkey.D.Luffy- [ST-31]"
+  },
+  {
+   "id": "569030",
+   "label": "STARTER DECK EX -Luffy & Ace- [ST-30]"
+  },
+  {
+   "id": "569029",
+   "label": "STARTER DECK -Egghead- [ST-29]"
+  },
+  {
+   "id": "569028",
+   "label": "STARTER DECK -GREEN/YELLOW Yamato- [ST-28]"
+  },
+  {
+   "id": "569027",
+   "label": "STARTER DECK -BLACK Marshall.D.Teach- [ST-27]"
+  },
+  {
+   "id": "569026",
+   "label": "STARTER DECK -PURPLE/BLACK Monkey.D.Luffy- [ST-26]"
+  },
+  {
+   "id": "569025",
+   "label": "STARTER DECK -BLUE Buggy- [ST-25]"
+  },
+  {
+   "id": "569024",
+   "label": "STARTER DECK -GREEN Jewelry Bonney- [ST-24]"
+  },
+  {
+   "id": "569023",
+   "label": "STARTER DECK -RED Shanks- [ST-23]"
+  },
+  {
+   "id": "569022",
+   "label": "STARTER DECK -Ace & Newgate- [ST-22]"
+  },
+  {
+   "id": "569021",
+   "label": "STARTER DECK EX -GEAR5- [ST-21]"
+  },
+  {
+   "id": "569020",
+   "label": "STARTER DECK -Yellow Charlotte Katakuri- [ST-20]"
+  },
+  {
+   "id": "569019",
+   "label": "STARTER DECK -Black Smoker- [ST-19]"
+  },
+  {
+   "id": "569018",
+   "label": "STARTER DECK -Purple Monkey.D.Luffy- [ST-18]"
+  },
+  {
+   "id": "569017",
+   "label": "STARTER DECK -Blue Donquixote Doflamingo- [ST-17]"
+  },
+  {
+   "id": "569016",
+   "label": "STARTER DECK -Green Uta- [ST-16]"
+  },
+  {
+   "id": "569015",
+   "label": "STARTER DECK -Red Edward.Newgate- [ST-15]"
+  },
+  {
+   "id": "569014",
+   "label": "STARTER DECK -3D2Y- [ST-14]"
+  },
+  {
+   "id": "569013",
+   "label": "ULTRA DECK -The Three Brothers- [ST-13]"
+  },
+  {
+   "id": "569012",
+   "label": "STARTER DECK -Zoro and Sanji- [ST-12]"
+  },
+  {
+   "id": "569011",
+   "label": "STARTER DECK -Uta- [ST-11]"
+  },
+  {
+   "id": "569010",
+   "label": "ULTRA DECK -The Three Captains- [ST-10]"
+  },
+  {
+   "id": "569009",
+   "label": "STARTER DECK -Yamato- [ST-09]"
+  },
+  {
+   "id": "569008",
+   "label": "STARTER DECK -Monkey D. Luffy- [ST-08]"
+  },
+  {
+   "id": "569007",
+   "label": "STARTER DECK -Big Mom Pirates- [ST-07]"
+  },
+  {
+   "id": "569006",
+   "label": "STARTER DECK -Absolute Justice- [ST-06]"
+  },
+  {
+   "id": "569005",
+   "label": "STARTER DECK -ONE PIECE FILM edition- [ST-05]"
+  },
+  {
+   "id": "569004",
+   "label": "STARTER DECK -Animal Kingdom Pirates- [ST-04]"
+  },
+  {
+   "id": "569003",
+   "label": "STARTER DECK -The Seven Warlords of the Sea- [ST-03]"
+  },
+  {
+   "id": "569002",
+   "label": "STARTER DECK -Worst Generation- [ST-02]"
+  },
+  {
+   "id": "569001",
+   "label": "STARTER DECK -Straw Hat Crew- [ST-01]"
+  },
+  {
+   "id": "569901",
+   "label": "Promotion card"
+  },
+  {
+   "id": "569801",
+   "label": "Other Product Card"
+  }
+ ],
+ "series_list_fetched": "2026-08-28T23:35:20+00:00"
+}

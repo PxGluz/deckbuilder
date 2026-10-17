@@ -1,0 +1,3996 @@
+{
+ "key": "leader",
+ "path": "C:\\Users\\BaddD\\Downloads\\Template_Leader_New_V1.2.psd",
+ "size": [
+  1800,
+  2514
+ ],
+ "layers": [
+  {
+   "name": "Outer Section",
+   "path": "/Outer Section",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    -1344,
+    -523,
+    2385,
+    4058
+   ],
+   "children": [
+    {
+     "name": "Background",
+     "path": "/Outer Section/Background",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      1800,
+      2514
+     ],
+     "children": [
+      {
+       "name": "Base Color",
+       "path": "/Outer Section/Background/Base Color",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        1800,
+        2514
+       ],
+       "children": [
+        {
+         "name": "Yellow",
+         "path": "/Outer Section/Background/Base Color/Yellow",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Black",
+         "path": "/Outer Section/Background/Base Color/Black",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Purple",
+         "path": "/Outer Section/Background/Base Color/Purple",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Blue",
+         "path": "/Outer Section/Background/Base Color/Blue",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Green",
+         "path": "/Outer Section/Background/Base Color/Green",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Red",
+         "path": "/Outer Section/Background/Base Color/Red",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Multicolor",
+       "path": "/Outer Section/Background/Multicolor",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Black/Yellow",
+         "path": "/Outer Section/Background/Multicolor/Black/Yellow",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Purple/X",
+         "path": "/Outer Section/Background/Multicolor/Purple/X",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Purple/Yellow",
+           "path": "/Outer Section/Background/Multicolor/Purple/X/Purple/Yellow",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Purple/Black",
+           "path": "/Outer Section/Background/Multicolor/Purple/X/Purple/Black",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          }
+         ],
+         "radio": true
+        },
+        {
+         "name": "Blue/X",
+         "path": "/Outer Section/Background/Multicolor/Blue/X",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Blue/Yellow",
+           "path": "/Outer Section/Background/Multicolor/Blue/X/Blue/Yellow",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Blue/Black",
+           "path": "/Outer Section/Background/Multicolor/Blue/X/Blue/Black",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Blue/Purple",
+           "path": "/Outer Section/Background/Multicolor/Blue/X/Blue/Purple",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          }
+         ],
+         "radio": true
+        },
+        {
+         "name": "Green/X",
+         "path": "/Outer Section/Background/Multicolor/Green/X",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Green/Yellow",
+           "path": "/Outer Section/Background/Multicolor/Green/X/Green/Yellow",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Green/Black",
+           "path": "/Outer Section/Background/Multicolor/Green/X/Green/Black",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Green/Purple",
+           "path": "/Outer Section/Background/Multicolor/Green/X/Green/Purple",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Green/Blue",
+           "path": "/Outer Section/Background/Multicolor/Green/X/Green/Blue",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          }
+         ],
+         "radio": true
+        },
+        {
+         "name": "Red/X",
+         "path": "/Outer Section/Background/Multicolor/Red/X",
+         "kind": "group",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Red/Yellow",
+           "path": "/Outer Section/Background/Multicolor/Red/X/Red/Yellow",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Red/Black",
+           "path": "/Outer Section/Background/Multicolor/Red/X/Red/Black",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Red/Purple",
+           "path": "/Outer Section/Background/Multicolor/Red/X/Red/Purple",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Red/Blue",
+           "path": "/Outer Section/Background/Multicolor/Red/X/Red/Blue",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Red/Green",
+           "path": "/Outer Section/Background/Multicolor/Red/X/Red/Green",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          }
+         ],
+         "radio": true
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Lines Dark",
+       "path": "/Outer Section/Background/Lines Dark",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        1800,
+        2514
+       ]
+      },
+      {
+       "name": "Lines White",
+       "path": "/Outer Section/Background/Lines White",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        1800,
+        2514
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Base",
+     "path": "/Outer Section/Base",
+     "kind": "pixel",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      1800,
+      2514
+     ]
+    },
+    {
+     "name": "Outer Border",
+     "path": "/Outer Section/Outer Border",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      1800,
+      2514
+     ],
+     "children": [
+      {
+       "name": "Base Color",
+       "path": "/Outer Section/Outer Border/Base Color",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        1800,
+        2514
+       ],
+       "children": [
+        {
+         "name": "Yellow",
+         "path": "/Outer Section/Outer Border/Base Color/Yellow",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Black",
+         "path": "/Outer Section/Outer Border/Base Color/Black",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Purple",
+         "path": "/Outer Section/Outer Border/Base Color/Purple",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Blue",
+         "path": "/Outer Section/Outer Border/Base Color/Blue",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Green",
+         "path": "/Outer Section/Outer Border/Base Color/Green",
+         "kind": "pixel",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Red",
+         "path": "/Outer Section/Outer Border/Base Color/Red",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        }
+       ],
+       "radio": true
+      },
+      {
+       "name": "Multicolor",
+       "path": "/Outer Section/Outer Border/Multicolor",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Black/Yellow",
+         "path": "/Outer Section/Outer Border/Multicolor/Black/Yellow",
+         "kind": "pixel",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          1800,
+          2514
+         ]
+        },
+        {
+         "name": "Purple/X",
+         "path": "/Outer Section/Outer Border/Multicolor/Purple/X",
+         "kind": "group",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Purple/Yellow",
+           "path": "/Outer Section/Outer Border/Multicolor/Purple/X/Purple/Yellow",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Purple/Black",
+           "path": "/Outer Section/Outer Border/Multicolor/Purple/X/Purple/Black",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          }
+         ],
+         "radio": true
+        },
+        {
+         "name": "Blue/X",
+         "path": "/Outer Section/Outer Border/Multicolor/Blue/X",
+         "kind": "group",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Blue/Yellow",
+           "path": "/Outer Section/Outer Border/Multicolor/Blue/X/Blue/Yellow",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Blue/Black",
+           "path": "/Outer Section/Outer Border/Multicolor/Blue/X/Blue/Black",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Blue/Purple",
+           "path": "/Outer Section/Outer Border/Multicolor/Blue/X/Blue/Purple",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          }
+         ],
+         "radio": true
+        },
+        {
+         "name": "Green/X",
+         "path": "/Outer Section/Outer Border/Multicolor/Green/X",
+         "kind": "group",
+         "visible": false,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Green/Yellow",
+           "path": "/Outer Section/Outer Border/Multicolor/Green/X/Green/Yellow",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Green/Black",
+           "path": "/Outer Section/Outer Border/Multicolor/Green/X/Green/Black",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Green/Purple",
+           "path": "/Outer Section/Outer Border/Multicolor/Green/X/Green/Purple",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Green/Blue",
+           "path": "/Outer Section/Outer Border/Multicolor/Green/X/Green/Blue",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          }
+         ],
+         "radio": true
+        },
+        {
+         "name": "Red/X",
+         "path": "/Outer Section/Outer Border/Multicolor/Red/X",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Red/Yellow",
+           "path": "/Outer Section/Outer Border/Multicolor/Red/X/Red/Yellow",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Red/Black",
+           "path": "/Outer Section/Outer Border/Multicolor/Red/X/Red/Black",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Red/Purple",
+           "path": "/Outer Section/Outer Border/Multicolor/Red/X/Red/Purple",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Red/Blue",
+           "path": "/Outer Section/Outer Border/Multicolor/Red/X/Red/Blue",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          },
+          {
+           "name": "Red/Green",
+           "path": "/Outer Section/Outer Border/Multicolor/Red/X/Red/Green",
+           "kind": "pixel",
+           "visible": false,
+           "bbox": [
+            0,
+            0,
+            1800,
+            2514
+           ]
+          }
+         ],
+         "radio": true
+        }
+       ],
+       "radio": false
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "Outer Lines",
+     "path": "/Outer Section/Outer Lines",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      -1344,
+      -523,
+      2385,
+      4058
+     ],
+     "children": [
+      {
+       "name": "Hard Lines",
+       "path": "/Outer Section/Outer Lines/Hard Lines",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        -1344,
+        -523,
+        2385,
+        4058
+       ]
+      },
+      {
+       "name": "Fading Lines",
+       "path": "/Outer Section/Outer Lines/Fading Lines",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        -1344,
+        -523,
+        2385,
+        4058
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "Outer Text",
+     "path": "/Outer Section/Outer Text",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      1744,
+      218,
+      1769,
+      2431
+     ],
+     "children": [
+      {
+       "name": "Copyright",
+       "path": "/Outer Section/Outer Text/Copyright",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        1745,
+        1715,
+        1769,
+        2431
+       ],
+       "children": [
+        {
+         "name": "©EO/S   ©E.O./S., T.A.",
+         "path": "/Outer Section/Outer Text/Copyright/©EO/S   ©E.O./S., T.A.",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1745,
+          2128,
+          1769,
+          2431
+         ],
+         "text": "©EO/S   ©E.O./S., T.A.",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 29.17,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 15.0,
+          "justify": 0,
+          "origin": [
+           1742.92,
+           2431.68
+          ]
+         }
+        },
+        {
+         "name": "BANDAI MADE IN JAPAN",
+         "path": "/Outer Section/Outer Text/Copyright/BANDAI MADE IN JAPAN",
+         "kind": "type",
+         "visible": true,
+         "bbox": [
+          1746,
+          1715,
+          1765,
+          2068
+         ],
+         "text": "bandai made in japan",
+         "editable": false,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 29.17,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 15.0,
+          "justify": 0,
+          "origin": [
+           1742.92,
+           2070.68
+          ]
+         }
+        },
+        {
+         "name": "EN",
+         "path": "/Outer Section/Outer Text/Copyright/EN",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1746,
+          1649,
+          1765,
+          1684
+         ],
+         "text": "EN",
+         "editable": false,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 29.17,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 15.0,
+          "justify": 0,
+          "origin": [
+           1742.92,
+           1686.68
+          ]
+         }
+        },
+        {
+         "name": "JP",
+         "path": "/Outer Section/Outer Text/Copyright/JP",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1746,
+          1650,
+          1765,
+          1686
+         ],
+         "text": "JP",
+         "editable": false,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 29.17,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 15.0,
+          "justify": 0,
+          "origin": [
+           1742.92,
+           1686.68
+          ]
+         }
+        },
+        {
+         "name": "NOT FOR SALE",
+         "path": "/Outer Section/Outer Text/Copyright/NOT FOR SALE",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1745,
+          1433,
+          1765,
+          1643
+         ],
+         "text": "NOT FOR SALE",
+         "editable": false,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 29.17,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 15.0,
+          "justify": 0,
+          "origin": [
+           1742.92,
+           1645.68
+          ]
+         }
+        },
+        {
+         "name": "Creator Credit",
+         "path": "/Outer Section/Outer Text/Copyright/Creator Credit",
+         "kind": "type",
+         "visible": false,
+         "bbox": [
+          1743,
+          1380,
+          1769,
+          1643
+         ],
+         "text": "EDITED BY [NAME]",
+         "editable": true,
+         "type": {
+          "fonts": [
+           "Roboto-Regular",
+           "MyriadPro-Regular"
+          ],
+          "size": 29.17,
+          "color": [
+           0,
+           0,
+           0
+          ],
+          "tracking": 15.0,
+          "justify": 0,
+          "origin": [
+           1742.92,
+           1645.68
+          ]
+         }
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Artist Name",
+       "path": "/Outer Section/Outer Text/Artist Name",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1744,
+        218,
+        1765,
+        299
+       ],
+       "text": "Name",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "Roboto-Regular",
+         "MyriadPro-Regular"
+        ],
+        "size": 29.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 40.0,
+        "justify": 1,
+        "origin": [
+         1742.92,
+         763.55
+        ]
+       }
+      }
+     ],
+     "radio": false
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Attribute",
+   "path": "/Attribute",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    1565,
+    28,
+    1746,
+    194
+   ],
+   "children": [
+    {
+     "name": "Original",
+     "path": "/Attribute/Original",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      1565,
+      28,
+      1746,
+      194
+     ],
+     "children": [
+      {
+       "name": "Strike (OG)",
+       "path": "/Attribute/Original/Strike (OG)",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1565,
+        28,
+        1746,
+        194
+       ]
+      },
+      {
+       "name": "Slash (OG)",
+       "path": "/Attribute/Original/Slash (OG)",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1564,
+        29,
+        1749,
+        192
+       ]
+      },
+      {
+       "name": "Special (OG)",
+       "path": "/Attribute/Original/Special (OG)",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1567,
+        30,
+        1745,
+        191
+       ]
+      },
+      {
+       "name": "Wisdom (OG)",
+       "path": "/Attribute/Original/Wisdom (OG)",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1565,
+        29,
+        1749,
+        194
+       ]
+      },
+      {
+       "name": "Ranged (OG)",
+       "path": "/Attribute/Original/Ranged (OG)",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1565,
+        30,
+        1749,
+        194
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "Digital",
+     "path": "/Attribute/Digital",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Strike",
+       "path": "/Attribute/Digital/Strike",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1559,
+        4,
+        1752,
+        199
+       ]
+      },
+      {
+       "name": "Slash",
+       "path": "/Attribute/Digital/Slash",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        0,
+        1752,
+        199
+       ]
+      },
+      {
+       "name": "Special",
+       "path": "/Attribute/Digital/Special",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        8,
+        1752,
+        199
+       ]
+      },
+      {
+       "name": "Wisdom",
+       "path": "/Attribute/Digital/Wisdom",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        9,
+        1752,
+        199
+       ]
+      },
+      {
+       "name": "Ranged",
+       "path": "/Attribute/Digital/Ranged",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        0,
+        1752,
+        199
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "Dual Attributes",
+     "path": "/Attribute/Dual Attributes",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Strike/Special",
+       "path": "/Attribute/Dual Attributes/Strike/Special",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1555,
+        18,
+        1766,
+        190
+       ]
+      },
+      {
+       "name": "Strike/Wisdom",
+       "path": "/Attribute/Dual Attributes/Strike/Wisdom",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1555,
+        19,
+        1766,
+        193
+       ]
+      },
+      {
+       "name": "Slash/Strike",
+       "path": "/Attribute/Dual Attributes/Slash/Strike",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1555,
+        30,
+        1766,
+        189
+       ]
+      },
+      {
+       "name": "Slash/Special",
+       "path": "/Attribute/Dual Attributes/Slash/Special",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1553,
+        27,
+        1769,
+        191
+       ]
+      },
+      {
+       "name": "Slash/Wisdom",
+       "path": "/Attribute/Dual Attributes/Slash/Wisdom",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1555,
+        17,
+        1764,
+        189
+       ]
+      }
+     ],
+     "radio": true
+    }
+   ],
+   "radio": true
+  },
+  {
+   "name": "Inner Border",
+   "path": "/Inner Border",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    40,
+    80,
+    1724,
+    2482
+   ],
+   "children": [
+    {
+     "name": "Base Black Border",
+     "path": "/Inner Border/Base Black Border",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      40,
+      80,
+      1724,
+      2482
+     ],
+     "children": [
+      {
+       "name": "Base Inner Border",
+       "path": "/Inner Border/Base Black Border/Base Inner Border",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        40,
+        80,
+        1724,
+        2482
+       ]
+      },
+      {
+       "name": "Short Type Section",
+       "path": "/Inner Border/Base Black Border/Short Type Section",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        552,
+        2330,
+        1248,
+        2422
+       ]
+      },
+      {
+       "name": "Long Type Section",
+       "path": "/Inner Border/Base Black Border/Long Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        410,
+        2321,
+        1392,
+        2421
+       ]
+      },
+      {
+       "name": "Life Form Base",
+       "path": "/Inner Border/Base Black Border/Life Form Base",
+       "kind": "shape",
+       "visible": true,
+       "bbox": [
+        1521,
+        2114,
+        1669,
+        2261
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Black AA Border",
+     "path": "/Inner Border/Black AA Border",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Black AA Border",
+       "path": "/Inner Border/Black AA Border/Black AA Border",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        40,
+        80,
+        1724,
+        2482
+       ]
+      },
+      {
+       "name": "Short Type Section",
+       "path": "/Inner Border/Black AA Border/Short Type Section",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        552,
+        2330,
+        1248,
+        2422
+       ]
+      },
+      {
+       "name": "Long Type Section",
+       "path": "/Inner Border/Black AA Border/Long Type Section",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        410,
+        2321,
+        1392,
+        2421
+       ]
+      },
+      {
+       "name": "Life Form Base",
+       "path": "/Inner Border/Black AA Border/Life Form Base",
+       "kind": "shape",
+       "visible": true,
+       "bbox": [
+        1521,
+        2114,
+        1669,
+        2261
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "White AA Border",
+     "path": "/Inner Border/White AA Border",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "White AA Border",
+       "path": "/Inner Border/White AA Border/White AA Border",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        40,
+        80,
+        1724,
+        2482
+       ]
+      },
+      {
+       "name": "Short Type Section (White)",
+       "path": "/Inner Border/White AA Border/Short Type Section (White)",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        544,
+        2314,
+        1263,
+        2431
+       ]
+      },
+      {
+       "name": "Long Type Section (White)",
+       "path": "/Inner Border/White AA Border/Long Type Section (White)",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        414,
+        2314,
+        1404,
+        2431
+       ]
+      },
+      {
+       "name": "Life Form White",
+       "path": "/Inner Border/White AA Border/Life Form White",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1523,
+        2115,
+        1668,
+        2259
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Base Color",
+     "path": "/Inner Border/Base Color",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      139,
+      2117,
+      1666,
+      2365
+     ],
+     "children": [
+      {
+       "name": "Yellow",
+       "path": "/Inner Border/Base Color/Yellow",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hexagon/Life",
+         "path": "/Inner Border/Base Color/Yellow/Hexagon/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Yellow Life",
+           "path": "/Inner Border/Base Color/Yellow/Hexagon/Life/Yellow Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "Yellow Hex",
+           "path": "/Inner Border/Base Color/Yellow/Hexagon/Life/Yellow Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            61,
+            2294,
+            131,
+            2365
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Yellow Pattern",
+       "path": "/Inner Border/Base Color/Yellow Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Black",
+       "path": "/Inner Border/Base Color/Black",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hexagon/Life",
+         "path": "/Inner Border/Base Color/Black/Hexagon/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Black Life",
+           "path": "/Inner Border/Base Color/Black/Hexagon/Life/Black Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "Black Hex",
+           "path": "/Inner Border/Base Color/Black/Hexagon/Life/Black Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            56,
+            2340,
+            112,
+            2420
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Black Pattern",
+       "path": "/Inner Border/Base Color/Black Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Purple",
+       "path": "/Inner Border/Base Color/Purple",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hexagon/Life",
+         "path": "/Inner Border/Base Color/Purple/Hexagon/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Purple Life",
+           "path": "/Inner Border/Base Color/Purple/Hexagon/Life/Purple Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "Purple Hex",
+           "path": "/Inner Border/Base Color/Purple/Hexagon/Life/Purple Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            62,
+            2395,
+            132,
+            2466
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Purple Pattern",
+       "path": "/Inner Border/Base Color/Purple Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Blue",
+       "path": "/Inner Border/Base Color/Blue",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hexagon/Life",
+         "path": "/Inner Border/Base Color/Blue/Hexagon/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Blue Life",
+           "path": "/Inner Border/Base Color/Blue/Hexagon/Life/Blue Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "Blue Hex",
+           "path": "/Inner Border/Base Color/Blue/Hexagon/Life/Blue Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            136,
+            2396,
+            210,
+            2467
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Blue Pattern",
+       "path": "/Inner Border/Base Color/Blue Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Green",
+       "path": "/Inner Border/Base Color/Green",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hexagon/Life",
+         "path": "/Inner Border/Base Color/Green/Hexagon/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "Green Life",
+           "path": "/Inner Border/Base Color/Green/Hexagon/Life/Green Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "Green Hex",
+           "path": "/Inner Border/Base Color/Green/Hexagon/Life/Green Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            159,
+            2341,
+            213,
+            2420
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Green Pattern",
+       "path": "/Inner Border/Base Color/Green Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Red",
+       "path": "/Inner Border/Base Color/Red",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        139,
+        2117,
+        1666,
+        2365
+       ],
+       "children": [
+        {
+         "name": "Hexagon/Life",
+         "path": "/Inner Border/Base Color/Red/Hexagon/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          139,
+          2117,
+          1666,
+          2365
+         ],
+         "children": [
+          {
+           "name": "Red Life",
+           "path": "/Inner Border/Base Color/Red/Hexagon/Life/Red Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "Red Hex",
+           "path": "/Inner Border/Base Color/Red/Hexagon/Life/Red Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            139,
+            2294,
+            209,
+            2365
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "Red Pattern",
+       "path": "/Inner Border/Base Color/Red Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "Multicolor",
+     "path": "/Inner Border/Multicolor",
+     "kind": "group",
+     "visible": false,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "B/Y Pattern",
+       "path": "/Inner Border/Multicolor/B/Y Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Black/Yellow",
+       "path": "/Inner Border/Multicolor/Black/Yellow",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Black/Yellow/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "B/Y Hex",
+           "path": "/Inner Border/Multicolor/Black/Yellow/Hex/Life/B/Y Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            56,
+            2294,
+            131,
+            2420
+           ]
+          },
+          {
+           "name": "B/Y Life",
+           "path": "/Inner Border/Multicolor/Black/Yellow/Hex/Life/B/Y Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "P/Y Pattern",
+       "path": "/Inner Border/Multicolor/P/Y Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Purple/Yellow",
+       "path": "/Inner Border/Multicolor/Purple/Yellow",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Purple/Yellow/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "P/Y Life",
+           "path": "/Inner Border/Multicolor/Purple/Yellow/Hex/Life/P/Y Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            61,
+            2294,
+            132,
+            2466
+           ]
+          },
+          {
+           "name": "P/Y Life",
+           "path": "/Inner Border/Multicolor/Purple/Yellow/Hex/Life/P/Y Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "P/B Pattern",
+       "path": "/Inner Border/Multicolor/P/B Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Purple/Black",
+       "path": "/Inner Border/Multicolor/Purple/Black",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Purple/Black/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "P/B Hex",
+           "path": "/Inner Border/Multicolor/Purple/Black/Hex/Life/P/B Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            56,
+            2340,
+            132,
+            2466
+           ]
+          },
+          {
+           "name": "P/B Life",
+           "path": "/Inner Border/Multicolor/Purple/Black/Hex/Life/P/B Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "U/Y Pattern",
+       "path": "/Inner Border/Multicolor/U/Y Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Blue/Yellow",
+       "path": "/Inner Border/Multicolor/Blue/Yellow",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Blue/Yellow/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "U/Y Hex",
+           "path": "/Inner Border/Multicolor/Blue/Yellow/Hex/Life/U/Y Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            61,
+            2294,
+            210,
+            2467
+           ]
+          },
+          {
+           "name": "U/Y Life",
+           "path": "/Inner Border/Multicolor/Blue/Yellow/Hex/Life/U/Y Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "U/B Pattern",
+       "path": "/Inner Border/Multicolor/U/B Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Blue/Black",
+       "path": "/Inner Border/Multicolor/Blue/Black",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Blue/Black/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "U/B Hex",
+           "path": "/Inner Border/Multicolor/Blue/Black/Hex/Life/U/B Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            56,
+            2340,
+            210,
+            2467
+           ]
+          },
+          {
+           "name": "U/B Life",
+           "path": "/Inner Border/Multicolor/Blue/Black/Hex/Life/U/B Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "U/P Pattern",
+       "path": "/Inner Border/Multicolor/U/P Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Blue/Purple",
+       "path": "/Inner Border/Multicolor/Blue/Purple",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Blue/Purple/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "U/P Hex",
+           "path": "/Inner Border/Multicolor/Blue/Purple/Hex/Life/U/P Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            62,
+            2395,
+            210,
+            2467
+           ]
+          },
+          {
+           "name": "U/P Life",
+           "path": "/Inner Border/Multicolor/Blue/Purple/Hex/Life/U/P Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "G/Y Pattern",
+       "path": "/Inner Border/Multicolor/G/Y Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Green/Yellow",
+       "path": "/Inner Border/Multicolor/Green/Yellow",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Green/Yellow/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "G/Y Hex",
+           "path": "/Inner Border/Multicolor/Green/Yellow/Hex/Life/G/Y Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            61,
+            2294,
+            213,
+            2420
+           ]
+          },
+          {
+           "name": "G/Y Life",
+           "path": "/Inner Border/Multicolor/Green/Yellow/Hex/Life/G/Y Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "G/B Pattern",
+       "path": "/Inner Border/Multicolor/G/B Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Green/Black",
+       "path": "/Inner Border/Multicolor/Green/Black",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Green/Black/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "G/B Hex",
+           "path": "/Inner Border/Multicolor/Green/Black/Hex/Life/G/B Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            56,
+            2340,
+            213,
+            2420
+           ]
+          },
+          {
+           "name": "G/B Life",
+           "path": "/Inner Border/Multicolor/Green/Black/Hex/Life/G/B Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "G/P Pattern",
+       "path": "/Inner Border/Multicolor/G/P Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Green/Purple",
+       "path": "/Inner Border/Multicolor/Green/Purple",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Green/Purple/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "G/P Hex",
+           "path": "/Inner Border/Multicolor/Green/Purple/Hex/Life/G/P Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            62,
+            2341,
+            213,
+            2466
+           ]
+          },
+          {
+           "name": "G/P Life",
+           "path": "/Inner Border/Multicolor/Green/Purple/Hex/Life/G/P Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "G/U Pattern",
+       "path": "/Inner Border/Multicolor/G/U Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Green/Blue",
+       "path": "/Inner Border/Multicolor/Green/Blue",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Green/Blue/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "G/U Hex",
+           "path": "/Inner Border/Multicolor/Green/Blue/Hex/Life/G/U Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            136,
+            2341,
+            213,
+            2467
+           ]
+          },
+          {
+           "name": "G/U Life",
+           "path": "/Inner Border/Multicolor/Green/Blue/Hex/Life/G/U Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "R/Y Pattern",
+       "path": "/Inner Border/Multicolor/R/Y Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Red/Yellow",
+       "path": "/Inner Border/Multicolor/Red/Yellow",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Red/Yellow/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "R/Y Life",
+           "path": "/Inner Border/Multicolor/Red/Yellow/Hex/Life/R/Y Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "R/Y Hex",
+           "path": "/Inner Border/Multicolor/Red/Yellow/Hex/Life/R/Y Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            61,
+            2294,
+            209,
+            2365
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "R/B Pattern",
+       "path": "/Inner Border/Multicolor/R/B Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Red/Black",
+       "path": "/Inner Border/Multicolor/Red/Black",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Red/Black/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "R/B Life",
+           "path": "/Inner Border/Multicolor/Red/Black/Hex/Life/R/B Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "R/B Hex",
+           "path": "/Inner Border/Multicolor/Red/Black/Hex/Life/R/B Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            56,
+            2294,
+            209,
+            2420
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "R/P Pattern",
+       "path": "/Inner Border/Multicolor/R/P Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Red/Purple",
+       "path": "/Inner Border/Multicolor/Red/Purple",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Red/Purple/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "R/P Life",
+           "path": "/Inner Border/Multicolor/Red/Purple/Hex/Life/R/P Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "R/P Hex",
+           "path": "/Inner Border/Multicolor/Red/Purple/Hex/Life/R/P Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            62,
+            2294,
+            209,
+            2466
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "R/B Pattern",
+       "path": "/Inner Border/Multicolor/R/B Pattern",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Red/Blue",
+       "path": "/Inner Border/Multicolor/Red/Blue",
+       "kind": "group",
+       "visible": false,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Red/Blue/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "R/U Life",
+           "path": "/Inner Border/Multicolor/Red/Blue/Hex/Life/R/U Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "R/U Hex",
+           "path": "/Inner Border/Multicolor/Red/Blue/Hex/Life/R/U Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            136,
+            2294,
+            210,
+            2467
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      },
+      {
+       "name": "R/G Pattern",
+       "path": "/Inner Border/Multicolor/R/G Pattern",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        64,
+        80,
+        1723,
+        2477
+       ]
+      },
+      {
+       "name": "Red/Green",
+       "path": "/Inner Border/Multicolor/Red/Green",
+       "kind": "group",
+       "visible": true,
+       "bbox": [
+        0,
+        0,
+        0,
+        0
+       ],
+       "children": [
+        {
+         "name": "Hex/Life",
+         "path": "/Inner Border/Multicolor/Red/Green/Hex/Life",
+         "kind": "group",
+         "visible": true,
+         "bbox": [
+          0,
+          0,
+          0,
+          0
+         ],
+         "children": [
+          {
+           "name": "R/G Life",
+           "path": "/Inner Border/Multicolor/Red/Green/Hex/Life/R/G Life",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            1525,
+            2117,
+            1666,
+            2257
+           ]
+          },
+          {
+           "name": "R/G Hex",
+           "path": "/Inner Border/Multicolor/Red/Green/Hex/Life/R/G Hex",
+           "kind": "pixel",
+           "visible": true,
+           "bbox": [
+            139,
+            2294,
+            213,
+            2420
+           ]
+          }
+         ],
+         "radio": false
+        }
+       ],
+       "radio": false
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Long Type Section (Black) (Use if Pattern is selected)",
+     "path": "/Inner Border/Long Type Section (Black) (Use if Pattern is selected)",
+     "kind": "pixel",
+     "visible": false,
+     "bbox": [
+      410,
+      2321,
+      1392,
+      2421
+     ]
+    },
+    {
+     "name": "Long Type Section (White) (Use if Pattern is selected)",
+     "path": "/Inner Border/Long Type Section (White) (Use if Pattern is selected)",
+     "kind": "pixel",
+     "visible": false,
+     "bbox": [
+      414,
+      2314,
+      1404,
+      2431
+     ]
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Effect Text",
+   "path": "/Effect Text",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    115,
+    1529,
+    1689,
+    2071
+   ],
+   "children": [
+    {
+     "name": "Normal Text Box",
+     "path": "/Effect Text/Normal Text Box",
+     "kind": "shape",
+     "visible": true,
+     "bbox": [
+      115,
+      1529,
+      1689,
+      2071
+     ]
+    },
+    {
+     "name": "Keyword Placeholders",
+     "path": "/Effect Text/Keyword Placeholders",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      137,
+      1579,
+      351,
+      2050
+     ],
+     "children": [
+      {
+       "name": "Keyword Placeholder 6",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 6",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1994,
+        351,
+        2050
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 5",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 5",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1911,
+        351,
+        1967
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 4",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 4",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1828,
+        351,
+        1884
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 3",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 3",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1745,
+        351,
+        1801
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 2",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 2",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1662,
+        351,
+        1718
+       ]
+      },
+      {
+       "name": "Keyword Placeholder 1",
+       "path": "/Effect Text/Keyword Placeholders/Keyword Placeholder 1",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        137,
+        1579,
+        351,
+        1635
+       ]
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Effect Text",
+     "path": "/Effect Text/Effect Text",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      373,
+      1584,
+      662,
+      1629
+     ],
+     "text": "                Effect Text.",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 58.33,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": 0.0,
+      "justify": 0,
+      "origin": [
+       137.0,
+       1584.54
+      ]
+     }
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Characteristics",
+   "path": "/Characteristics",
+   "kind": "group",
+   "visible": true,
+   "bbox": [
+    743,
+    65,
+    1698,
+    2422
+   ],
+   "children": [
+    {
+     "name": "Card Number/Rarity",
+     "path": "/Characteristics/Card Number/Rarity",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      1389,
+      2349,
+      1698,
+      2422
+     ],
+     "children": [
+      {
+       "name": "Devil Fruit Container",
+       "path": "/Characteristics/Card Number/Rarity/Devil Fruit Container",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1639,
+        2349,
+        1698,
+        2422
+       ]
+      },
+      {
+       "name": "Block Number",
+       "path": "/Characteristics/Card Number/Rarity/Block Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1655,
+        2378,
+        1677,
+        2411
+       ],
+       "text": "4",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 58.33,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 0.0,
+        "justify": 2,
+        "origin": [
+         1651.96,
+         2367.5
+        ]
+       }
+      },
+      {
+       "name": "Alt Star White",
+       "path": "/Characteristics/Card Number/Rarity/Alt Star White",
+       "kind": "shape",
+       "visible": false,
+       "bbox": [
+        1582,
+        2343,
+        1622,
+        2381
+       ]
+      },
+      {
+       "name": "Rarity Container",
+       "path": "/Characteristics/Card Number/Rarity/Rarity Container",
+       "kind": "shape",
+       "visible": true,
+       "bbox": [
+        1575,
+        2382,
+        1628,
+        2414
+       ]
+      },
+      {
+       "name": "L",
+       "path": "/Characteristics/Card Number/Rarity/L",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1596,
+        2387,
+        1608,
+        2408
+       ],
+       "text": "L",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Black",
+         "MyriadPro-Regular"
+        ],
+        "size": 36.25,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": 0.0,
+        "justify": 2,
+        "origin": [
+         1601.67,
+         2408.0
+        ]
+       }
+      },
+      {
+       "name": "Card Number",
+       "path": "/Characteristics/Card Number/Rarity/Card Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1389,
+        2381,
+        1567,
+        2414
+       ],
+       "text": "OP00-000",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 54.17,
+        "color": [
+         255,
+         255,
+         255
+        ],
+        "tracking": -10.0,
+        "justify": 1,
+        "origin": [
+         1569.85,
+         2413.3
+        ]
+       }
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Life Number",
+     "path": "/Characteristics/Life Number",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      1556,
+      2150,
+      1637,
+      2239
+     ],
+     "children": [
+      {
+       "name": "10",
+       "path": "/Characteristics/Life Number/10",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1532,
+        2149,
+        1659,
+        2239
+       ]
+      },
+      {
+       "name": "9",
+       "path": "/Characteristics/Life Number/9",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1554,
+        2145,
+        1637,
+        2236
+       ]
+      },
+      {
+       "name": "8",
+       "path": "/Characteristics/Life Number/8",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1552,
+        2145,
+        1635,
+        2235
+       ]
+      },
+      {
+       "name": "7",
+       "path": "/Characteristics/Life Number/7",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1561,
+        2149,
+        1639,
+        2235
+       ]
+      },
+      {
+       "name": "6",
+       "path": "/Characteristics/Life Number/6",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1555,
+        2149,
+        1637,
+        2238
+       ]
+      },
+      {
+       "name": "5",
+       "path": "/Characteristics/Life Number/5",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1556,
+        2150,
+        1637,
+        2239
+       ]
+      },
+      {
+       "name": "4",
+       "path": "/Characteristics/Life Number/4",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1549,
+        2147,
+        1632,
+        2233
+       ]
+      },
+      {
+       "name": "3",
+       "path": "/Characteristics/Life Number/3",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1562,
+        2147,
+        1640,
+        2235
+       ]
+      },
+      {
+       "name": "2",
+       "path": "/Characteristics/Life Number/2",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1555,
+        2146,
+        1635,
+        2232
+       ]
+      },
+      {
+       "name": "1",
+       "path": "/Characteristics/Life Number/1",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1565,
+        2149,
+        1614,
+        2236
+       ]
+      },
+      {
+       "name": "0",
+       "path": "/Characteristics/Life Number/0",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1560,
+        2148,
+        1642,
+        2237
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "LIFE",
+     "path": "/Characteristics/LIFE",
+     "kind": "pixel",
+     "visible": true,
+     "bbox": [
+      1552,
+      2277,
+      1639,
+      2309
+     ]
+    },
+    {
+     "name": "Type",
+     "path": "/Characteristics/Type",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      840,
+      2350,
+      959,
+      2398
+     ],
+     "text": "Type",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Regular",
+       "MyriadPro-Regular"
+      ],
+      "size": 52.08,
+      "color": [
+       255,
+       255,
+       255
+      ],
+      "tracking": 0.0,
+      "justify": 2,
+      "origin": [
+       899.63,
+       2386.5
+      ]
+     }
+    },
+    {
+     "name": "Name",
+     "path": "/Characteristics/Name",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      743,
+      2213,
+      1053,
+      2294
+     ],
+     "text": "Name",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 112.5,
+      "color": [
+       255,
+       255,
+       255
+      ],
+      "tracking": -20.0,
+      "justify": 2,
+      "origin": [
+       102.0,
+       2208.14
+      ]
+     }
+    },
+    {
+     "name": "Leader Logo",
+     "path": "/Characteristics/Leader Logo",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      790,
+      2114,
+      1004,
+      2154
+     ],
+     "text": "Leader",
+     "editable": false,
+     "type": {
+      "fonts": [
+       "EurostileCondensedBQ-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 56.25,
+      "color": [
+       255,
+       255,
+       255
+      ],
+      "tracking": 490.0,
+      "justify": 2,
+      "origin": [
+       427.59,
+       2113.38
+      ]
+     }
+    },
+    {
+     "name": "Power",
+     "path": "/Characteristics/Power",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      1226,
+      65,
+      1544,
+      180
+     ],
+     "text": "5000",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 100.0,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -60.0,
+      "justify": 1,
+      "origin": [
+       988.88,
+       74.85
+      ]
+     }
+    }
+   ],
+   "radio": false
+  },
+  {
+   "name": "Characteristics (White Border)",
+   "path": "/Characteristics (White Border)",
+   "kind": "group",
+   "visible": false,
+   "bbox": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "children": [
+    {
+     "name": "Card Number/Rarity",
+     "path": "/Characteristics (White Border)/Card Number/Rarity",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "Devil Fruit Container",
+       "path": "/Characteristics (White Border)/Card Number/Rarity/Devil Fruit Container",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1639,
+        2349,
+        1698,
+        2422
+       ]
+      },
+      {
+       "name": "Block Number",
+       "path": "/Characteristics (White Border)/Card Number/Rarity/Block Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1655,
+        2378,
+        1677,
+        2411
+       ],
+       "text": "4",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 58.33,
+        "color": [
+         255,
+         255,
+         255
+        ],
+        "tracking": 0.0,
+        "justify": 2,
+        "origin": [
+         1651.96,
+         2367.5
+        ]
+       }
+      },
+      {
+       "name": "Alt Star White",
+       "path": "/Characteristics (White Border)/Card Number/Rarity/Alt Star White",
+       "kind": "shape",
+       "visible": false,
+       "bbox": [
+        1582,
+        2343,
+        1622,
+        2381
+       ]
+      },
+      {
+       "name": "Rarity Container",
+       "path": "/Characteristics (White Border)/Card Number/Rarity/Rarity Container",
+       "kind": "shape",
+       "visible": true,
+       "bbox": [
+        1575,
+        2382,
+        1628,
+        2414
+       ]
+      },
+      {
+       "name": "L",
+       "path": "/Characteristics (White Border)/Card Number/Rarity/L",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1596,
+        2387,
+        1608,
+        2408
+       ],
+       "text": "L",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Black",
+         "MyriadPro-Regular"
+        ],
+        "size": 36.25,
+        "color": [
+         255,
+         255,
+         255
+        ],
+        "tracking": 0.0,
+        "justify": 2,
+        "origin": [
+         1601.67,
+         2408.0
+        ]
+       }
+      },
+      {
+       "name": "Card Number",
+       "path": "/Characteristics (White Border)/Card Number/Rarity/Card Number",
+       "kind": "type",
+       "visible": true,
+       "bbox": [
+        1389,
+        2381,
+        1567,
+        2414
+       ],
+       "text": "OP00-000",
+       "editable": true,
+       "type": {
+        "fonts": [
+         "RobotoCondensed-Bold",
+         "MyriadPro-Regular"
+        ],
+        "size": 54.17,
+        "color": [
+         0,
+         0,
+         0
+        ],
+        "tracking": -10.0,
+        "justify": 1,
+        "origin": [
+         1569.85,
+         2413.3
+        ]
+       }
+      }
+     ],
+     "radio": false
+    },
+    {
+     "name": "Life Number",
+     "path": "/Characteristics (White Border)/Life Number",
+     "kind": "group",
+     "visible": true,
+     "bbox": [
+      0,
+      0,
+      0,
+      0
+     ],
+     "children": [
+      {
+       "name": "10",
+       "path": "/Characteristics (White Border)/Life Number/10",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1540,
+        2140,
+        1651,
+        2232
+       ]
+      },
+      {
+       "name": "9",
+       "path": "/Characteristics (White Border)/Life Number/9",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        2136,
+        1633,
+        2232
+       ]
+      },
+      {
+       "name": "8",
+       "path": "/Characteristics (White Border)/Life Number/8",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        2140,
+        1633,
+        2232
+       ]
+      },
+      {
+       "name": "7",
+       "path": "/Characteristics (White Border)/Life Number/7",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        2140,
+        1631,
+        2232
+       ]
+      },
+      {
+       "name": "6",
+       "path": "/Characteristics (White Border)/Life Number/6",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1558,
+        2137,
+        1631,
+        2232
+       ]
+      },
+      {
+       "name": "5",
+       "path": "/Characteristics (White Border)/Life Number/5",
+       "kind": "pixel",
+       "visible": true,
+       "bbox": [
+        1561,
+        2140,
+        1630,
+        2232
+       ]
+      },
+      {
+       "name": "4",
+       "path": "/Characteristics (White Border)/Life Number/4",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1556,
+        2140,
+        1633,
+        2232
+       ]
+      },
+      {
+       "name": "3",
+       "path": "/Characteristics (White Border)/Life Number/3",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        2140,
+        1630,
+        2232
+       ]
+      },
+      {
+       "name": "2",
+       "path": "/Characteristics (White Border)/Life Number/2",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1559,
+        2140,
+        1630,
+        2232
+       ]
+      },
+      {
+       "name": "1",
+       "path": "/Characteristics (White Border)/Life Number/1",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1565,
+        2140,
+        1615,
+        2232
+       ]
+      },
+      {
+       "name": "0",
+       "path": "/Characteristics (White Border)/Life Number/0",
+       "kind": "pixel",
+       "visible": false,
+       "bbox": [
+        1555,
+        2141,
+        1638,
+        2234
+       ]
+      }
+     ],
+     "radio": true
+    },
+    {
+     "name": "LIFE",
+     "path": "/Characteristics (White Border)/LIFE",
+     "kind": "pixel",
+     "visible": true,
+     "bbox": [
+      1551,
+      2277,
+      1638,
+      2309
+     ]
+    },
+    {
+     "name": "Type",
+     "path": "/Characteristics (White Border)/Type",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      842,
+      2350,
+      959,
+      2398
+     ],
+     "text": "Type",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 52.08,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -20.0,
+      "justify": 2,
+      "origin": [
+       900.63,
+       2386.5
+      ]
+     }
+    },
+    {
+     "name": "Name",
+     "path": "/Characteristics (White Border)/Name",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      746,
+      2213,
+      1056,
+      2294
+     ],
+     "text": "Name",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Medium",
+       "MyriadPro-Regular"
+      ],
+      "size": 112.5,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -20.0,
+      "justify": 2,
+      "origin": [
+       105.0,
+       2208.14
+      ]
+     }
+    },
+    {
+     "name": "LEADER Logo",
+     "path": "/Characteristics (White Border)/LEADER Logo",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      790,
+      2114,
+      1004,
+      2154
+     ],
+     "text": "LEADER",
+     "editable": false,
+     "type": {
+      "fonts": [
+       "EurostileCondensedBQ-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 56.25,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": 490.0,
+      "justify": 2,
+      "origin": [
+       427.59,
+       2113.38
+      ]
+     }
+    },
+    {
+     "name": "Power",
+     "path": "/Characteristics (White Border)/Power",
+     "kind": "type",
+     "visible": true,
+     "bbox": [
+      1209,
+      65,
+      1544,
+      180
+     ],
+     "text": "X000",
+     "editable": true,
+     "type": {
+      "fonts": [
+       "Roboto-Bold",
+       "MyriadPro-Regular"
+      ],
+      "size": 100.0,
+      "color": [
+       0,
+       0,
+       0
+      ],
+      "tracking": -60.0,
+      "justify": 1,
+      "origin": [
+       988.88,
+       74.85
+      ]
+     }
+    }
+   ],
+   "radio": false
+  }
+ ]
+}
