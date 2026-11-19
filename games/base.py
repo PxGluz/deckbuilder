@@ -66,6 +66,26 @@ class Game:
     # crushes the watermark region to black and is not recoverable
     # without re-downloading.
     clean_on_import: bool = False
+    # Colours that never count against the restriction (Riftbound Colorless).
+    neutral_colors: list = field(default_factory=list)
+    # What the per-card copy limit counts by: "id" (each image file) or
+    # "name" (alt arts / showcase printings share the limit).
+    copies_by: str = "id"
+    # Optional extra zones, all declared so the UI stays generic:
+    #   champion  -- one deck card that must match the identity's "champion"
+    #                field (Riftbound's Chosen Champion); counts in the deck
+    #   side      -- zones filled by card type (Riftbound battlefields)
+    #   runes     -- a resource deck split across the identity's colours,
+    #                built with a ratio control rather than card by card
+    champion: Optional[Zone] = None
+    side: list = field(default_factory=list)
+    runes: Optional[Zone] = None
+    # cap on cards flagged "signature", which must also match the champion
+    signature_max: Optional[int] = None
+    # UI names for the shared filter slots, e.g. {"cost": "Energy"}; keys are
+    # color, cat, attr, rarity, cost, counter, ram, type, power
+    labels: dict = field(default_factory=dict)
+    color_hex: dict = field(default_factory=dict)
     # Filled in by each game module:
     fetch: Optional[Callable] = None          # (progress, force) -> dict
     list_sets: Optional[Callable] = None
@@ -98,6 +118,14 @@ class Game:
             "restriction": self.restriction,
             "watermarked": self.watermarked,
             "restrictionNote": self.restriction_note,
+            "neutralColors": list(self.neutral_colors),
+            "copiesBy": self.copies_by,
+            "champion": asdict(self.champion) if self.champion else None,
+            "side": [asdict(z) for z in self.side],
+            "runes": asdict(self.runes) if self.runes else None,
+            "signatureMax": self.signature_max,
+            "labels": dict(self.labels),
+            "colorHex": dict(self.color_hex),
             "customSet": CUSTOM_SET,
             "notes": self.notes,
         }

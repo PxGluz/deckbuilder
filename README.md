@@ -27,6 +27,7 @@ work) and it is picked up automatically. None are bundled.
 |---|---|---|---|
 | `onepiece` | One Piece TCG | en.onepiece-cardgame.com (HTML) | ~4800 |
 | `cyberpunk` | Cyberpunk TCG | api.netdeck.gg (JSON API) | 151 |
+| `riftbound` | Riftbound | content.publishing.riotgames.com (the gallery's JSON API) | ~1400 |
 
 Each game lives in one file under `games/`, declaring its scraper, how its
 card records map onto the common schema, and its deck rules. Everything else
@@ -38,8 +39,16 @@ line in `games/__init__.py`**.
 games/base.py        Zone + Game dataclasses, the common card record
 games/onepiece.py    scraper orchestration + One Piece rules
 games/cyberpunk.py   netdeck API scraper + Cyberpunk rules
+games/riftbound.py   Riot content API scraper + Riftbound rules
 games/__init__.py    registry, shared fetch runner, per-game metadata
 ```
+
+A game can also declare extra zones, all generic in the builder: a
+`champion` zone (one deck card that must match the identity's champion),
+`side` zones filled by card type (battlefields), a `runes` zone built as a
+ratio across the identity's colours, a `signature_max`, `copies_by="name"`
+so alt arts share the copy limit, and `labels` that rename the shared filter
+slots (Riftbound's cost is *Energy*, colour is *Domain*, ...).
 
 Card libraries are stored per game:
 
@@ -53,12 +62,22 @@ data/<game>/custom/...
 
 Declared per game and enforced live in the builder:
 
-| | One Piece | Cyberpunk (Standard) |
-|---|---|---|
-| Identity zone | 1 Leader | **3 Legends**, 1 copy each, all different cards |
-| Deck | exactly 50, max 4 copies | **40–50**, max 3 copies |
-| Restriction | deck shares a colour with the Leader | **RAM**: per colour, a deck card's RAM must not exceed the RAM your Legends provide in that colour |
-| Illegal cards | — | rejected (the API marks them) |
+| | One Piece | Cyberpunk (Standard) | Riftbound |
+|---|---|---|---|
+| Identity zone | 1 Leader | **3 Legends**, 1 copy each, all different cards | 1 **Champion Legend** |
+| Deck | exactly 50, max 4 copies | **40–50**, max 3 copies | **exactly 40** incl. the Chosen Champion, max 3 per card name |
+| Restriction | deck shares a colour with the Leader | **RAM**: per colour, a deck card's RAM must not exceed the RAM your Legends provide in that colour | **Domain identity**: every domain on a card must be one of the Legend's two (Colorless fits anywhere) |
+| Extra zones | — | — | **Chosen Champion** (a champion unit of the Legend's champion), **3 Battlefields** (different names), **12 Runes** split by a ratio slider |
+| Illegal cards | — | rejected (the API marks them) | tokens are rejected |
+
+Riftbound in the builder: pick a Legend, then the first matching champion unit
+you click becomes the Chosen Champion (further copies go to the main deck).
+Battlefield and rune cards go to their own zones. The rune panel starts at an
+even split. A slider sets the ratio, and each domain has a dropdown for which
+rune printing gets printed. Battlefields are rotated to portrait on download
+so they print in the same 3×3 grid. Signature cards are not limited or
+tied to the Legend's champion (set `signature_max` in `games/riftbound.py` to
+turn that rule on).
 
 The identity zone is picked first: the gallery shows only those cards until it
 is full, then switches to deck-legal cards. **Change** reopens it.

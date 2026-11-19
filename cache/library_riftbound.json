@@ -1,0 +1,40 @@
+{
+ "series": {
+  "UNL": {
+   "label": "Unleashed (UNL)",
+   "fetched": "2026-11-19T13:51:16+00:00",
+   "cards": 288,
+   "meta": 288
+  },
+  "VEN": {
+   "label": "Vendetta (VEN)",
+   "fetched": "2026-11-19T13:51:16+00:00",
+   "cards": 237,
+   "meta": 237
+  },
+  "OGN": {
+   "label": "Origins (OGN)",
+   "fetched": "2026-11-19T13:51:16+00:00",
+   "cards": 352,
+   "meta": 352
+  },
+  "SFD": {
+   "label": "Spiritforged (SFD)",
+   "fetched": "2026-11-19T13:51:16+00:00",
+   "cards": 288,
+   "meta": 288
+  },
+  "RAD": {
+   "label": "Radiance (RAD)",
+   "fetched": "2026-11-19T13:51:16+00:00",
+   "cards": 219,
+   "meta": 219
+  },
+  "OGS": {
+   "label": "Proving Grounds (OGS)",
+   "fetched": "2026-11-19T13:51:16+00:00",
+   "cards": 24,
+   "meta": 24
+  }
+ }
+}

@@ -6,6 +6,7 @@ To add a game: write a module here exposing GAME (a games.base.Game) and list
 it in _MODULES below. Everything else -- gallery, filters, previews, deck
 rules, PDF export, viewer -- picks it up without further changes.
 """
+import inspect
 import json
 import os
 import threading
@@ -13,7 +14,7 @@ from datetime import datetime, timezone
 
 from .base import CACHE_DIR, CUSTOM_SET, DATA_DIR, LOOSE_SET, Game, Zone, safe  # noqa: F401
 
-_MODULES = ["onepiece", "cyberpunk"]
+_MODULES = ["onepiece", "cyberpunk", "riftbound"]
 
 GAMES = {}
 for _name in _MODULES:
@@ -129,7 +130,8 @@ def _run(game, force, sets, images):
                    log=[], started=ctx.now(), finished=None, cancel=False)
     try:
         kw = {"force": force, "sets": sets}
-        if game.code == "onepiece":
+        # only pass "details only" to scrapers that support it
+        if "images" in inspect.signature(game.fetch).parameters:
             kw["images"] = images
         res = game.fetch(ctx, **kw) or {}
         meta = load_meta(game)

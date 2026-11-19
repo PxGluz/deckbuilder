@@ -44,7 +44,22 @@ PICKER_HTML = """<div class="gp" id="gamePick">
 </div>"""
 
 # hrefFor(code) decides where picking a game navigates; each page supplies it.
+# applyFilterLabels renames the shared filter slots to the game's own terms
+# (Riftbound's "cost" is Energy, its "colour" is Domain, ...).
 PICKER_JS = """
+const FILTER_SLOTS={'#fColor':'color','#fCat':'cat','#fAttr':'attr','#fRar':'rarity',
+  '#fCost':'cost','#fCtr':'counter','#fRam':'ram','#fType':'type',
+  '#fPmin':['power',' min'],'#fPmax':['power',' max']};
+function applyFilterLabels(labels){
+  labels=labels||{};
+  Object.entries(FILTER_SLOTS).forEach(([sel,k])=>{
+    const el=document.querySelector(sel); if(!el) return;
+    const lab=el.closest('.f')&&el.closest('.f').querySelector('label'); if(!lab) return;
+    if(lab.dataset.dflt===undefined) lab.dataset.dflt=lab.textContent;
+    const key=Array.isArray(k)?k[0]:k, suf=Array.isArray(k)?k[1]:'';
+    lab.textContent=labels[key]?labels[key]+suf:lab.dataset.dflt;
+  });
+}
 function gpMark(g){
   return g.hasLogo
     ? `<img class="gp-mark" src="/logo/${encodeURIComponent(g.code)}" alt="">`

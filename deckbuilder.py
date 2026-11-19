@@ -396,8 +396,21 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(200, json.dumps(games.job_status()))
 
         if path == "/api/decks":
-            names = sorted(f[:-5] for f in os.listdir(DECK_DIR)
-                           if f.endswith(".json"))
+            # only this game's decks; files saved before decks recorded their
+            # game belong to the default one
+            g = game_for(urllib.parse.parse_qs(u.query))
+            default = games.DEFAULT if HAS_LIBRARY else None
+            names = []
+            for f in sorted(os.listdir(DECK_DIR)):
+                if not f.endswith(".json"):
+                    continue
+                try:
+                    with open(os.path.join(DECK_DIR, f), encoding="utf-8") as fh:
+                        dg = json.load(fh).get("game") or default
+                except Exception:
+                    continue
+                if g is None or dg == g.code:
+                    names.append(f[:-5])
             return self._send(200, json.dumps({"decks": names}))
 
         if path.startswith("/api/deck/"):
@@ -488,8 +501,14 @@ class Handler(BaseHTTPRequestHandler):
             name = safe_name(payload.get("name") or "deck")
             with open(os.path.join(DECK_DIR, name + ".json"), "w",
                       encoding="utf-8") as f:
+                g = game_for(payload.get("game"))
+                # entries is the full print order (what --export reads); the
+                # rest is the builder's own state, zone by zone
                 json.dump({"name": name,
-                           "leader": payload.get("leader"),
+                           "game": g.code if g else None,
+                           "identity": payload.get("identity") or [],
+                           "zones": payload.get("zones") or {},
+                           "deck": payload.get("deck"),
                            "entries": payload.get("entries", [])},
                           f, indent=2)
             return self._send(200, json.dumps({"ok": True, "name": name}))
@@ -575,6 +594,26 @@ aside{position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto;
 #leaderSlot .ld .n{flex:1;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #leaderSlot .none{background:#2a2213;border:1px solid #6b5416;color:#f0d79a;
   border-radius:8px;padding:8px 10px;font-size:12px}
+#zones .zh{display:flex;justify-content:space-between;color:#aab2c0;font-size:12px;
+  margin:10px 0 5px;text-transform:uppercase;letter-spacing:.4px}
+#zones .ld{display:flex;gap:9px;align-items:center;background:#202634;
+  border:1px solid #2f3a4d;border-radius:8px;padding:5px 8px;margin-bottom:5px}
+#zones .ld img{width:30px;border-radius:3px;display:block}
+#zones .ld .n{flex:1;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#zones .none{background:#1f2430;border:1px dashed #3a4456;color:#9aa4b5;
+  border-radius:8px;padding:7px 9px;font-size:12px}
+.runes{background:#202634;border:1px solid #2f3a4d;border-radius:8px;padding:8px 9px}
+.runes .rr{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:12px}
+.runes .rr .cn{flex:1}
+.runes .rr b{min-width:18px;text-align:center}
+.runes .rr button{padding:1px 8px;line-height:1.2}
+.runes .rr select{font-size:11px;padding:2px 4px;max-width:118px}
+.runes input[type=range]{width:100%;margin:6px 0 2px;accent-color:#2f6feb}
+.runes .ends{display:flex;justify-content:space-between;font-size:11px;color:#7c8698}
+#checks{margin:8px 0 10px;font-size:12px}
+#checks .ck{display:flex;justify-content:space-between;padding:1px 0;color:#aab2c0}
+#checks .ck.ok b{color:#5fbf7f}
+#checks .ck.bad b{color:#ff8080}
 .swatch{display:inline-block;width:10px;height:10px;border-radius:50%;
   margin-right:4px;vertical-align:-1px;box-shadow:0 0 0 1px #0006}
 .overlimit{color:#ff8080;font-weight:600}
@@ -616,7 +655,7 @@ __PICKER_CSS__
 </style></head><body>
 <div id="hoverPrev"><img alt=""></div>
 <div id="libWrap"><div id="lib">
-  <h2>Card libraries &mdash; en.onepiece-cardgame.com</h2>
+  <h2 id="libTitle">Card libraries</h2>
   <div id="libList"></div>
   <div id="libFoot">
     <label class="chk"><input type="checkbox" id="libAll"> select all</label>
@@ -667,7 +706,9 @@ __PICKER_CSS__
     <div class="stat"><span>Unique</span><b id="sUniq">0</b></div>
     <div class="stat"><span>Total cards</span><b id="sTot">0</b></div>
     <div class="stat"><span>Pages</span><b id="sPg">0</b></div>
+    <div id="checks"></div>
     <div id="leaderSlot"></div>
+    <div id="zones"></div>
     <div class="hint" id="deckHint">Click a card to add, right-click to remove.</div>
     <div id="deck"></div>
     <div class="tag" id="dataTag"></div>
@@ -732,7 +773,136 @@ function restrictionOk(c){
     const prov=ramProvided();
     return cc.some(col=>(prov[col]||0)>=c.ram);
   }
+  if(kind==='domain'){                  // every domain must be the identity's
+    const ic=identColors(), neu=(RULES.neutralColors||[]);
+    return cc.filter(x=>!neu.includes(x)).every(x=>ic.includes(x));
+  }
   return true;
+}
+
+// ---- optional zones (Riftbound): Chosen Champion, battlefields, runes ----
+// SIDE holds every zone that is neither the identity nor the main deck, keyed
+// by the zone's code, each a [{id,qty}] list like DECK.
+let SIDE={};
+const champZ=()=>(RULES&&RULES.champion)||null;
+const sideZs=()=>(RULES&&RULES.side)||[];
+const runeZ=()=>(RULES&&RULES.runes)||null;
+function zoneArr(code){ return SIDE[code]||(SIDE[code]=[]); }
+function zcount(code){ return (SIDE[code]||[]).reduce((a,d)=>a+d.qty,0); }
+function zoneByCode(code){
+  return [champZ(),runeZ()].concat(sideZs()).find(z=>z&&z.code===code)||null; }
+function catIs(c,t){ return !!t && String(c.cat||'').toUpperCase()===String(t).toUpperCase(); }
+function legendChampion(){
+  for(const d of IDENT){ const c=card(d.id); if(c.champion) return c.champion; }
+  return null;
+}
+// signature cards may only be for the identity's champion
+function signatureOk(c){
+  return !(c.signature && RULES && RULES.signatureMax!=null)
+      || c.champion===legendChampion();
+}
+function fitsDeck(c){ return restrictionOk(c) && signatureOk(c); }
+// copy limits count by card name where printings share one (showcase arts)
+function ckey(c){ return (RULES&&RULES.copiesBy==='name')
+  ? String(c.name||c.id).toLowerCase() : c.id; }
+function copiesUsed(c){
+  const k=ckey(c), cz=champZ();
+  const pool=DECK.concat(cz?(SIDE[cz.code]||[]):[]);
+  return pool.reduce((a,d)=>a+(ckey(card(d.id))===k?d.qty:0),0);
+}
+function signatureCount(){
+  return DECK.reduce((a,d)=>a+(card(d.id).signature?d.qty:0),0);
+}
+// main deck size, including a champion zone that counts toward it
+function deckTotal(){
+  const cz=champZ();
+  return deckCount()+((cz&&cz.counts_toward_total)?zcount(cz.code):0);
+}
+// which zone a click on this card should fill
+function targetZone(c){
+  if(isIdentity(c)) return 'identity';
+  for(const z of sideZs()) if(catIs(c,z.card_type)) return z.code;
+  const rz=runeZ(); if(rz && catIs(c,rz.card_type)) return rz.code;
+  const cz=champZ();
+  if(cz && catIs(c,cz.card_type) && c.champion && c.champion===legendChampion()
+     && zcount(cz.code)<(cz.max||1)) return cz.code;
+  return 'deck';
+}
+function addZone(code,id,n){
+  const z=zoneByCode(code), arr=zoneArr(code), c=card(id);
+  if(n>0){
+    if(c.legal===false){ say(`${c.name||'That card'} is not legal in this format.`); return; }
+    if(!identityFull()){ say(`Pick ${iz().min} ${iz().label} first.`); return; }
+    if(!restrictionOk(c)){ say(RULES.restrictionNote||'That card does not fit your '+iz().label+'.'); return; }
+    if(z.max!=null && zcount(code)+n>z.max){ say(`${z.label}: at most ${z.max}.`); return; }
+    if(z.copies!=null && copiesLeft(arr,z.copies,id)<n){
+      say(`${z.label}: only ${z.copies} of each card.`); return; }
+    if(z.unique_by){
+      const key=String(c[z.unique_by]||'').toLowerCase();
+      if(arr.some(d=>d.id!==id && String(card(d.id)[z.unique_by]||'').toLowerCase()===key)){
+        say(`${z.label} must all be different — "${esc(String(c[z.unique_by]))}" is already in.`);
+        return; }
+    }
+    // the champion shares the main deck's per-name copy limit
+    const cz=champZ();
+    if(cz && code===cz.code && dz().copies!=null && copiesUsed(c)+n>dz().copies){
+      say(`At most ${dz().copies} copies of ${c.name}.`); return; }
+  }
+  const e=arr.find(d=>d.id===id);
+  if(e){ e.qty+=n; if(e.qty<=0) SIDE[code]=arr.filter(d=>d.id!==id); }
+  else if(n>0) arr.push({id,qty:n});
+  render();
+}
+// drop whatever no longer fits after the identity changes; returns how many
+function pruneToIdentity(){
+  let dropped=0;
+  const keep=(arr,ok)=>arr.filter(d=>{ if(ok(card(d.id))) return true; dropped+=d.qty; return false; });
+  DECK=keep(DECK,fitsDeck);
+  const cz=champZ(), lc=legendChampion();
+  Object.keys(SIDE).forEach(code=>{
+    SIDE[code]=keep(SIDE[code],c=>restrictionOk(c)
+      && !(cz && code===cz.code && c.champion!==lc));
+  });
+  return dropped;
+}
+
+// ---- runes: built as a ratio across the identity's colours ----
+function runeCards(col){
+  const rz=runeZ(); if(!rz) return [];
+  return CARDS.filter(c=>catIs(c,rz.card_type)&&(c.colors||[]).includes(col));
+}
+function runeCount(col){
+  const rz=runeZ(); if(!rz) return 0;
+  return (SIDE[rz.code]||[]).reduce((a,d)=>a+((card(d.id).colors||[]).includes(col)?d.qty:0),0);
+}
+// the printing new runes of a colour use: whichever you already picked,
+// else the plain (Common) one
+function runeDefault(col){
+  const rz=runeZ();
+  const have=(SIDE[rz.code]||[]).find(d=>(card(d.id).colors||[]).includes(col));
+  if(have) return have.id;
+  const list=runeCards(col);
+  return (list.find(c=>/common/i.test(c.rarity||''))||list[0]||{}).id;
+}
+function setRuneCount(col,n,artId){
+  const rz=runeZ(); if(!rz) return;
+  const id=artId||runeDefault(col); if(!id) return;
+  SIDE[rz.code]=zoneArr(rz.code).filter(d=>!(card(d.id).colors||[]).includes(col));
+  if(n>0) SIDE[rz.code].push({id,qty:n});
+}
+function runeAdjust(col,delta){
+  const rz=runeZ(); if(!rz) return;
+  if(delta>0){
+    if(rz.max!=null && zcount(rz.code)>=rz.max){ say(`${rz.label}: exactly ${rz.max}. Lower another colour first.`); return; }
+    setRuneCount(col,runeCount(col)+1);
+  } else if(runeCount(col)>0) setRuneCount(col,runeCount(col)-1);
+  render();
+}
+// split the rune deck evenly across the identity's colours
+function runeAutoSplit(){
+  const rz=runeZ(), cols=identColors(); if(!rz||!cols.length) return;
+  const total=rz.max||rz.min||0, base=Math.floor(total/cols.length);
+  cols.forEach((col,i)=>setRuneCount(col,base+(i<total%cols.length?1:0)));
 }
 function copiesLeft(zoneArr,limit,id){
   if(limit==null) return Infinity;
@@ -751,7 +921,10 @@ function updateHint(){
     ? `Showing ${iz().label} cards only \u2014 pick ${iz().min} to start.`
     : 'Click a card to add, right-click to remove.';
 }
-function qty(id){const e=DECK.find(d=>d.id===id);return e?e.qty:0}
+function qty(id){                       // copies of this exact card, any zone
+  let n=0; DECK.concat(...Object.values(SIDE)).forEach(d=>{ if(d.id===id) n+=d.qty; });
+  return n;
+}
 function identQty(id){const e=IDENT.find(d=>d.id===id);return e?e.qty:0}
 
 function addIdentity(id,n){
@@ -774,24 +947,40 @@ function addIdentity(id,n){
   const e=IDENT.find(d=>d.id===id);
   if(e) e.qty+=n; else IDENT.push({id,qty:n});
   // dropping now-illegal cards keeps the deck valid after an identity change
-  const before=deckCount();
-  DECK=DECK.filter(d=>restrictionOk(card(d.id)));
-  const dropped=before-deckCount();
-  if(identityFull()) IDENT_MODE=false;
+  const dropped=pruneToIdentity();
+  if(identityFull()){
+    IDENT_MODE=false;
+    const rz=runeZ();
+    if(rz && !zcount(rz.code)) runeAutoSplit();   // start from an even split
+  }
   render();
   if(dropped) say(`${dropped} card(s) removed: they no longer fit your ${iz().label}.`);
 }
 
-function add(id,n){
+function add(id,n,toDeck){            // toDeck: "+" on a deck row never reroutes
   const c=card(id);
   if(n>0 && c.legal===false){ say(`${c.name||'That card'} is not legal in this format.`); return; }
   if(isIdentity(c)) return addIdentity(id,n);
+  if(n<0){
+    // take it out of whichever zone holds it, main deck first
+    if(!DECK.some(d=>d.id===id)){
+      const code=Object.keys(SIDE).find(k=>(SIDE[k]||[]).some(d=>d.id===id));
+      if(code) addZone(code,id,n);
+      return;
+    }
+  } else {
+    const zc=toDeck?'deck':targetZone(c);
+    if(zc!=='deck') return addZone(zc,id,n);
+  }
   if(n>0){
     if(!identityFull()){ say(`Pick ${iz().min} ${iz().label} before adding cards.`); return; }
     if(!restrictionOk(c)){ say(RULES.restrictionNote||'That card does not fit your '+iz().label+'.'); return; }
+    if(!signatureOk(c)){ say(`Signature cards must be for ${legendChampion()||'your champion'}.`); return; }
     const z=dz();
-    if(z.max!=null && deckCount()+n>z.max){ say(`${z.label} is limited to ${z.max} cards.`); return; }
-    if(copiesLeft(DECK,z.copies,id)<n){ say(`At most ${z.copies} copies of a card.`); return; }
+    if(z.max!=null && deckTotal()+n>z.max){ say(`${z.label} is limited to ${z.max} cards.`); return; }
+    if(z.copies!=null && copiesUsed(c)+n>z.copies){ say(`At most ${z.copies} copies of a card.`); return; }
+    if(c.signature && RULES.signatureMax!=null && signatureCount()+n>RULES.signatureMax){
+      say(`At most ${RULES.signatureMax} Signature cards in total.`); return; }
   }
   const e=DECK.find(d=>d.id===id);
   if(e){e.qty+=n; if(e.qty<=0) DECK=DECK.filter(d=>d.id!==id);}
@@ -799,10 +988,13 @@ function add(id,n){
   render();
 }
 
-function clearDeck(){ IDENT=[]; DECK=[]; IDENT_MODE=true; render(); }
+function clearDeck(){ IDENT=[]; DECK=[]; SIDE={}; IDENT_MODE=true; render(); }
 
-// identity cards first, then the rest -- used for export and for saving
-function deckEntries(){ return IDENT.concat(DECK); }
+// print order: identity, champion, side zones (battlefields), main deck, runes
+function deckEntries(){
+  const z=c=>c?(SIDE[c.code]||[]):[];
+  return IDENT.concat(z(champZ()), ...sideZs().map(z), DECK, z(runeZ()));
+}
 
 function fv(id){const e=$(id);return e?e.value:'';}
 function activeFilterCount(){
@@ -822,7 +1014,7 @@ function visibleCards(){
     // game's rule. "Change" on the panel goes back to the identity list.
     if(IDENT_MODE){ if(!isIdentity(c)) return false; }
     else if(isIdentity(c)) return false;
-    else if(!restrictionOk(c)) return false;
+    else if(!fitsDeck(c)) return false;
     if(set){ if(c.set!==set) return false; }
     else if(!showCustom && c.set===CUSTOM_SET) return false;
     if(col && !(c.colors||[]).includes(col)) return false;
@@ -898,7 +1090,7 @@ function render(){
     || `<div class="hint">No images found in the data folder yet.</div>`;
 
   $('#deck').innerHTML = DECK.map(d=>`<div class="row" data-id="${esc(d.id)}">
-      <span class="t" title="${esc(d.id)}">${esc(name(d.id))}</span>
+      <span class="t" title="${esc(d.id)}">${esc(card(d.id).name||name(d.id))}</span>
       <button data-m="${esc(d.id)}">-</button><b>${d.qty}</b>
       <button data-p="${esc(d.id)}">+</button></div>`).join('');
 
@@ -917,18 +1109,19 @@ function render(){
     : `<div class="none">Pick ${z.min} ${esc(z.label)} card(s) to start.
          ${esc((RULES&&RULES.restrictionNote)||'')}</div>`;
   updateHint();
+  renderZones();
 
-  const tot=deckCount();
+  const tot=deckTotal();
   const over=(zd.max!=null && tot>zd.max);
   const short=(zd.min!=null && tot<zd.min);
   $('#sUniq').textContent=DECK.length;
   $('#sTot').innerHTML=`<span class="${over||short?'overlimit':''}">${tot}</span>`
     +(zd.max!=null?` / ${zd.max}`:'')
     +(zd.min!=null&&zd.min!==zd.max?` <span class="tag">(min ${zd.min})</span>`:'');
-  const totalWithIdent=tot+identCount();
-  $('#sPg').textContent=Math.ceil(totalWithIdent/PER)||0;
+  renderChecks();
 
   const seq=[]; deckEntries().forEach(d=>{for(let i=0;i<d.qty;i++)seq.push(d.id)});
+  $('#sPg').textContent=Math.ceil(seq.length/PER)||0;
   let html='';
   for(let p=0;p<Math.ceil(seq.length/PER);p++){
     const ch=seq.slice(p*PER,(p+1)*PER);
@@ -939,6 +1132,98 @@ function render(){
   }
   $('#pages').innerHTML=html;
 }
+
+const L=(k,dflt)=>(RULES&&RULES.labels&&RULES.labels[k])||dflt;
+function zslot(code,d){
+  const c=card(d.id);
+  return `<div class="ld" data-id="${esc(d.id)}"><img src="${thumb(d.id,90)}">
+    <span class="n"><b>${esc(c.name||name(d.id))}</b>${d.qty>1?' x'+d.qty:''}</span>
+    <button data-zdrop="${esc(code)}" data-zid="${esc(d.id)}">Remove</button></div>`;
+}
+// Champion / battlefield / rune panels; empty for games without those zones
+function renderZones(){
+  const box=$('#zones'); if(!box) return;
+  if(!RULES || !IDENT.length){ box.innerHTML=''; return; }
+  const head=(z,n)=>{
+    const bad=n<(z.min||0)||(z.max!=null&&n>z.max);
+    return `<div class="zh"><span>${esc(z.label)}</span>
+      <span class="${bad?'overlimit':''}">${n}/${z.max!=null?z.max:z.min}</span></div>`;
+  };
+  let h='';
+  const cz=champZ();
+  if(cz){
+    const arr=SIDE[cz.code]||[], lc=legendChampion();
+    h+=head(cz,zcount(cz.code));
+    h+=arr.length?arr.map(d=>zslot(cz.code,d)).join('')
+      :`<div class="none">${lc?`Click a ${esc(lc)} champion unit to make it your ${esc(cz.label)}.`
+                               :'Pick a '+esc(iz().label)+' first.'}</div>`;
+  }
+  sideZs().forEach(z=>{
+    const arr=SIDE[z.code]||[];
+    h+=head(z,zcount(z.code));
+    h+=arr.length?arr.map(d=>zslot(z.code,d)).join('')
+      :`<div class="none">Click ${esc(z.label)} cards in the gallery to add them
+         (${esc(L('cat','Category'))} filter: ${esc(z.card_type)}).</div>`;
+  });
+  const rz=runeZ();
+  if(rz){
+    const cols=identColors();
+    h+=head(rz,zcount(rz.code))+'<div class="runes">'+cols.map(col=>{
+      const list=runeCards(col), cur=runeDefault(col);
+      return `<div class="rr"><span class="swatch" style="background:${COLOR_HEX[col]||'#888'}"></span>
+        <span class="cn">${esc(col)}</span>
+        <button data-rune="${esc(col)}" data-d="-1">-</button>
+        <b data-runen="${esc(col)}">${runeCount(col)}</b>
+        <button data-rune="${esc(col)}" data-d="1">+</button>
+        <select data-runeart="${esc(col)}" title="Printing used for these runes">${list.map(c=>
+          `<option value="${esc(c.id)}"${c.id===cur?' selected':''}>${esc(c.code||name(c.id))} ${esc(c.rarity||'')}</option>`).join('')}</select></div>`;
+    }).join('')
+    +(cols.length===2
+      ? `<input type="range" id="runeRatio" min="0" max="${rz.max||rz.min}" value="${runeCount(cols[1])}">
+         <div class="ends"><span>&larr; more ${esc(cols[0])}</span>
+           <button data-runesplit="1" style="padding:0 7px;font-size:11px">even split</button>
+           <span>more ${esc(cols[1])} &rarr;</span></div>`:'')
+    +'</div>';
+  }
+  box.innerHTML=h;
+}
+// one line per rule with a tick or cross, so the deck's state reads at a glance
+function renderChecks(){
+  const el=$('#checks'); if(!el) return;
+  if(!RULES){ el.innerHTML=''; return; }
+  const rows=[];
+  const line=(label,n,min,max)=>{
+    const ok=(min==null||n>=min)&&(max==null||n<=max);
+    const lim=max!=null?(min!=null&&min!==max?` (${min}-${max})`:` / ${max}`):(min!=null?` / ${min}+`:'');
+    rows.push(`<div class="ck ${ok?'ok':'bad'}"><span>${esc(label)}</span><b>${n}${lim} ${ok?'&#10003;':'&#10007;'}</b></div>`);
+  };
+  const z=iz(); line(z.label,identCount(),z.min,z.max);
+  const cz=champZ(); if(cz) line(cz.label,zcount(cz.code),cz.min,cz.max);
+  const d=dz(); line(d.label,deckTotal(),d.min,d.max);
+  if(RULES.signatureMax!=null) line('Signature cards',signatureCount(),null,RULES.signatureMax);
+  sideZs().concat(runeZ()?[runeZ()]:[]).forEach(s=>line(s.label,zcount(s.code),s.min,s.max));
+  el.innerHTML=rows.join('');
+}
+$('#zones').addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t) return;
+  if(t.dataset.zdrop) addZone(t.dataset.zdrop,t.dataset.zid,-1);
+  if(t.dataset.rune) runeAdjust(t.dataset.rune,+t.dataset.d);
+  if(t.dataset.runesplit){ runeAutoSplit(); render(); }
+});
+$('#zones').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.runeart){
+    setRuneCount(t.dataset.runeart,runeCount(t.dataset.runeart),t.value); render(); }
+  if(t.id==='runeRatio') render();       // drag finished: redraw everything
+});
+// while dragging only the numbers update -- re-rendering would drop the drag
+$('#zones').addEventListener('input',e=>{
+  if(e.target.id!=='runeRatio') return;
+  const cols=identColors(), rz=runeZ(), v=+e.target.value;
+  // value is the right-hand colour's share, so dragging right gives it more
+  setRuneCount(cols[1],v); setRuneCount(cols[0],(rz.max||rz.min||0)-v);
+  document.querySelectorAll('#zones [data-runen]').forEach(b=>b.textContent=runeCount(b.dataset.runen));
+});
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const name=id=>id.split('/').pop().replace(/\.[^.]+$/,'');
 
@@ -947,7 +1232,7 @@ $('#gallery').addEventListener('click',e=>{
 $('#gallery').addEventListener('contextmenu',e=>{
   const c=e.target.closest('.card'); if(c){e.preventDefault(); add(c.dataset.id,-1);}});
 $('#deck').addEventListener('click',e=>{
-  if(e.target.dataset.p) add(e.target.dataset.p,1);
+  if(e.target.dataset.p) add(e.target.dataset.p,1,true);
   if(e.target.dataset.m) add(e.target.dataset.m,-1);});
 $('#leaderSlot').addEventListener('click',e=>{
   if(e.target.dataset.identedit){ IDENT_MODE=true; render(); }
@@ -978,7 +1263,8 @@ $('#fClear').onclick=()=>{
 $('#save').onclick=async()=>{
   const name=$('#deckName').value||'deck';
   await fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name,game:GAME,identity:IDENT,entries:deckEntries()})});
+    body:JSON.stringify({name,game:GAME,identity:IDENT,zones:SIDE,deck:DECK,
+                         entries:deckEntries()})});
   await loadDeckList(); alert('Saved deck "'+name+'"');
 };
 $('#deckSel').onchange=async e=>{
@@ -989,8 +1275,15 @@ $('#deckSel').onchange=async e=>{
   // identity cards are stored separately; older decks are recovered by type
   IDENT=(d.identity&&d.identity.length)?d.identity.slice()
        :(d.leader?[{id:d.leader,qty:1}]:all.filter(e=>isIdentity(card(e.id))));
-  const idset=new Set(IDENT.map(e=>e.id));
-  DECK=all.filter(e=>!idset.has(e.id));
+  SIDE={};
+  if(Array.isArray(d.deck)){              // saved zone by zone
+    DECK=d.deck.map(e=>({id:e.id,qty:e.qty}));
+    Object.entries(d.zones||{}).forEach(([k,v])=>{
+      SIDE[k]=(v||[]).map(e=>({id:e.id,qty:e.qty})); });
+  } else {
+    const idset=new Set(IDENT.map(e=>e.id));
+    DECK=all.filter(e=>!idset.has(e.id));
+  }
   IDENT_MODE=!identityFull();
   $('#deckName').value=d.name||'deck'; render();
 };
@@ -1032,7 +1325,7 @@ function hpPlace(x,y){
 function hpHide(){ HP.classList.remove('on'); hpId=null; }
 
 document.addEventListener('mousemove',e=>{
-  const el=e.target.closest && e.target.closest('#gallery .card, #deck .row, #leaderSlot .ld');
+  const el=e.target.closest && e.target.closest('#gallery .card, #deck .row, #leaderSlot .ld, #zones .ld');
   if(el && el.dataset.id){
     if(el.dataset.id!==hpId){
       hpId=el.dataset.id;
@@ -1131,7 +1424,7 @@ async function refreshCards(){
 }
 
 async function loadDeckList(){
-  const d=await (await fetch('/api/decks')).json();
+  const d=await (await fetch(api('/api/decks'))).json();
   $('#deckSel').innerHTML='<option value="">load deck...</option>'+
     d.decks.map(n=>`<option>${esc(n)}</option>`).join('');
 }
@@ -1142,7 +1435,10 @@ __PICKER_JS__
   CUSTOM_SET=d.customSet||'custom'; HASLIB=!!d.hasLibrary;
   GAME=d.game||GAME; GQ=GAME?('&game='+encodeURIComponent(GAME)):'';
   RULES=d.rules||RULES;
-  if(RULES){ IDENT_MODE=!identityFull(); }
+  if(RULES){ IDENT_MODE=!identityFull();
+             Object.assign(COLOR_HEX,RULES.colorHex||{});
+             applyFilterLabels(RULES.labels);
+             $('#libTitle').textContent='Card libraries — '+RULES.name; }
   buildGamePicker(d.games, GAME, c=>'/?game='+encodeURIComponent(c));
   if(!d.hasCleaner && $('#libClean')) $('#libClean').style.display='none';
   // every tab keeps the current game, including the one you are already on --

@@ -119,6 +119,8 @@ const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;',
 const COLOR_HEX={Red:'#d94141',Green:'#2f9e50',Blue:'#3a76d8',
                  Purple:'#9b55c9',Black:'#4a4a52',Yellow:'#d9b53a'};
 const fv=id=>{const e=$(id);return e?e.value:''};
+let LABELS={};                          // the game's names for shared fields
+const LB=(k,d)=>LABELS[k]||d;
 
 function activeCount(){
   return ['#fColor','#fCat','#fAttr','#fRar','#fCost','#fCtr','#fRam','#fType','#fPmin','#fPmax']
@@ -196,12 +198,13 @@ function show(i){
       +' &middot; '+esc(c.set)+'</div>'
     +'<table class="meta">'
     +row('Rarity',esc(c.rarity))
-    +row(c.life!=null?'Life':'Cost', c.life!=null?c.life:c.cost)
-    +row('Power',c.power)
-    +row('RAM',c.ram)
+    +row(c.life!=null?'Life':LB('cost','Cost'), c.life!=null?c.life:c.cost)
+    +row(LB('power','Power'),c.power)
+    +row(LB('ram','RAM'),c.ram)
     +row('Counter',c.counter)
-    +row('Colour',cols)
-    +row('Attribute',(c.attrs||[]).map(esc).join(' / '))
+    +row(LB('color','Colour'),cols)
+    +row(LB('attr','Attribute'),(c.attrs||[]).map(esc).join(' / '))
+    +row('Champion',esc(c.champion))
     +row('Block',c.block)
     +'</table>'
     +(types?'<div style="margin-bottom:10px">'+types+'</div>':'')
@@ -272,6 +275,13 @@ __PICKER_JS__
 (async()=>{
   const d=await (await fetch(api('/api/cards'))).json();
   CARDS=d.cards; GAME=d.game||GAME;
+  const R=d.rules||{};
+  LABELS=R.labels||{}; Object.assign(COLOR_HEX,R.colorHex||{});
+  applyFilterLabels(LABELS);
+  document.querySelectorAll('#sortSel option').forEach(o=>{
+    const k=o.value.replace('-',''), arrow=o.value.endsWith('-')?' ↓':' ↑';
+    if(k==='cost'||k==='power') o.textContent=LB(k,k[0].toUpperCase()+k.slice(1))+arrow;
+  });
   GQ=GAME?('&game='+encodeURIComponent(GAME)):'';
   const q=GAME?('?game='+encodeURIComponent(GAME)):'';
   $('#navDeck').href='/'+q; $('#navMaker').href='/maker'+q;
