@@ -86,9 +86,13 @@ Declared per game and enforced live in the builder:
 | Extra zones | — | — | **Chosen Champion** (a champion unit of the Legend's champion), **3 Battlefields** (different names), **12 Runes** split by a ratio slider |
 | Illegal cards | — | rejected (the API marks them) | tokens are rejected |
 
-Riftbound in the builder: pick a Legend, then the first matching champion unit
-you click becomes the Chosen Champion (further copies go to the main deck).
-Battlefield and rune cards go to their own zones. The rune panel starts at an
+Riftbound in the builder goes step by step. The gallery shows only Legends;
+after you pick one it shows only that champion's champion units, and the one
+you click becomes the Chosen Champion. Next it shows only Battlefields until
+you have picked 3. Then it shows the cards that can go in the main deck: no
+tokens, no rune cards (the rune panel builds those) and only your champion's
+Signature cards. Removing a pick in the panel takes the gallery back to that
+step; further copies of your champion still go to the main deck. The rune panel starts at an
 even split. A slider sets the ratio, and each domain has a dropdown for which
 rune printing gets printed. Battlefields are rotated to portrait on download
 so they print in the same 3×3 grid.
@@ -102,9 +106,8 @@ singleton by name. Basic lands and "a deck can have any number of cards named
 commanders'. Banned cards are rejected. Other legendary creatures can still
 go in the 99.
 
-Riftbound signature cards are not limited or
-tied to the Legend's champion (set `signature_max` in `games/riftbound.py` to
-turn that rule on).
+Riftbound Signature cards must be for the Legend's champion, but their number
+is not limited (set `signature_max` in `games/riftbound.py` to cap it).
 
 The identity zone is picked first: the gallery shows only those cards until it
 is full, then switches to deck-legal cards. **Change** reopens it.
@@ -156,6 +159,31 @@ table. Nothing is enforced.
   sideways, and so does their hover preview. Units fighting there go in **At
   battlefield**, the rest in **Base**. Runes have their own row under the hand,
   like DON!!: click the rune deck to channel one, click a rune to exhaust it.
+- Cyberpunk: dice down the left, then **Gigs** (dice only), the **Field**
+  (n / 5) and **Legends / Energy**. Start puts your three Legends there, in random order, face
+  down (right-click > Turn face up to call one), and any card moved into that
+  row turns face down. Face-down cards have no hover preview and are never
+  named in the log ("a face-down card" / "a face-down legend") until turned
+  face up. Legends have a purple LEGEND back, energy the normal yellow one. Each player gets
+  a d20, d12, d10, d8, d6 and d4 at their highest value, in their own colour
+  (cyan / pink). **Click a die to roll it** (it spins on both screens, online
+  too); right-click for +1 / -1, set a value, back to max, or move it to your
+  or your opponent's Gigs. A die keeps its owner's colour on either board.
+  Gigs shows the total as street cred. Dice can only be in Dice or Gigs.
+  Test decks: `streetkid-red-green` and `netrunner-blue-yellow`.
+- **Attaching cards** (every game): right-click a card > **Attach card
+  to...**, then click the card on the table it goes under. It sits behind that
+  card, each attached card sticking out below the one before (on both
+  boards). Hovering the main card previews it; hovering a strip previews that
+  attached card. Attached cards can't be picked as targets.
+  A DON!! card's right-click menu has **Attach to a card...** too; it works
+  like dropping the DON!! on the card. Attached DON!! stick out below the card
+  after its attached cards; clicking or right-clicking a DON!! strip acts on
+  the card (its menu can return them), and they come back at the next refresh.
+  Attached cards move with their card; when that card goes to a pile they go
+  to the same pile, and when it goes to the hand they stay where it was.
+  Right-click an attached card for **Detach** (or drag it off), or the main
+  card for **Detach all**.
 - **Spawn token** (games with token cards, i.e. Riftbound) opens a picker:
   choose the player, zone and how many. Tokens are marked TOKEN and disappear
   when they leave the table. Only tokens in Riot's card gallery are listed
@@ -168,6 +196,17 @@ table. Nothing is enforced.
   **Show hands** hides one player's hand for hot-seat play.
 - The table is kept in the browser (localStorage, one per game), so a reload
   or server restart doesn't lose a game in progress.
+
+## Tutorial
+
+The first time the app is opened in a browser, a guided tour walks through
+the real pages: it dims the screen, highlights one part at a time (game
+picker, cards, filters, deck panel, save, Export PDF, Viewer, Table controls,
+online play) and explains it in a box beside it. Next / Back or the arrow keys
+move through it; Esc ends it. Replay it any time from the **Help** tab.
+Someone joining an online match through a link doesn't get it (a guest who
+presses Help sees only the Table part). The tour lives in `ui_common.py`;
+the browser remembers it was shown in localStorage (`pdb-tutorial-seen`).
 
 ## Playing online
 
@@ -200,7 +239,13 @@ browser.
 - Guests (anyone coming through the link) can only use the Table, card
   images, the deck list and Upload deck. They can't open the deck builder,
   save, delete, export or refresh libraries.
-- The link lasts while the app runs; a new one is made after a restart.
+- **Leave** as the host closes the game for both players: your opponent sees
+  "The host closed the game", the link stops working (the tunnel is shut
+  down), and you keep the table as an offline game. A guest pressing Leave
+  just leaves; the room stays open for them to come back.
+- A new link can take up to half a minute to appear, and up to a minute
+  more before every internet provider's DNS knows it.
+- Otherwise the link lasts while the app runs; hosting again makes a new one.
   Quick tunnels are Cloudflare's free testing service, without an uptime
   guarantee. A third player who opens the link watches.
 - `online.py` holds the rooms, sync and tunnel; nothing is saved to disk.

@@ -444,6 +444,26 @@ class Handler(BaseHTTPRequestHandler):
         if path == "/":
             return self._send(200, HTML, "text/html; charset=utf-8")
 
+        if path == "/guide":
+            # the Help tab: restart the guided tour (ui_common.py) from the
+            # Deck Builder, keeping the game
+            q = urllib.parse.parse_qs(u.query)
+            dest = "/?tour=1" + ("&game=" + urllib.parse.quote(q["game"][0]) if q.get("game") else "")
+            self.send_response(302)
+            self.send_header("Location", dest)
+            self.end_headers()
+            return
+
+        if path == "/api/games":
+            # just the game list, for pages that don't need the cards
+            game = game_for(urllib.parse.parse_qs(u.query))
+            return self._send(200, json.dumps({
+                "current": game.code if game else None,
+                "games": ([{"code": g.code, "name": g.name, "short": g.short,
+                            "accent": g.accent, "hasLogo": bool(g.logo_path())}
+                           for g in (games.GAMES[c] for c in games.codes())]
+                          if HAS_LIBRARY else [])}))
+
         if path == "/api/cards":
             q = urllib.parse.parse_qs(u.query)
             game = game_for(q)
@@ -719,6 +739,9 @@ aside{position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto;
 #hoverPrev{position:fixed;z-index:60;pointer-events:none;opacity:0;
   transition:opacity .09s;display:none}
 #hoverPrev.on{display:block;opacity:1}
+/* Battlefields are stored portrait; the preview turns them back sideways */
+#hoverPrev.side{width:457px;height:330px}
+#hoverPrev.side img{position:absolute;left:63.5px;top:-63.5px;transform:rotate(-90deg)}
 #hoverPrev img{display:block;width:330px;border-radius:12px;
   box-shadow:0 10px 34px #000c,0 0 0 1px #ffffff22;background:#0d0f12}
 .row{cursor:default}
@@ -759,7 +782,7 @@ __PICKER_CSS__
 </div></div>
 <header>
   __PICKER_HTML__
-  <a class="nav on" id="navDeck" href="/">Deck Builder</a><a class="nav" id="navMaker" href="/maker">Card Maker</a><a class="nav" id="navViewer" href="/viewer">Viewer</a><a class="nav" id="navTable" href="/table">Table</a>
+  <a class="nav on" id="navDeck" href="/">Deck Builder</a><a class="nav" id="navMaker" href="/maker">Card Maker</a><a class="nav" id="navViewer" href="/viewer">Viewer</a><a class="nav" id="navTable" href="/table">Table</a><a class="nav" id="navGuide" href="/guide">Help</a>
   <input id="q" placeholder="Search cards..." style="width:150px">
   <select id="setSel" style="width:130px"><option value="">All sets</option></select>
   <label class="chk"><input type="checkbox" id="showCustom" checked> custom</label>
@@ -900,10 +923,20 @@ function legendChampion(){
 }
 // signature cards may only be for the identity's champion
 function signatureOk(c){
-  return !(c.signature && RULES && RULES.signatureMax!=null)
+  return !c.signature || !c.champion || !legendChampion()
       || c.champion===legendChampion();
 }
 function fitsDeck(c){ return restrictionOk(c) && signatureOk(c); }
+// Riftbound builds in steps: Legend, then its Chosen Champion, then the
+// battlefields, then the main deck. The gallery shows one step's cards at a
+// time; removing a pick from the panel steps back to it.
+function buildStep(){
+  if(IDENT_MODE) return 'identity';
+  const cz=champZ(), lc=legendChampion();
+  if(cz && lc && zcount(cz.code)<(cz.min||1)) return cz.code;
+  for(const z of sideZs()) if(zcount(z.code)<(z.min||0)) return z.code;
+  return 'deck';
+}
 // copy limits count by card name where printings share one (showcase arts)
 function ckey(c){ return (RULES&&RULES.copiesBy==='name')
   ? String(c.name||c.id).toLowerCase() : c.id; }
@@ -1028,8 +1061,12 @@ function say(msg){
 }
 function updateHint(){
   const h=$('#deckHint'); if(!h||h.classList.contains('overlimit')) return;
+  const st=buildStep(), z=st!=='identity'&&st!=='deck'?zoneByCode(st):null;
   h.textContent = IDENT_MODE
     ? `Showing ${iz().label} cards only \u2014 pick ${iz().min} to start.`
+    : z ? (z===champZ()
+        ? `Showing ${legendChampion()} champion units \u2014 pick your ${z.label}.`
+        : `Showing ${z.label} \u2014 pick ${z.min} (${zcount(z.code)}/${z.min}).`)
     : 'Click a card to add, right-click to remove.';
 }
 function qty(id){                       // copies of this exact card, any zone
@@ -1132,6 +1169,7 @@ function visibleCards(){
   const cost=fv('#fCost'), ctr=fv('#fCtr'), typ=fv('#fType'), ram=fv('#fRam');
   const pmin=fv('#fPmin')===''?null:+fv('#fPmin');
   const pmax=fv('#fPmax')===''?null:+fv('#fPmax');
+  const step=buildStep();
   return CARDS.filter(c=>{
     // while the identity zone is being filled the gallery offers only those
     // cards; once it is full they drop out and the rest is restricted by the
@@ -1139,6 +1177,15 @@ function visibleCards(){
     if(IDENT_MODE){ if(!isIdentity(c) || !pairOk(c)) return false; }
     else if(isIdentity(c) && !identAlsoDeck()) return false;
     else if(!fitsDeck(c)) return false;
+    else if(step!=='deck'){
+      const z=zoneByCode(step);
+      if(!catIs(c,z.card_type)) return false;
+      if(z===champZ() && c.champion!==legendChampion()) return false;
+    }
+    // once a side zone (battlefields) is done its cards leave the gallery,
+    // and so do tokens and runes (the rune panel builds those)
+    else if(sideZs().some(z=>catIs(c,z.card_type))) return false;
+    else if(champZ() && (c.legal===false || (runeZ()&&catIs(c,runeZ().card_type)))) return false;
     if(set){ if(c.set!==set) return false; }
     else if(!showCustom && c.set===CUSTOM_SET) return false;
     if(col && !(c.colors||[]).includes(col)) return false;
@@ -1209,7 +1256,7 @@ let VIS=[], PAGE_NO=0, VIS_KEY='';
 function galleryKey(){
   return JSON.stringify([$('#q').value,$('#setSel').value,$('#showCustom').checked,
     ['#fColor','#fCat','#fAttr','#fRar','#fCost','#fCtr','#fRam','#fType','#fPmin','#fPmax'].map(fv),
-    IDENT_MODE, IDENT.map(d=>d.id)]);
+    IDENT_MODE, IDENT.map(d=>d.id), buildStep()]);
 }
 function cardHtml(c){
   const q=qty(c.id);
@@ -1459,7 +1506,7 @@ $('#export').onclick=async()=>{
 // One floating element serves both the gallery and the deck list, so the
 // deck rows (which are just filenames) become identifiable at a glance.
 const HP=$('#hoverPrev'), HPI=HP.querySelector('img');
-let hpId=null;
+let hpId=null, hpSide=false;
 const PREV_W=330, PREV_H=Math.round(PREV_W*88/63.5);   // card aspect, so no
                                                        // layout read is needed
 
@@ -1467,11 +1514,12 @@ function hpPlace(x,y){
   const pad=14;
   const vw=innerWidth||document.documentElement.clientWidth||1200;
   const vh=innerHeight||document.documentElement.clientHeight||800;
-  let px=x+pad, py=y-PREV_H/2;
-  if(px+PREV_W>vw-6) px=x-PREV_W-pad;   // flip to the cursor's left near the edge
+  const W=hpSide?PREV_H:PREV_W, H=hpSide?PREV_W:PREV_H;
+  let px=x+pad, py=y-H/2;
+  if(px+W>vw-6) px=x-W-pad;             // flip to the cursor's left near the edge
   if(px<6) px=6;
   if(py<6) py=6;
-  if(py+PREV_H>vh-6) py=vh-PREV_H-6;
+  if(py+H>vh-6) py=vh-H-6;
   HP.style.left=Math.round(px)+'px';
   HP.style.top=Math.round(py)+'px';
 }
@@ -1482,6 +1530,8 @@ document.addEventListener('mousemove',e=>{
   if(el && el.dataset.id){
     if(el.dataset.id!==hpId){
       hpId=el.dataset.id;
+      hpSide=/battlefield/i.test(card(hpId).cat||'');
+      HP.classList.toggle('side',hpSide);
       HPI.src=thumb(hpId,PREV_W);
       HP.classList.add('on');
     }
@@ -1601,7 +1651,7 @@ __PICKER_JS__
   // the Card Maker is One Piece only, so never hand it another game
   $('#navMaker').href='/maker'+(d.hasMaker?q:'');
   $('#navViewer').href='/viewer'+q;
-  $('#navTable').href='/table'+q;
+  $('#navTable').href='/table'+q; $('#navGuide').href='/guide'+q;
   if(!d.hasMaker) $('#navMaker').style.display='none';
   buildFilters(d.facets||{});
   const keep=$('#setSel').value;

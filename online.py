@@ -43,6 +43,7 @@ import sys
 import threading
 import time
 import urllib.parse
+import urllib.request
 
 POLL_WAIT = 25            # seconds a poll is held open
 ROOM_TTL = 12 * 3600      # rooms idle this long are dropped
@@ -52,7 +53,7 @@ INSTALL_HINT = "winget install --id Cloudflare.cloudflared"
 
 # ------------------------------------------------------------------ guests
 _LOCAL = {"localhost", "127.0.0.1", "::1"}
-GUEST_GET = ("/table", "/api/cards", "/api/decks", "/api/deck/", "/api/room/",
+GUEST_GET = ("/table", "/guide", "/api/games", "/api/cards", "/api/decks", "/api/deck/", "/api/room/",
              "/thumb/", "/logo/", "/favicon.ico")
 GUEST_POST = ("/api/room/",)
 
@@ -97,9 +98,11 @@ class Room:
         self.history = []                          # [(version, set(touched))]
         self.cond = threading.Condition()
         self.touched_at = time.time()
+        self.closed = False
 
 
 ROOMS = {}
+CLOSED = set()                                     # codes the host closed
 _ROOMS_LOCK = threading.Lock()
 _CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"   # no 0/O, 1/I
 
@@ -145,14 +148,22 @@ def _json(h, code, obj):
     h._send(code, json.dumps(obj))
 
 
+def _missing(h, code, msg):
+    """404 for an unknown room, 410 for one the host closed."""
+    if code in CLOSED:
+        return _json(h, 410, {"closed": True, "error": "The host closed this game."}) or True
+    return _json(h, 404, {"error": msg}) or True
+
+
 def handle_get(h, path, query):
     if path == "/api/room/whoami":
         return _json(h, 200, {"guest": is_guest(h), "tunnel": TUNNEL["url"]}) or True
     if path == "/api/room/poll":
         q = urllib.parse.parse_qs(query)
-        room = ROOMS.get((q.get("code") or [""])[0])
+        code = (q.get("code") or [""])[0]
+        room = ROOMS.get(code)
         if not room:
-            return _json(h, 404, {"error": "no such room"}) or True
+            return _missing(h, code, "no such room")
         try:
             since = int((q.get("since") or ["0"])[0])
         except ValueError:
@@ -161,7 +172,9 @@ def handle_get(h, path, query):
             if room.version <= since:
                 room.cond.wait(POLL_WAIT)
             room.touched_at = time.time()
-            if room.version > since:
+            if room.closed:
+                body = {"closed": True, "error": "The host closed this game."}
+            elif room.version > since:
                 body = {"version": room.version, "state": room.state,
                         "seated": [s for s, t in room.seats.items() if t]}
             else:
@@ -188,9 +201,10 @@ def handle_post(h, path, p):
                               "version": room.version}) or True
 
     if path == "/api/room/join":
-        room = ROOMS.get(str(p.get("code") or "").upper())
+        code = str(p.get("code") or "").upper()
+        room = ROOMS.get(code)
         if not room:
-            return _json(h, 404, {"error": "That room doesn't exist (any more)."}) or True
+            return _missing(h, code, "That room doesn't exist (any more).")
         with room.cond:
             seat = _seat(room, p.get("token"))
             token = p.get("token") if seat is not None else None
@@ -206,9 +220,10 @@ def handle_post(h, path, p):
                                   "state": room.state}) or True
 
     if path == "/api/room/move":
-        room = ROOMS.get(str(p.get("code") or ""))
+        code = str(p.get("code") or "")
+        room = ROOMS.get(code)
         if not room:
-            return _json(h, 404, {"error": "no such room"}) or True
+            return _missing(h, code, "no such room")
         if _seat(room, p.get("token")) is None:
             return _json(h, 403, {"error": "not a player in this room"}) or True
         state = p.get("state")
@@ -239,6 +254,24 @@ def handle_post(h, path, p):
             if merged is not None:
                 out["state"] = merged
             return _json(h, 200, out) or True
+
+    if path == "/api/room/close":
+        # the host leaves: end the room for everyone, and once no room is
+        # left, stop the tunnel so the link goes dead
+        room = ROOMS.get(str(p.get("code") or ""))
+        if is_guest(h) or not room or _seat(room, p.get("token")) != 0:
+            return _json(h, 403, {"error": "only the host can close this game"}) or True
+        with room.cond:
+            room.closed = True
+            room.cond.notify_all()                  # wake the guest's poll with the news
+        with _ROOMS_LOCK:
+            ROOMS.pop(room.code, None)
+            CLOSED.add(room.code)
+            last = not ROOMS
+        if last:
+            # a moment's grace so the guest's poll answer gets out first
+            threading.Timer(2.0, stop_tunnel).start()
+        return _json(h, 200, {"ok": True, "tunnel_stopping": last}) or True
 
     if path == "/api/tunnel/start":
         if is_guest(h):
@@ -290,6 +323,7 @@ def start_tunnel(port, wait=40):
             return tunnel_status()
         TUNNEL.update(url=None, error=None, log=[])
         found = threading.Event()
+        ready = threading.Event()
         flags = getattr(subprocess, "CREATE_NO_WINDOW", 0) if sys.platform == "win32" else 0
         # 127.0.0.1, not localhost: the server listens on IPv4 only
         proc = subprocess.Popen(
@@ -305,13 +339,40 @@ def start_tunnel(port, wait=40):
                 if m and not TUNNEL["url"]:
                     TUNNEL["url"] = m.group(0)
                     found.set()
+                if "Registered tunnel connection" in line:
+                    ready.set()
             found.set()
+            ready.set()
         threading.Thread(target=reader, daemon=True).start()
     if not found.wait(wait) or not TUNNEL["url"]:
         tail = " | ".join(TUNNEL["log"][-4:])
         TUNNEL["error"] = "cloudflared didn't give a link" + (f": {tail}" if tail else ".")
         stop_tunnel()
+        return tunnel_status()
+    # cloudflared prints the address before it is live. Opening it too early
+    # makes the computer remember "no such site" for minutes, so wait until
+    # the connection is up and the name exists in DNS.
+    ready.wait(20)
+    _wait_dns(TUNNEL["url"].split("//", 1)[1])
     return tunnel_status()
+
+
+def _wait_dns(host, limit=25):
+    """Ask Cloudflare's public DNS (DNS over HTTPS, so this computer's own
+    cache isn't touched) until `host` has an address."""
+    url = "https://1.1.1.1/dns-query?type=A&name=" + urllib.parse.quote(host)
+    end = time.time() + limit
+    while time.time() < end:
+        try:
+            req = urllib.request.Request(url, headers={
+                "Accept": "application/dns-json", "User-Agent": "proxy-deckbuilder/1.0"})
+            with urllib.request.urlopen(req, timeout=5) as r:
+                if json.load(r).get("Answer"):
+                    return True
+        except Exception:
+            pass
+        time.sleep(1)
+    return False
 
 
 def stop_tunnel():

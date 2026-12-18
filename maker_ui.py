@@ -167,7 +167,7 @@ __PICKER_CSS__
 </style></head><body>
 <header>
   __PICKER_HTML__
-  <a class="nav" href="/?game=onepiece">Deck Builder</a><a class="nav on" href="/maker">Card Maker</a><a class="nav" href="/viewer?game=onepiece">Viewer</a><a class="nav" href="/table?game=onepiece">Table</a>
+  <a class="nav" href="/?game=onepiece">Deck Builder</a><a class="nav on" href="/maker">Card Maker</a><a class="nav" href="/viewer?game=onepiece">Viewer</a><a class="nav" href="/table?game=onepiece">Table</a><a class="nav" href="/guide?game=onepiece">Help</a>
   <span style="flex:1"></span>
   <input id="saveName" placeholder="file name" value="my-card" style="width:150px">
   <button class="primary" id="save">Save to data/</button>

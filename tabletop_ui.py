@@ -32,7 +32,10 @@ import ui_common
 # a hand. Zone options: "hidden" (face down), "drawTo" (clicking moves the
 # top card there), "max" (shown as n / max), "don" (DON!! cards: drop one on
 # a card to attach it), "sideways" (cards lie landscape), "offtable" (kept
-# but not drawn, e.g. unused battlefields). A layout's optional "below" grid
+# but not drawn, e.g. unused battlefields), "diceOnly" (holds dice and
+# nothing else; dice can't leave such zones), "vertical" (one column),
+# "downOnEnter" (cards put here turn face down: Cyberpunk legends / energy),
+# "sum" (the label shows the total of the dice in it). A layout's optional "below" grid
 # goes under the hand (rune row); "hand_side" names a zone drawn at the right
 # end of the hand row (Riftbound's banishment). "setup" says how Start lays out a saved deck:
 #   identity  zone for the Leader / Legend(s) / Commander(s)
@@ -49,15 +52,18 @@ import ui_common
 #             random (Riftbound: 1 of the 3 battlefields)
 #   tokens_to default zone for Spawn token
 #   play      where double-clicking a hand card puts it
+#   dice      {"zone", "sides": [20, 12, ...]}: dice in that order, at their
+#             highest value, coloured for their owner
 LAYOUTS = {
     "onepiece": [{
         "name": "One Piece",
         # life down the left, 5-card field across the top, leader + stage
         # under it, DON!! deck beside a row of DON!! cards, hand at the bottom
         # leader and stage keep one card's width (rested, so sideways) even
-        # when empty; the spell / counter slot takes the rest up to the trash
-        "cols": "calc(var(--cw,70px) + 22px) calc(var(--cw,70px) * 1.39 + 18px) "
-                "calc(var(--cw,70px) * 1.39 + 18px) 1fr 110px",
+        # when empty, and widen for attached cards; the spell / counter slot
+        # takes the rest up to the trash
+        "cols": "calc(var(--cw,70px) + 22px) minmax(calc(var(--cw,70px) * 1.39 + 18px), max-content) "
+                "minmax(calc(var(--cw,70px) * 1.39 + 18px), max-content) 1fr 110px",
         "areas": ["life chars chars chars deck",
                   "life leader stage play trash",
                   "dondeck don don don don"],
@@ -82,27 +88,31 @@ LAYOUTS = {
     }],
     "cyberpunk": [{
         "name": "Cyberpunk",
-        "cols": "1fr 1fr 1fr 110px",
-        "areas": ["legends legends legends deck",
-                  "field field field trash",
-                  "extra extra extra trash"],
+        # dice down the left; gigs (dice only) across the top, the 5-unit
+        # field and the face-down legends / energy row under it
+        "cols": "calc(var(--cw,70px) * .8 + 28px) 1fr 110px",
+        "areas": ["dice gigs gigs",
+                  "dice field deck",
+                  "dice legends trash"],
         "zones": [
-            {"code": "legends", "label": "Legends", "type": "row"},
-            {"code": "field", "label": "Field", "type": "row"},
-            {"code": "extra", "label": "Other", "type": "row"},
+            {"code": "dice", "label": "Dice", "type": "row", "diceOnly": True, "vertical": True},
+            {"code": "gigs", "label": "Gigs", "type": "row", "diceOnly": True, "sum": "street cred"},
+            {"code": "field", "label": "Field", "type": "row", "max": 5},
             {"code": "deck", "label": "Deck", "type": "pile", "hidden": True},
+            {"code": "legends", "label": "Legends / Energy", "type": "row", "downOnEnter": True},
             {"code": "trash", "label": "Trash", "type": "pile"},
         ],
-        "trackers": [{"code": "score", "label": "Score", "value": 0}],
-        "setup": {"identity": "legends", "deck": "deck", "hand": 6,
-                  "other": "extra", "play": "field"},
+        "trackers": [],
+        "setup": {"identity": "legends", "deck": "deck", "hand": 6, "play": "field",
+                  "shuffle": ["legends"],             # legends in random order each game
+                  "dice": {"zone": "dice", "sides": [20, 12, 10, 8, 6, 4]}},
     }],
     "riftbound": [{
         "name": "Riftbound",
         # front row: your battlefield (sideways) and the units fighting there;
         # behind it legend, champion and base; runes in their own row under
         # the hand, like DON!! in One Piece
-        "cols": "calc(var(--cw,70px) * 1.39 + 18px) calc(var(--cw,70px) + 22px) 1fr 1fr 110px",
+        "cols": "minmax(calc(var(--cw,70px) * 1.39 + 18px), max-content) minmax(calc(var(--cw,70px) + 22px), max-content) 1fr 1fr 110px",
         "areas": ["battlefield battle battle battle deck",
                   "legend champion base base trash"],
         "hand_side": "banish",
@@ -214,6 +224,10 @@ main{display:grid;grid-template-columns:1fr 250px;align-items:start}
 .zl{font-size:10px;color:#7c8698;text-transform:uppercase;letter-spacing:.4px;
   display:flex;justify-content:space-between;margin-bottom:3px}
 .zc{display:flex;flex-wrap:wrap;gap:4px;min-height:96px;align-content:flex-start}
+/* cards keep their own height (a card with attachments is taller); on the
+   mirrored board they line up along the edge facing the middle */
+.zc{align-items:flex-start}
+
 .tc{touch-action:none;width:var(--cw,70px);aspect-ratio:63.5/88;border-radius:5px;position:relative;
   background:#0d0f12;cursor:grab;flex:0 0 auto;transition:transform .12s}
 .tc img{width:100%;height:100%;object-fit:cover;border-radius:5px;display:block;pointer-events:none}
@@ -225,6 +239,27 @@ main{display:grid;grid-template-columns:1fr 250px;align-items:start}
   justify-content:center;font-weight:900;color:#0008;font-size:15px;letter-spacing:.5px;
   background:repeating-linear-gradient(45deg,var(--acc) 0 8px,color-mix(in srgb,var(--acc) 78%,#000) 8px 16px);
   box-shadow:inset 0 0 0 3px #0005}
+.back.ident{color:#fffc;font-size:10px;letter-spacing:1px;text-shadow:0 1px 2px #0008;
+  box-shadow:inset 0 0 0 3px #0005,inset 0 0 0 5px #b9a4ff66}
+/* attached cards: behind their host, each one sticking out further down
+   than the one before; the visible strip previews on hover */
+.tc.host{isolation:isolate;margin-bottom:calc(var(--cw,70px) * 1.385 * .24 * var(--n))}
+.tc.host.tapped{margin:0 14px 0 calc(14px + var(--cw,70px) * 1.385 * .24 * var(--n))}
+.tc.under{position:absolute;left:0;top:calc(var(--k) * 24%);width:100%;z-index:-1;cursor:grab}
+/* the host's own picture takes the pointer, so hovering it previews the
+   host and not what's under it */
+.tc.host>img,.tc.host>.back{position:relative;pointer-events:auto}
+.tc.under:hover{outline:2px solid #2f6feb;border-radius:5px}
+/* attached DON!!: a strip below the card like an attached card; it belongs to
+   the card (click / right-click act on the card, which can return it) */
+.donu{position:absolute;left:0;top:calc(var(--k) * 24%);width:100%;aspect-ratio:63.5/88}
+.donu .donface{align-items:flex-end;padding-bottom:4%;box-sizing:border-box}
+body.picking #boards .tc.under{cursor:not-allowed}
+body.picking #boards .zone:not(.hand) .zc>.tc:not(.die):not(.don){cursor:crosshair;box-shadow:0 0 0 2px #2f6feb88}
+body.picking #boards .zone:not(.hand) .zc>.tc:not(.die):not(.don):hover{box-shadow:0 0 0 3px #58a6ff}
+#pickBar{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:90;display:none;
+  background:#2f6feb;color:#fff;padding:7px 14px;border-radius:8px;box-shadow:0 6px 20px #000a;font-size:13px}
+#pickBar button{margin-left:10px;padding:2px 9px}
 .pile{display:flex;flex-direction:column;align-items:center;gap:3px}
 .zl .over{color:#ff7b72;font-weight:700}
 /* life: overlapping column, every card's edge visible so it can be counted */
@@ -236,6 +271,16 @@ main{display:grid;grid-template-columns:1fr 250px;align-items:start}
 .board.top .fan .tc+.tc{margin-top:0;margin-bottom:calc(var(--cw,70px) * -.86)}
 /* DON!! cards */
 .tc.don{width:calc(var(--cw,70px) * .78)}
+.zone.vert .zc{flex-direction:column;flex-wrap:nowrap;align-items:center;gap:6px}
+.zone.vert{min-height:0}
+.tc.die{width:calc(var(--cw,70px) * .8);aspect-ratio:1;background:none;cursor:pointer}
+.tc.die svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 2px 3px #000a)}
+.tc.die text{font:800 30px system-ui,Segoe UI,sans-serif;fill:#fff;paint-order:stroke;stroke:#0009;stroke-width:4px}
+.tc.die:hover svg{filter:drop-shadow(0 0 6px #fff6) drop-shadow(0 2px 3px #000a)}
+.tc.die.rolling svg{animation:dieroll .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes dieroll{0%{transform:rotate(0) scale(1)}35%{transform:rotate(250deg) scale(.82)}
+  70%{transform:rotate(380deg) scale(1.08)}100%{transform:rotate(360deg) scale(1)}}
+.zl .sum{color:#e6c34a;font-weight:700}
 .donface{width:100%;height:100%;border-radius:5px;display:flex;align-items:center;
   justify-content:center;font-weight:900;font-style:italic;color:#fff;letter-spacing:.5px;
   font-size:calc(var(--cw,70px) * .2);text-shadow:0 1px 2px #000;
@@ -312,6 +357,7 @@ __PICKER_CSS__
 <div id="menu"></div>
 <div id="prev"><img alt=""></div>
 <div id="toast"></div>
+<div id="pickBar"></div>
 <div id="hostModal"><div class="tm" id="hostBody"></div></div>
 <div id="tokModal"><div class="tm">
   <div class="tmh"><b>Spawn token</b>
@@ -329,7 +375,7 @@ __PICKER_CSS__
 <header>
   __PICKER_HTML__
   <a class="nav" id="navDeck" href="/">Deck Builder</a><a class="nav" id="navViewer" href="/viewer">Viewer</a>
-  <a class="nav on" id="navTable" href="/table">Table</a>
+  <a class="nav on" id="navTable" href="/table">Table</a><a class="nav" id="navGuide" href="/guide">Help</a>
   <span class="sep"></span>
   <label>Layout <select id="layoutSel"></select></label>
   <button id="newGame">New game</button>
@@ -390,6 +436,9 @@ let UPLOADED={};                  // deck name -> deck json, from Upload deck
 const thumb=(id,w)=>'/thumb/'+encodeURI(id)+'?w='+(w||180)+(GAME?'&game='+encodeURIComponent(GAME):'');
 const api=p=>p+(GAME?((p.includes('?')?'&':'?')+'game='+encodeURIComponent(GAME)):'');
 const DON='__don__';
+const DIE='__die__';
+// dice keep the colour of the player who brought them, wherever they go
+const DIE_COLORS=['#14a8c8','#d6336c'];
 const card=id=>CARDS[id]||{id,name:id===DON?'DON!!':id.split('/').pop().replace(/\.[^.]+$/,'')};
 const layouts=()=>(LAYOUTS[GAME]||[]).concat([GENERIC]);
 const zdef=code=>L.zones.find(z=>z.code===code);
@@ -492,7 +541,8 @@ async function pushState(){
         syncLayout(); render();
         toast('Your opponent moved the same cards at the same moment. Your last move was dropped; please redo it.');
         break;
-      } else { setConn(false); toast(r.error||'Lost the connection to the room'); break; }
+      } else if(r.closed){ closedByHost(); break; }
+      else { setConn(false); toast(r.error||'Lost the connection to the room'); break; }
     } while(DIRTY);
   } catch(e){ setConn(false); toast('Connection problem: '+e.message); }
   finally{ SENDING=false; }
@@ -501,6 +551,7 @@ async function pollLoop(){
   while(ONLINE){
     try{
       const r=await (await fetch('/api/room/poll?code='+ONLINE.code+'&since='+ONLINE.version)).json();
+      if(r.closed){ closedByHost(); break; }
       if(r.error){ setConn(false); toast(r.error); await new Promise(f=>setTimeout(f,3000)); continue; }
       setConn(true, r.seated);
       if(r.state && r.version>ONLINE.version){
@@ -540,9 +591,34 @@ function enterRoom(j){
     +'<button id="leaveRoom">Leave</button>';
   $('#roomBox').style.display='flex';
   if($('#copyLink')) $('#copyLink').onclick=()=>copyText(ONLINE.link);
-  $('#leaveRoom').onclick=()=>{ if(!confirm('Leave the online game? The table stays with the room.')) return;
-    const u=new URL(location.href); u.searchParams.delete('room'); location.href=u.toString(); };
+  $('#leaveRoom').onclick=leaveRoom;
   render(); pollLoop();
+}
+// the host leaving closes the game for both and takes the link down; the
+// host keeps the table as their offline game
+let LEAVING=false;
+async function leaveRoom(){
+  if(!ONLINE) return;
+  const host=ONLINE.seat===0, code=ONLINE.code, token=ONLINE.token;
+  if(!confirm(host?'Close the online game? Your opponent is disconnected and the link stops working.'
+                  :'Leave the online game?')) return;
+  if(host){
+    LEAVING=true;                    // our own poll will hear "closed" too: ignore it
+    const r=await post('/api/room/close',{code, token});
+    if(!r.ok && r.status!==403){ LEAVING=false; toast(r.error||'Could not close the room'); return; }
+    localStorage.removeItem('pdb-room-'+code);
+    ONLINE=null; save();             // keep the table, now offline
+  }
+  const u=new URL(location.href); u.searchParams.delete('room'); location.href=u.toString();
+}
+function closedByHost(){
+  if(!ONLINE || LEAVING) return;
+  localStorage.removeItem('pdb-room-'+ONLINE.code);
+  ONLINE=null; SENDING=false;
+  $('#roomBox').innerHTML='<span class="dot off"></span><b>Game closed</b>';
+  showHost('<b>The host closed the game</b><p>The online game has ended and its link no longer works. '
+    +'Thanks for playing!</p><button class="primary" id="hostClose">OK</button>');
+  $('#hostClose').onclick=hideHost;
 }
 function copyText(t){
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(
@@ -551,7 +627,7 @@ function copyText(t){
 function showHost(html){ $('#hostBody').innerHTML=html; $('#hostModal').classList.add('on'); }
 function hideHost(){ $('#hostModal').classList.remove('on'); }
 async function hostGame(){
-  showHost('<b>Starting your online game…</b><p class="hint">Starting the Cloudflare tunnel. This takes a few seconds the first time.</p>');
+  showHost('<b>Starting your online game…</b><p class="hint">Starting the Cloudflare tunnel. This can take up to half a minute.</p>');
   const t=await post('/api/tunnel/start',{});
   if(!t.url){
     showHost('<b>Couldn\'t get an online link</b><p>'+esc(t.error||'unknown error')+'</p>'
@@ -571,8 +647,8 @@ async function hostGame(){
     +'<input id="hostLinkIn" readonly value="'+esc(j.link)+'">'
     +'<button class="primary" id="hostCopy">Copy link</button> <button id="hostClose">Done</button>'
     +'<p class="hint" style="margin-top:10px">You are Player 1 (bottom). Each of you picks a deck on your own board '
-    +'(or uses <b>Upload deck</b>) and presses Start. The link works while this app is running; '
-    +'a new one is made each time the app restarts.</p>');
+    +'(or uses <b>Upload deck</b>) and presses Start. A brand-new link can take up to a minute to start '
+    +'working. It stays up until you press <b>Leave</b> or close the app; hosting again makes a new one.</p>');
   $('#hostCopy').onclick=()=>copyText(j.link); $('#hostClose').onclick=hideHost;
   $('#hostLinkIn').select();
 }
@@ -622,12 +698,42 @@ function shuffle(a){
   for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
   return a;
 }
+// finds a card anywhere, including cards attached under another one (then
+// "host" is that card, and i indexes host.under)
 function findCard(u){
   for(let p=0;p<2;p++) for(const z in S.players[p].zones){
-    const i=S.players[p].zones[z].findIndex(c=>c.u===u);
-    if(i>=0) return {p,z,i,c:S.players[p].zones[z][i]};
+    const arr=S.players[p].zones[z];
+    for(let i=0;i<arr.length;i++){
+      const c=arr[i];
+      if(c.u===u) return {p,z,i,c};
+      const j=(c.under||[]).findIndex(x=>x.u===u);
+      if(j>=0) return {p,z,i:j,c:c.under[j],host:c};
+    }
   }
   return null;
+}
+function removeCard(f){ (f.host?f.host.under:S.players[f.p].zones[f.z]).splice(f.i,1); }
+// put card su under card tu (one level: whatever was under su comes along)
+function attachCard(su,tu){
+  const s=findCard(su); let t=findCard(tu);
+  if(!s||!t) return;
+  if(t.host){ toast('That card is attached: pick the card it is under'); return; }
+  if(t.c.id===DIE||t.c.id===DON){ toast('Pick a card to attach to'); return; }
+  if(s.c.id===DIE){ toast('Dice can\'t be attached'); return; }
+  if(t.z==='hand'||isPile(t.z)){ toast('Attach to a card on the table'); return; }
+  if(s.c.id===DON){                                     // same as dropping a DON!! on a card
+    removeCard(s); s.c.tapped=false;
+    (t.c.att=t.c.att||[]).push(s.c);
+    log(s.p,'attached DON!! to '+cref(t.c)+' (+'+t.c.att.length+')'); return;
+  }
+  if(s.c.u===t.c.u||(s.c.under||[]).some(x=>x.u===t.c.u)){ toast('Pick a different card'); return; }
+  removeCard(s);
+  const c=s.c, extra=c.under||[]; c.under=[]; c.tapped=false;
+  if(c.att&&c.att.length) returnDon(s.p,c);
+  (t.c.under=t.c.under||[]).push(c,...extra);
+  const who=s.p===t.p?'':' ('+S.players[t.p].name+'\'s)';
+  log(s.p,(s.z==='hand'&&c.down?'a card':cref(c))+' attached to '+cref(t.c)+who
+      +(extra.length?' (+'+extra.length+' already under it)':''));
 }
 const isPile=z=>{ const d=zdef(z); return !!(d&&d.type==='pile'); };
 const isHiddenPile=z=>{ const d=zdef(z); return !!(d&&d.type==='pile'&&d.hidden); };
@@ -640,31 +746,49 @@ function returnDon(p,c){
   c.att.forEach(d=>{ d.tapped=true; if(to) to.push(d); });
   c.att=[]; return n;
 }
-const cname=c=>card(c.id).name||c.id;
+const cname=c=>c.id===DIE?'d'+c.sides:(card(c.id).name||c.id);
 // a card name in the log: hovering it previews the face that was showing
+// face-down cards are never named, so the log can't give them away
 const cref=c=>{ const id=c.flip&&card(c.id).back?card(c.id).back:c.id;
+  if(c.down) return 'a face-down '+(isIdentityCard(c.id)?esc(identName()):'card');
+  if(c.id===DIE) return '<b>d'+c.sides+'</b>';
   return c.id===DON?'<b>DON!!</b>':'<b class="cref" data-id="'+esc(id)+'">'+esc(cname(c))+'</b>'; };
 
 // move a card; pos "top" (end of array) or "bottom" (start)
 function move(u,toP,toZ,pos){
   const f=findCard(u); if(!f) return;
-  S.players[f.p].zones[f.z].splice(f.i,1);
-  const c=f.c;
+  const c=f.c, diceZone=!!(zdef(toZ)||{}).diceOnly;
+  if((c.id===DIE)!==diceZone){
+    toast(c.id===DIE?'Dice stay in Dice or Gigs':'Only dice go in '+zlabel(toZ)); return; }
+  removeCard(f);
+  // a card leaving the table drops what's attached to it: into the same pile,
+  // or (to the hand) left where it was
+  if(c.under&&c.under.length && (toZ==='hand'||isPile(toZ))){
+    const n=c.under.length;
+    c.under.forEach(x=>{ x.tapped=false; S.players[isPile(toZ)?toP:f.p].zones[isPile(toZ)?toZ:f.z].push(x); });
+    c.under=[];
+    log(f.p,n+' attached card'+(n>1?'s':'')+' &rarr; '+esc(zlabel(isPile(toZ)?toZ:f.z)));
+  }
   if(c.token && (toZ==='hand'||isPile(toZ))){
     if(c.att&&c.att.length) returnDon(f.p,c);
     log(f.p,'token '+cref(c)+' left the table'); return;
   }
   c.tapped=false;
   if(isHiddenZone(toZ)){ c.down=false; c.up=false; }   // hidden zones hide by themselves
+  const toDown=!!(zdef(toZ)||{}).downOnEnter && toZ!==f.z;
+  if(toDown) c.down=true;                               // Cyberpunk energy: face down
+  else if((zdef(f.z)||{}).downOnEnter && toZ!==f.z) c.down=false;   // leaving it: face up again
   if(c.att&&c.att.length&&toZ!==f.z) returnDon(f.p,c);
   if(toZ==='hand'||isPile(toZ)) c.ctr=0;
   const arr=S.players[toP].zones[toZ];
   if(pos==='bottom') arr.unshift(c); else arr.push(c);
   const who=f.p===toP?'':' (to '+S.players[toP].name+')';
   if(c.id===DON){ log(f.p,'DON!! '+esc(zlabel(f.z))+' &rarr; '+esc(zlabel(toZ))); return; }
+  if(c.id===DIE){ log(f.p,'d'+c.sides+' ('+c.val+') '+esc(zlabel(f.z))+' &rarr; '+esc(zlabel(toZ))+who); return; }
   if((zdef(f.z)||{}).type==='fan' && toZ==='hand'){
     log(f.p,'took a '+esc(zlabel(f.z))+' card ('+S.players[f.p].zones[f.z].length+' left)'); return; }
-  const hidden=isHiddenZone(f.z)&&!c.up&&(toZ==='hand'||isHiddenZone(toZ));
+  const hidden=(isHiddenZone(f.z)&&!c.up&&(toZ==='hand'||isHiddenZone(toZ)))
+    || (toDown && (f.z==='hand'||isHiddenZone(f.z)));     // put face down from hand: stays secret
   log(f.p, (hidden?'a card':cref(c))+' '+esc(zlabel(f.z))+' &rarr; '
       +esc(zlabel(toZ))+(pos==='bottom'?' (bottom)':'')+who);
 }
@@ -716,7 +840,8 @@ async function startPlayer(p){
     const shown=name.startsWith('up:')?name.slice(3):name;
     S.players[p]=fresh;
     const Z=fresh.zones;
-    const put=(z,list)=>list.forEach(e=>{ for(let i=0;i<e.qty;i++) Z[z].push(inst(e.id)); });
+    const put=(z,list)=>list.forEach(e=>{ for(let i=0;i<e.qty;i++){
+      const c=inst(e.id); if((zdef(z)||{}).downOnEnter) c.down=true; Z[z].push(c); } });
     const idz=Z[st.identity]?st.identity:L.zones[0].code;
     put(idz,parts.ident);
     Object.entries(parts.zones).forEach(([code,list])=>{
@@ -739,10 +864,23 @@ async function startPlayer(p){
         log(p,esc(zlabel(k.to))+': '+cref(c)+' (picked at random)');
       }
     });
+    if(st.dice && Z[st.dice.zone]) st.dice.sides.forEach(n=>Z[st.dice.zone].push(newDie(n,p)));
     (st.tokens||[]).forEach(t=>{ if(Z[t.zone]) for(let i=0;i<t.count;i++) Z[t.zone].push(inst(t.id)); });
     log(p,'loaded <b>'+esc(shown)+'</b>');
     draw(p,+fresh.handSize||0,dk);
   });
+}
+function newDie(sides,owner){
+  return Object.assign(inst(DIE),{sides, val:sides, col:owner});
+}
+// a roll stores a fresh roll id: every screen that hasn't seen it animates it
+function rollDie(c,p){
+  c.val=1+Math.floor(Math.random()*c.sides); c.roll=rid();
+  log(p,'rolled d'+c.sides+': <b>'+c.val+'</b>');
+}
+function setDie(c,p,v){
+  v=Math.max(1,Math.min(c.sides,v)); if(v===c.val) return;
+  c.val=v; log(p,'set d'+c.sides+' to <b>'+v+'</b>');
 }
 function mulligan(p){
   act(()=>{
@@ -754,7 +892,14 @@ function mulligan(p){
 }
 
 // ---------------------------------------------------------------- render
-function backHtml(){
+// the identity cards (Cyberpunk Legends, Leaders...) get their own back, so
+// face-down Legends stand apart from face-down energy
+const isIdentityCard=id=>{ const t=RULES&&RULES.identity&&RULES.identity.card_type;
+  return !!t && String(card(id).cat||'').toUpperCase()===String(t).toUpperCase(); };
+const identName=()=>String((RULES&&RULES.identity&&RULES.identity.card_type)||'card').toLowerCase();
+function backHtml(c){
+  if(c && isIdentityCard(c.id))
+    return '<div class="back ident" style="--acc:#7c4dff">'+esc(String(RULES.identity.card_type).toUpperCase())+'</div>';
   const acc=(GINFO&&GINFO.accent)||'#555', mark=(GINFO&&GINFO.short)||'?';
   return '<div class="back" style="--acc:'+acc+'">'+esc(mark)+'</div>';
 }
@@ -767,17 +912,71 @@ function donHtml(c){
   return '<div class="tc don'+(c.tapped?' tapped':'')+'" data-u="'+c.u+'" title="DON!!">'
     +'<div class="donface">DON!!</div></div>';
 }
+// flat shapes standing in for each die: d4 triangle, d6 square, d8 diamond,
+// d10 kite, d12 pentagon, d20 hexagon with its triangle face
+const DIE_SHAPES={
+  4:{body:'M50 6 95 90H5Z', lines:'', ty:72},
+  6:{body:'M20 10H80Q90 10 90 20V80Q90 90 80 90H20Q10 90 10 80V20Q10 10 20 10Z', lines:'', ty:61},
+  8:{body:'M50 4 94 50 50 96 6 50Z', lines:'M6 50H94', ty:61},
+  10:{body:'M50 4 95 44 50 96 5 44Z', lines:'M5 44 28 56 50 46 72 56 95 44M28 56 50 96 72 56', ty:40},
+  12:{body:'M50 4 95 37 78 93H22L5 37Z', lines:'M50 22 74 40 65 70H35L26 40ZM50 4V22M95 37 74 40M78 93 65 70M22 93 35 70M5 37 26 40', ty:58},
+  20:{body:'M50 3 93 27V73L50 97 7 73V27Z', lines:'M50 24 78 70H22ZM50 3V24M93 27 78 70M93 73 78 70M50 97 78 70M50 97 22 70M7 73 22 70M7 27 22 70M7 27 50 24M93 27 50 24', ty:60},
+};
+function dieSvg(sides,val,col){
+  const sh=DIE_SHAPES[sides]||DIE_SHAPES[6];
+  const fs=String(val).length>1?26:32;
+  return '<svg viewBox="0 0 100 100"><path d="'+sh.body+'" fill="'+col+'" stroke="#0007" stroke-width="3" stroke-linejoin="round"/>'
+    +(sh.lines?'<path d="'+sh.lines+'" fill="none" stroke="#fff5" stroke-width="2" stroke-linejoin="round"/>':'')
+    +'<text x="50" y="'+sh.ty+'" text-anchor="middle" dominant-baseline="middle" style="font-size:'+fs+'px">'+val+'</text></svg>';
+}
+function dieHtml(c){
+  return '<div class="tc die" data-u="'+c.u+'"'+(c.roll?' data-roll="'+c.roll+'"':'')
+    +' title="d'+c.sides+' · click to roll, right-click for more">'
+    +dieSvg(c.sides,c.val,DIE_COLORS[c.col]||DIE_COLORS[0])+'</div>';
+}
+// play the roll animation for rolls this screen hasn't shown yet (also the
+// opponent's, online); on page load the existing ones are just remembered
+const SEEN_ROLLS=new Set(); let ROLLS_READY=false;
+function animateRolls(){
+  document.querySelectorAll('.tc.die[data-roll]').forEach(el=>{
+    const r=el.dataset.roll; if(SEEN_ROLLS.has(r)) return;
+    SEEN_ROLLS.add(r); if(!ROLLS_READY) return;
+    const f=findCard(+el.dataset.u); if(!f) return;
+    const c=f.c, col=DIE_COLORS[c.col]||DIE_COLORS[0], t0=performance.now();
+    el.classList.add('rolling');
+    const tick=()=>{
+      if(!el.isConnected) return;
+      if(performance.now()-t0<620){
+        el.innerHTML=dieSvg(c.sides,1+Math.floor(Math.random()*c.sides),col);
+        setTimeout(tick,70);
+      } else { el.innerHTML=dieSvg(c.sides,c.val,col); setTimeout(()=>el.classList.remove('rolling'),100); }
+    };
+    tick();
+  });
+  ROLLS_READY=true;
+}
 function cardHtml(c,p,z,opts){
   opts=opts||{};
   if(c.id===DON) return donHtml(c);
+  if(c.id===DIE) return dieHtml(c);
   const face=!(c.down||opts.back);
   const id=c.flip&&card(c.id).back?card(c.id).back:c.id;
   const side=face&&isSideways(id);
-  return '<div class="tc'+(c.tapped?' tapped':'')+(side?' side':'')+(c.token?' token':'')+'" data-u="'+c.u+'"'
+  // attached cards sit under this one, each peeking out a bit further down
+  // and attached DON!! after them, the same way
+  const top=!opts.back&&!opts.under;
+  const under=top&&c.under&&c.under.length?c.under:[], dons=top&&c.att&&c.att.length?c.att:[];
+  const n=under.length+dons.length;
+  return '<div class="tc'+(c.tapped&&!opts.under?' tapped':'')+(side?' side':'')+(c.token?' token':'')
+    +(n?' host':'')+(opts.under?' under':'')+'" data-u="'+c.u+'"'
+    +(n?' style="--n:'+n+'"':'')+(opts.under?' style="--k:'+opts.under+';z-index:'+(-opts.under)+'"':'')
     +(face?' data-id="'+esc(id)+'"':'')+' title="'+(face?esc(cname(c)):'')+'">'
-    +(face?'<img loading="lazy" src="'+thumb(id)+'">':backHtml())
+    +under.map((x,k)=>cardHtml(x,p,z,{under:k+1})).join('')
+    +dons.map((x,j)=>{ const k=under.length+j+1;
+      return '<div class="donu" title="attached DON!!" style="--k:'+k+';z-index:'+(-k)+'"><div class="donface">DON!!</div></div>'; }).join('')
+    +(face?'<img loading="lazy" src="'+thumb(id)+'">':backHtml(c))
     +(c.ctr?'<div class="ctr">'+(c.ctr>0?'+':'')+c.ctr+'</div>':'')
-    +((c.att&&c.att.length)?'<div class="att">+'+c.att.length+' DON</div>':'')+'</div>';
+    +'</div>';
 }
 function zoneHtml(p,z){
   const d=zdef(z), arr=S.players[p].zones[z]||[];
@@ -795,7 +994,11 @@ function zoneHtml(p,z){
       +(top?cardHtml(top,p,z,{back:d.hidden}):'<div class="empty"></div>')
       +'<div class="cnt">'+arr.length+'</div></div>';
   } else inner=arr.map(c=>cardHtml(c,p,z)).join('');
-  return '<div class="zone" style="grid-area:'+z+'" data-p="'+p+'" data-z="'+z+'">'
+  if(d.sum){
+    const t=arr.reduce((a,c)=>a+(c.id===DIE?c.val:0),0);
+    count=arr.length?'<span class="sum">'+esc(d.sum)+' '+t+'</span>':'';
+  }
+  return '<div class="zone'+(d.vertical?' vert':'')+'" style="grid-area:'+z+'" data-p="'+p+'" data-z="'+z+'">'
     +'<div class="zl"><span>'+esc(d.label)+'</span><span'+(d.max&&arr.length>d.max?' class="over"':'')+'>'
       +(d.type==='pile'?'':(d.max?arr.length+' / '+d.max:count))+'</span></div>'
     +'<div class="zc">'+inner+'</div></div>';
@@ -847,6 +1050,7 @@ function render(){
   $('#log').innerHTML=S.log.slice(0,120).map(e=>'<div>T'+e.t+' '
     +(e.p!=null?'<b>P'+(e.p+1)+'</b> ':'')+e.msg+'</div>').join('');
   if(DRAWER) renderDrawer();
+  animateRolls();
 }
 
 // ---------------------------------------------------------------- drawer
@@ -879,7 +1083,7 @@ function menu(x,y,items){
 function hideMenu(){ $('#menu').style.display='none'; }
 function moveTargets(p,u){
   const out=[{h:'Move to'}];
-  ['hand'].concat(L.zones.filter(z=>!z.offtable).map(z=>z.code)).forEach(z=>{
+  ['hand'].concat(L.zones.filter(z=>!z.offtable&&!z.diceOnly).map(z=>z.code)).forEach(z=>{
     out.push({t:zlabel(z)+(isPile(z)?' (top)':''),f:()=>act(()=>move(u,p,z,'top'))});
     if(isHiddenZone(z)) out.push({t:zlabel(z)+' (bottom)',f:()=>act(()=>move(u,p,z,'bottom'))});
   });
@@ -888,23 +1092,67 @@ function moveTargets(p,u){
                   f:()=>act(()=>move(u,o,S.players[o].zones[f.z]?f.z:'hand','top'))});
   return out;
 }
+// "Attach card to...": the next left click on a table card is the target
+let ATTACH=null;
+function startAttach(u){
+  const f=findCard(u); if(!f) return;
+  ATTACH=u; document.body.classList.add('picking');
+  const nm=f.c.down?'this card':esc(cname(f.c));
+  $('#pickBar').innerHTML='Click the card to attach <b>'+nm+'</b> to <button id="pickCancel">Cancel (Esc)</button>';
+  $('#pickBar').style.display='block';
+  $('#pickCancel').onclick=e=>{ e.stopPropagation(); endAttach(); };
+}
+function endAttach(){ ATTACH=null; document.body.classList.remove('picking'); $('#pickBar').style.display='none'; }
+document.addEventListener('click',e=>{
+  if(ATTACH==null || e.target.closest('#pickBar')) return;
+  e.stopPropagation(); e.preventDefault();
+  const tc=e.target.closest('#boards .tc'), su=ATTACH;
+  if(tc && tc.classList.contains('under')){ toast('Attached cards can\'t be picked: click a main card'); return; }
+  endAttach();
+  if(tc) act(()=>attachCard(su,+tc.dataset.u));
+},true);
+function dieMenu(x,y,f){
+  const c=f.c, p=f.p, o=1-p;
+  const items=[{h:'d'+c.sides+' · showing '+c.val},
+    {t:'Roll',f:()=>act(()=>rollDie(c,p))},
+    {t:'+1',f:()=>act(()=>setDie(c,p,c.val+1))},
+    {t:'-1',f:()=>act(()=>setDie(c,p,c.val-1))},
+    {t:'Set value...',f:()=>{ const v=parseInt(prompt('Value (1-'+c.sides+')',c.val),10);
+       if(v>0) act(()=>setDie(c,p,v)); }},
+    {t:'Back to max ('+c.sides+')',f:()=>act(()=>setDie(c,p,c.sides))},
+    {h:'Move to'}];
+  L.zones.filter(z=>z.diceOnly&&!(z.code===f.z)).forEach(z=>
+    items.push({t:z.label,f:()=>act(()=>move(c.u,p,z.code,'top'))}));
+  L.zones.filter(z=>z.diceOnly).forEach(z=>
+    items.push({t:S.players[o].name+' – '+z.label,f:()=>act(()=>move(c.u,o,z.code,'top'))}));
+  menu(x,y,items);
+}
 function cardMenu(x,y,u){
   const f=findCard(u); if(!f) return;
+  if(f.c.id===DIE) return dieMenu(x,y,f);
   const c=f.c, hasBack=!!card(c.id).back;
   const items=[{h:cname(c)},
     {t:c.tapped?'Untap / stand':'Tap / rest',f:()=>act(()=>{ c.tapped=!c.tapped;
        log(f.p,(c.tapped?'tapped ':'untapped ')+cref(c)); })},
     {t:c.down?'Turn face up':'Turn face down',f:()=>act(()=>{ c.down=!c.down;
-       log(f.p,'turned a card face '+(c.down?'down':'up')); })},
+       log(f.p,c.down?'turned a card face down':'turned '+cref(c)+' face up'); })},
     {t:'Counter +1',f:()=>act(()=>{ c.ctr++; })},
     {t:'Counter -1',f:()=>act(()=>{ c.ctr--; })},
     {t:'Clear counters',f:()=>act(()=>{ c.ctr=0; })}];
   if(isHiddenZone(f.z)) items.splice(1,0,{t:c.up?'Turn face down again':'Turn face up (reveal)',
        f:()=>act(()=>{ c.up=!c.up; log(f.p,(c.up?'revealed '+cref(c)+' in ':'hid a card in ')+esc(zlabel(f.z))); })});
   if(c.token) items.push({t:'Remove token',f:()=>act(()=>{ const g=findCard(c.u);
-       if(g){ S.players[g.p].zones[g.z].splice(g.i,1); returnDon(g.p,c); log(g.p,'removed token '+cref(c)); } })});
+       if(g){ removeCard(g); returnDon(g.p,c); log(g.p,'removed token '+cref(c)); } })});
   if(c.att&&c.att.length) items.push({t:'Return attached DON!! ('+c.att.length+')',
        f:()=>act(()=>{ const n=returnDon(f.p,c); log(f.p,'returned '+n+' DON!! from '+cref(c)); })});
+  if(c.id===DON) items.splice(1,0,{t:'Attach to a card...',f:()=>startAttach(c.u)});
+  else {
+    items.splice(1,0,{t:'Attach card to...',f:()=>startAttach(c.u)});
+    if(f.host) items.splice(2,0,{t:'Detach',f:()=>act(()=>move(c.u,f.p,f.z,'top'))});
+    if(c.under&&c.under.length) items.splice(2,0,{t:'Detach all ('+c.under.length+')',
+      f:()=>act(()=>{ const n=c.under.length; S.players[f.p].zones[f.z].push(...c.under.map(x=>(x.tapped=false,x)));
+        c.under=[]; log(f.p,'detached '+n+' card'+(n>1?'s':'')+' from '+cref(c)); })});
+  }
   if(hasBack) items.push({t:'Transform (other face)',f:()=>act(()=>{ c.flip=!c.flip;
        log(f.p,'transformed '+cref(c)); })});
   menu(x,y,items.concat(moveTargets(f.p,u)));
@@ -928,7 +1176,7 @@ function pileMenu(x,y,p,z){
 // ---------------------------------------------------------------- events
 document.addEventListener('click',e=>{ if(!e.target.closest('#menu')) hideMenu(); });
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){ hideMenu(); closeDrawer(); $('#tokModal').classList.remove('on'); }
+  if(e.key==='Escape'){ if(ATTACH!=null) endAttach(); hideMenu(); closeDrawer(); $('#tokModal').classList.remove('on'); }
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!/INPUT|SELECT/.test(e.target.tagName)){
     e.preventDefault(); undo(); }
 });
@@ -955,6 +1203,8 @@ boardsEl.addEventListener('click',e=>{
   }
   const tc=t.closest('.tc'); if(!tc||z==='hand') return;
   const f=findCard(+tc.dataset.u); if(!f) return;
+  if(f.host) return;
+  if(f.c.id===DIE){ act(()=>rollDie(f.c,p)); return; }
   const dt=(zdef(z)||{}).drawTo;
   if(dt){ act(()=>move(f.c.u,p,dt,'top')); return; }
   act(()=>{ f.c.tapped=!f.c.tapped; log(p,(f.c.tapped?'tapped ':'untapped ')+cref(f.c)); });
@@ -996,7 +1246,7 @@ boardsEl.addEventListener('change',e=>{
 let DRAG=null;                     // {u, x, y, el, ghost, moved}
 let SUPPRESS_CLICK=false;
 document.addEventListener('pointerdown',e=>{
-  if(e.button!==0) return;
+  if(e.button!==0 || ATTACH!=null) return;
   const tc=e.target.closest&&e.target.closest('.tc'); if(!tc) return;
   DRAG={u:+tc.dataset.u, x:e.clientX, y:e.clientY, el:tc, ghost:null, moved:false};
 });
@@ -1031,12 +1281,13 @@ document.addEventListener('pointerup',e=>{
   if(f.c.id===DON && onto && +onto.dataset.u!==d.u && zc!=='hand' && !isPile(zc)){
     const t=findCard(+onto.dataset.u);
     if(t && t.c.id!==DON){
-      act(()=>{ S.players[f.p].zones[f.z].splice(f.i,1); f.c.tapped=false;
+      act(()=>{ removeCard(f); f.c.tapped=false;
         (t.c.att=t.c.att||[]).push(f.c);
         log(f.p,'attached DON!! to '+cref(t.c)+' (+'+t.c.att.length+')'); });
       return;
     }
   }
+  if(f.host){ act(()=>move(d.u,p,zc,'top')); return; }   // attached card: detach to the drop zone
   if(f.p===p && f.z===zc){            // same row: drop before the card under it
     const over=under.closest('.tc');
     if(!over||isPile(zc)||+over.dataset.u===d.u) return;
@@ -1090,7 +1341,7 @@ function openTokens(){
   hidePrev();
   const st=L.setup||{};
   $('#tokPlayer').innerHTML=S.players.map((P,i)=>'<option value="'+i+'"'+(i===S.active?' selected':'')+'>'+esc(P.name)+'</option>').join('');
-  const zs=L.zones.filter(z=>z.type!=='pile'&&!z.offtable&&!z.don);
+  const zs=L.zones.filter(z=>z.type!=='pile'&&!z.offtable&&!z.don&&!z.diceOnly);
   const def=st.tokens_to||st.play||zs[0].code;
   $('#tokZone').innerHTML=zs.map(z=>'<option value="'+z.code+'"'+(z.code===def?' selected':'')+'>'+esc(z.label)+'</option>').join('');
   $('#tokSearch').value=''; renderTokens();
@@ -1144,7 +1395,7 @@ __PICKER_JS__
   d.cards.forEach(c=>CARDS[c.id]=c);
   GINFO=(d.games||[]).find(g=>g.code===GAME)||null;
   const q=GAME?('?game='+encodeURIComponent(GAME)):'';
-  $('#navDeck').href='/'+q; $('#navViewer').href='/viewer'+q; $('#navTable').href='/table'+q;
+  $('#navDeck').href='/'+q; $('#navViewer').href='/viewer'+q; $('#navTable').href='/table'+q; $('#navGuide').href='/guide'+q;
   buildGamePicker(d.games, GAME, c=>'/table?game='+encodeURIComponent(c));
   try{ const w=await (await fetch('/api/room/whoami')).json(); IS_GUEST=!!w.guest; }catch(e){}
   if(IS_GUEST){ ['#navDeck','#navViewer','#hostBtn','#gamePick'].forEach(s=>{ const el=$(s); if(el) el.style.display='none'; }); }

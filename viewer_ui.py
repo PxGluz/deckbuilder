@@ -71,7 +71,7 @@ __PICKER_CSS__
 <header>
   __PICKER_HTML__
   <a class="nav" id="navDeck" href="/">Deck Builder</a><a class="nav" id="navMaker" href="/maker">Card Maker</a>
-  <a class="nav on" id="navViewer" href="/viewer">Viewer</a><a class="nav" id="navTable" href="/table">Table</a>
+  <a class="nav on" id="navViewer" href="/viewer">Viewer</a><a class="nav" id="navTable" href="/table">Table</a><a class="nav" id="navGuide" href="/guide">Help</a>
   <input id="q" placeholder="Search name, code, type, effect..." style="width:230px">
   <select id="setSel" style="width:130px"><option value="">All sets</option></select>
   <button id="fltBtn">Filters</button>
@@ -305,7 +305,7 @@ __PICKER_JS__
   const q=GAME?('?game='+encodeURIComponent(GAME)):'';
   $('#navDeck').href='/'+q; $('#navMaker').href='/maker'+q;
   $('#navViewer').href='/viewer'+q;   // the active tab too
-  $('#navTable').href='/table'+q;
+  $('#navTable').href='/table'+q; $('#navGuide').href='/guide'+q;
   if(!d.hasMaker) $('#navMaker').style.display='none';
   buildGamePicker(d.games, GAME, c=>'/viewer?game='+encodeURIComponent(c));
   buildFilters(d.facets||{}); render();
