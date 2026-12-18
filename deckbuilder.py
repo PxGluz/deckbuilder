@@ -26,6 +26,7 @@ Usage
     python deckbuilder.py --export decks/x.json out.pdf   # headless export
 """
 import argparse
+import gzip
 import json
 import math
 import mimetypes
@@ -93,6 +94,22 @@ try:
 except Exception:
     viewer_ui = None
     HAS_VIEWER = False
+
+# optional play table
+try:
+    import tabletop_ui
+    HAS_TABLE = True
+except Exception:
+    tabletop_ui = None
+    HAS_TABLE = False
+
+# online play: rooms, sync, guest limits, Cloudflare tunnel
+try:
+    import online
+    HAS_ONLINE = True
+except Exception:
+    online = None
+    HAS_ONLINE = False
 
 # card games (registry of scrapers, card schemas and deck rules)
 try:
@@ -169,19 +186,59 @@ def card_meta(game):
     return _meta_cache[game.code][1]
 
 
+def _public(m):
+    """Detail fields the browser gets. Keys starting "_" (image URLs, back
+    faces) stay server-side, which keeps a 30k-card payload smaller."""
+    out = {k: v for k, v in m.items() if not k.startswith("_")}
+    if m.get("_back"):                  # the table flips double-faced cards
+        out["back"] = m["_back"]
+    return out
+
+
 def cards_with_meta(game):
-    """scan_cards() plus the normalised detail fields, matched on file stem."""
+    """scan_cards() plus the normalised detail fields, matched on file stem.
+
+    Lazy-image games list every card from metadata, whether or not its image
+    is on disk yet; images found on disk that metadata does not know (custom
+    cards) are added as for any other game.
+    """
     meta = card_meta(game)
     out = []
+    known = set()
+    if game is not None and game.lazy_images:
+        for stem, m in meta.items():
+            out.append(_public(m))
+            known.add(m["id"])
+        out.sort(key=lambda c: (str(c.get("name") or "").lower(), c["id"]))
     for c in scan_cards(game):
-        m = meta.get(os.path.splitext(os.path.basename(c["id"]))[0])
+        if c["id"] in known:
+            continue
+        stem = os.path.splitext(os.path.basename(c["id"]))[0]
+        m = meta.get(stem)
+        if game is not None and game.lazy_images and stem.endswith("_b"):
+            continue                       # a back face, printed with its front
         d = dict(c)
         if m:
-            d.update({k: v for k, v in m.items() if k not in ("id", "set")})
+            d.update({k: v for k, v in _public(m).items() if k not in ("id", "set")})
             if m.get("name"):
                 d["name"] = m["name"]
         out.append(d)
     return out
+
+
+def ensure_image(card_id, game):
+    """Download a lazy game's image on first use. Returns the local path."""
+    p = card_path(card_id, game)
+    if game is not None and game.lazy_images and not os.path.exists(p):
+        game.ensure_image(card_id, card_meta(game))
+    return p
+
+
+def print_faces(card_id, game):
+    """The images one copy of a card prints as: the card, plus the back face
+    of a double-faced card (its metadata lists it under "_back")."""
+    m = card_meta(game).get(os.path.splitext(os.path.basename(card_id))[0]) or {}
+    return [card_id] + ([m["_back"]] if m.get("_back") else [])
 
 
 def facets(cards):
@@ -232,7 +289,13 @@ def thumbnail(card_id, width=220, game=None):
     key = (game.code if game else "", card_id, width)
     if key in _thumbs:
         return _thumbs[key]
-    img = cv2.imread(card_path(card_id, game), cv2.IMREAD_COLOR)
+    try:
+        p = ensure_image(card_id, game)
+    except ValueError:
+        raise
+    except Exception:
+        return None                       # download failed: 404 for now
+    img = cv2.imread(p, cv2.IMREAD_COLOR)
     if img is None:
         return None
     h, w = img.shape[:2]
@@ -277,7 +340,7 @@ def export_pdf(entries, out_path, cut_marks=False, game=None):
     """entries: [(card_id, qty), ...] in layout order."""
     seq = []
     for cid, qty in entries:
-        seq.extend([cid] * max(0, int(qty)))
+        seq.extend(print_faces(cid, game) * max(0, int(qty)))
     if not seq:
         raise ValueError("deck is empty")
 
@@ -296,7 +359,7 @@ def export_pdf(entries, out_path, cut_marks=False, game=None):
                 page.insert_image(rect, xref=xref_cache[cid],
                                   keep_proportion=False)
             else:
-                data = prepare_image(card_path(cid, game))
+                data = prepare_image(ensure_image(cid, game))
                 xr = page.insert_image(rect, stream=data, keep_proportion=False)
                 if isinstance(xr, int) and xr > 0:
                     xref_cache[cid] = xr
@@ -339,8 +402,15 @@ class Handler(BaseHTTPRequestHandler):
             pass
 
     def _send_inner(self, code, body, ctype, extra):
+        # /api/cards for a 30k-card game is ~20 MB of JSON; gzip makes it ~3
+        gz = (len(body) > 8192 and ctype.startswith(("application/json", "text/"))
+              and "gzip" in (self.headers.get("Accept-Encoding") or ""))
+        if gz:
+            body = gzip.compress(body, 5)
         self.send_response(code)
         self.send_header("Content-Type", ctype)
+        if gz:
+            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         for k, v in (extra or {}).items():
@@ -352,12 +422,23 @@ class Handler(BaseHTTPRequestHandler):
         u = urllib.parse.urlparse(self.path)
         path = urllib.parse.unquote(u.path)
 
+        if HAS_ONLINE:
+            if online.blocked(self, "GET", path):
+                return
+            if (path.startswith("/api/room/") or path == "/api/tunnel") \
+                    and online.handle_get(self, path, u.query):
+                return
+
         if HAS_MAKER and (path == "/maker" or path.startswith("/api/maker/")):
             if maker_ui.handle_get(self, path):
                 return
 
         if HAS_VIEWER and path == "/viewer":
             if viewer_ui.handle_get(self, path):
+                return
+
+        if HAS_TABLE and path == "/table":
+            if tabletop_ui.handle_get(self, path):
                 return
 
         if path == "/":
@@ -467,6 +548,9 @@ class Handler(BaseHTTPRequestHandler):
         n = int(self.headers.get("Content-Length", 0))
         raw = self.rfile.read(n) if n else b""
 
+        if HAS_ONLINE and online.blocked(self, "POST", path):
+            return
+
         # delegated before JSON parsing: artwork upload posts raw image bytes
         if HAS_MAKER and path.startswith("/api/maker/"):
             if maker_ui.handle_post(self, path, raw):
@@ -476,6 +560,10 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(raw or b"{}")
         except Exception:
             return self._send(400, json.dumps({"error": "bad json"}))
+
+        if HAS_ONLINE and (path.startswith("/api/room/") or path.startswith("/api/tunnel/")):
+            if online.handle_post(self, path, payload):
+                return
 
         if HAS_LIBRARY and path == "/api/library/refresh":
             ids = payload.get("ids") or None
@@ -575,6 +663,7 @@ aside{position:sticky;top:53px;height:calc(100vh - 53px);overflow:auto;
 .row button{padding:2px 8px;line-height:1.2}
 .hint{color:#7c8698;font-size:12px;margin:8px 0}
 #pages{padding:0 14px 20px}
+#pagerTop{padding-bottom:0}
 /* Preview is scaled 320/612 from the real PDF geometry, so every margin,
    gutter and card size below is the true layout times 0.522876. */
 .pg{margin:14px 0;background:#fff;display:grid;box-sizing:border-box;
@@ -670,7 +759,7 @@ __PICKER_CSS__
 </div></div>
 <header>
   __PICKER_HTML__
-  <a class="nav on" id="navDeck" href="/">Deck Builder</a><a class="nav" id="navMaker" href="/maker">Card Maker</a><a class="nav" id="navViewer" href="/viewer">Viewer</a>
+  <a class="nav on" id="navDeck" href="/">Deck Builder</a><a class="nav" id="navMaker" href="/maker">Card Maker</a><a class="nav" id="navViewer" href="/viewer">Viewer</a><a class="nav" id="navTable" href="/table">Table</a>
   <input id="q" placeholder="Search cards..." style="width:150px">
   <select id="setSel" style="width:130px"><option value="">All sets</option></select>
   <label class="chk"><input type="checkbox" id="showCustom" checked> custom</label>
@@ -699,7 +788,9 @@ __PICKER_CSS__
 </div>
 <main>
   <div>
+    <div id="pagerTop" class="pager"></div>
     <div id="gallery"></div>
+    <div id="more" class="pager"></div>
     <div id="pages"></div>
   </div>
   <aside>
@@ -742,8 +833,19 @@ function card(id){ return byId[id]||{id,colors:[],cat:null}; }
 function iz(){ return (RULES&&RULES.identity)||{label:'Leader',min:1,max:1,copies:1}; }
 function dz(){ return (RULES&&RULES.deck)||{label:'Deck',min:null,max:null,copies:null}; }
 function isIdentity(c){
-  const t=iz().card_type;
+  const z=iz();
+  if(z.card_flag) return !!c[z.card_flag];          // MTG: c.commander
+  const t=z.card_type;
   return t?String(c.cat||'').toUpperCase()===String(t).toUpperCase():false;
+}
+// identity cards that may also go in the main deck (legendary creatures)
+const identAlsoDeck=()=>!!iz().also_in_deck;
+// a further identity card is only allowed when it and every card already
+// chosen carry the zone's pair flag (MTG Partner / Background)
+function pairOk(c){
+  const f=iz().pair_flag;
+  if(!f||!IDENT.length) return true;
+  return !!c[f] && IDENT.every(d=>!!card(d.id)[f]);
 }
 function identCount(){ return IDENT.reduce((a,d)=>a+d.qty,0); }
 function deckCount(){ return DECK.reduce((a,d)=>a+d.qty,0); }
@@ -807,8 +909,16 @@ function ckey(c){ return (RULES&&RULES.copiesBy==='name')
   ? String(c.name||c.id).toLowerCase() : c.id; }
 function copiesUsed(c){
   const k=ckey(c), cz=champZ();
-  const pool=DECK.concat(cz?(SIDE[cz.code]||[]):[]);
+  // an identity that counts toward the deck shares its copy limit too
+  // (a Commander deck may not also run its commander)
+  const pool=DECK.concat(cz?(SIDE[cz.code]||[]):[],
+                         iz().counts_toward_total?IDENT:[]);
   return pool.reduce((a,d)=>a+(ckey(card(d.id))===k?d.qty:0),0);
+}
+// over the per-card copy limit? cards marked unlimited (basic lands,
+// "a deck can have any number of cards named ...") never are
+function overCopies(c,n,limit){
+  return limit!=null && !c.unlimited && copiesUsed(c)+n>limit;
 }
 function signatureCount(){
   return DECK.reduce((a,d)=>a+(card(d.id).signature?d.qty:0),0);
@@ -816,11 +926,12 @@ function signatureCount(){
 // main deck size, including a champion zone that counts toward it
 function deckTotal(){
   const cz=champZ();
-  return deckCount()+((cz&&cz.counts_toward_total)?zcount(cz.code):0);
+  return deckCount()+((cz&&cz.counts_toward_total)?zcount(cz.code):0)
+    +(iz().counts_toward_total?identCount():0);   // Commander: 100 incl. commander
 }
 // which zone a click on this card should fill
 function targetZone(c){
-  if(isIdentity(c)) return 'identity';
+  if(isIdentity(c) && !identAlsoDeck()) return 'identity';
   for(const z of sideZs()) if(catIs(c,z.card_type)) return z.code;
   const rz=runeZ(); if(rz && catIs(c,rz.card_type)) return rz.code;
   const cz=champZ();
@@ -845,7 +956,7 @@ function addZone(code,id,n){
     }
     // the champion shares the main deck's per-name copy limit
     const cz=champZ();
-    if(cz && code===cz.code && dz().copies!=null && copiesUsed(c)+n>dz().copies){
+    if(cz && code===cz.code && overCopies(c,n,dz().copies)){
       say(`At most ${dz().copies} copies of ${c.name}.`); return; }
   }
   const e=arr.find(d=>d.id===id);
@@ -938,6 +1049,11 @@ function addIdentity(id,n){
   if(identCount()+n>(z.max||1)){ say(`At most ${z.max} ${z.label}.`); return; }
   if(copiesLeft(IDENT,z.copies,id)<n){
     say(`Only ${z.copies} copy of a ${z.label} card.`); return; }
+  if(!pairOk(c)){
+    say(`A second ${z.label} needs both cards to have Partner (or Background).`); return; }
+  // it may already sit in the main deck; it moves rather than duplicates
+  if(z.counts_toward_total && DECK.some(d=>ckey(card(d.id))===ckey(c))){
+    DECK=DECK.filter(d=>ckey(card(d.id))!==ckey(c)); }
   if(z.unique_by){
     const key=(c[z.unique_by]||'').toLowerCase();
     if(IDENT.some(d=>d.id!==id && String(card(d.id)[z.unique_by]||'').toLowerCase()===key)){
@@ -960,7 +1076,13 @@ function addIdentity(id,n){
 function add(id,n,toDeck){            // toDeck: "+" on a deck row never reroutes
   const c=card(id);
   if(n>0 && c.legal===false){ say(`${c.name||'That card'} is not legal in this format.`); return; }
-  if(isIdentity(c)) return addIdentity(id,n);
+  // identity cards go to the identity zone -- except where they may also be
+  // played in the deck (Commander), and the identity is already chosen
+  if(isIdentity(c)){
+    const toIdent = n>0 ? (!toDeck && (IDENT_MODE || !identAlsoDeck()))
+                        : (IDENT.some(d=>d.id===id) && !DECK.some(d=>d.id===id));
+    if(toIdent) return addIdentity(id,n);
+  }
   if(n<0){
     // take it out of whichever zone holds it, main deck first
     if(!DECK.some(d=>d.id===id)){
@@ -978,7 +1100,9 @@ function add(id,n,toDeck){            // toDeck: "+" on a deck row never reroute
     if(!signatureOk(c)){ say(`Signature cards must be for ${legendChampion()||'your champion'}.`); return; }
     const z=dz();
     if(z.max!=null && deckTotal()+n>z.max){ say(`${z.label} is limited to ${z.max} cards.`); return; }
-    if(z.copies!=null && copiesUsed(c)+n>z.copies){ say(`At most ${z.copies} copies of a card.`); return; }
+    if(overCopies(c,n,z.copies)){
+      say(z.copies===1?`Singleton: only one ${c.name||'copy'} per deck.`
+                      :`At most ${z.copies} copies of a card.`); return; }
     if(c.signature && RULES.signatureMax!=null && signatureCount()+n>RULES.signatureMax){
       say(`At most ${RULES.signatureMax} Signature cards in total.`); return; }
   }
@@ -1012,8 +1136,8 @@ function visibleCards(){
     // while the identity zone is being filled the gallery offers only those
     // cards; once it is full they drop out and the rest is restricted by the
     // game's rule. "Change" on the panel goes back to the identity list.
-    if(IDENT_MODE){ if(!isIdentity(c)) return false; }
-    else if(isIdentity(c)) return false;
+    if(IDENT_MODE){ if(!isIdentity(c) || !pairOk(c)) return false; }
+    else if(isIdentity(c) && !identAlsoDeck()) return false;
     else if(!fitsDeck(c)) return false;
     if(set){ if(c.set!==set) return false; }
     else if(!showCustom && c.set===CUSTOM_SET) return false;
@@ -1076,18 +1200,46 @@ function buildFilters(fc){
   });
 }
 
+// ---- gallery paging ----
+// The gallery shows one page of PAGE_SIZE cards. It goes back to page 1 only
+// when what it shows changes (search, filters, identity), not when a card is
+// added -- so building a deck never throws you off the page you are on.
+const PAGE_SIZE=120;
+let VIS=[], PAGE_NO=0, VIS_KEY='';
+function galleryKey(){
+  return JSON.stringify([$('#q').value,$('#setSel').value,$('#showCustom').checked,
+    ['#fColor','#fCat','#fAttr','#fRar','#fCost','#fCtr','#fRam','#fType','#fPmin','#fPmax'].map(fv),
+    IDENT_MODE, IDENT.map(d=>d.id)]);
+}
+function cardHtml(c){
+  const q=qty(c.id);
+  return `<div class="card" data-id="${esc(c.id)}">
+    <img loading="lazy" src="${thumb(c.id,220)}">
+    <div class="nm" title="${esc(c.id)}">${esc(c.name||name(c.id))}</div>
+    ${q?`<div class="badge">${q}</div>`:''}</div>`;
+}
+function renderGallery(){
+  const n=Math.max(1,Math.ceil(VIS.length/PAGE_SIZE));
+  PAGE_NO=Math.min(Math.max(0,PAGE_NO),n-1);
+  $('#gallery').innerHTML = VIS.slice(PAGE_NO*PAGE_SIZE,(PAGE_NO+1)*PAGE_SIZE).map(cardHtml).join('')
+    || `<div class="hint">No cards match.</div>`;
+  const ph=pagerHtml(PAGE_NO,VIS.length,PAGE_SIZE);
+  ['#pagerTop','#more'].forEach(s=>{ $(s).innerHTML=ph; });
+}
+function goPage(p){
+  PAGE_NO=p; renderGallery();
+  window.scrollTo(0,0);             // the gallery starts right under the header
+}
 function render(){
   const vis=visibleCards();
+  const key=galleryKey();
+  if(key!==VIS_KEY){ VIS_KEY=key; PAGE_NO=0; }
+  VIS=vis;
   const n=activeFilterCount();
   $('#fltBtn').classList.toggle('active',n>0);
   $('#fltBtn').innerHTML='Filters'+(n?`<span id="fltCount">(${n})</span>`:'');
   const fs=$('#fStat'); if(fs) fs.textContent=`${vis.length} of ${CARDS.length} cards`;
-  $('#gallery').innerHTML = vis
-    .map(c=>{const q=qty(c.id);return `<div class="card" data-id="${esc(c.id)}">
-      <img loading="lazy" src="${thumb(c.id,220)}">
-      <div class="nm" title="${esc(c.id)}">${esc(c.name)}</div>
-      ${q?`<div class="badge">${q}</div>`:''}</div>`}).join('')
-    || `<div class="hint">No images found in the data folder yet.</div>`;
+  renderGallery();
 
   $('#deck').innerHTML = DECK.map(d=>`<div class="row" data-id="${esc(d.id)}">
       <span class="t" title="${esc(d.id)}">${esc(card(d.id).name||name(d.id))}</span>
@@ -1103,7 +1255,7 @@ function render(){
         <span class="tag" style="margin:0">${esc(z.label)}</span></span>
       <button data-identdrop="${esc(d.id)}">Remove</button></div>`).join('');
   $('#leaderSlot').innerHTML = IDENT.length
-    ? slots+`<div class="tag" style="margin-top:6px">${esc(z.label)} ${identCount()}/${z.min}
+    ? slots+`<div class="tag" style="margin-top:6px">${esc(z.label)} ${identCount()}/${z.max!=null&&z.max!==z.min?z.min+'-'+z.max:z.min}
          ${dots?'&middot; '+dots:''}
          ${identityFull()?'<button data-identedit="1" style="margin-left:6px">Change</button>':''}</div>`
     : `<div class="none">Pick ${z.min} ${esc(z.label)} card(s) to start.
@@ -1227,6 +1379,7 @@ $('#zones').addEventListener('input',e=>{
 const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const name=id=>id.split('/').pop().replace(/\.[^.]+$/,'');
 
+wirePager([$('#pagerTop'),$('#more')],goPage);
 $('#gallery').addEventListener('click',e=>{
   const c=e.target.closest('.card'); if(c) add(c.dataset.id,1);});
 $('#gallery').addEventListener('contextmenu',e=>{
@@ -1448,6 +1601,7 @@ __PICKER_JS__
   // the Card Maker is One Piece only, so never hand it another game
   $('#navMaker').href='/maker'+(d.hasMaker?q:'');
   $('#navViewer').href='/viewer'+q;
+  $('#navTable').href='/table'+q;
   if(!d.hasMaker) $('#navMaker').style.display='none';
   buildFilters(d.facets||{});
   const keep=$('#setSel').value;

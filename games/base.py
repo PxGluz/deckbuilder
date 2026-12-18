@@ -38,7 +38,16 @@ class Zone:
     copies: Optional[int] = None
     unique_by: Optional[str] = None
     card_type: Optional[str] = None       # matched against the card's "cat"
+    # alternatively, a card field that must be truthy (MTG "commander": any
+    # legendary creature, or a card whose text says it can be your commander)
+    card_flag: Optional[str] = None
     counts_toward_total: bool = True
+    # identity zone only: its cards may also be played in the main deck
+    # (a legendary creature can be in the 99 as well as be the commander)
+    also_in_deck: bool = False
+    # identity zone only: with more than one card, all of them must have this
+    # field truthy (MTG partners / backgrounds)
+    pair_flag: Optional[str] = None
 
 
 @dataclass
@@ -86,6 +95,11 @@ class Game:
     # color, cat, attr, rarity, cost, counter, ram, type, power
     labels: dict = field(default_factory=dict)
     color_hex: dict = field(default_factory=dict)
+    # Libraries too big to download whole (MTG: ~30k cards). The card list
+    # comes from metadata alone, and ensure_image(card_id) downloads a card's
+    # image the first time anything (thumbnail, preview, PDF) needs it.
+    lazy_images: bool = False
+    ensure_image: Optional[Callable] = None
     # Filled in by each game module:
     fetch: Optional[Callable] = None          # (progress, force) -> dict
     list_sets: Optional[Callable] = None

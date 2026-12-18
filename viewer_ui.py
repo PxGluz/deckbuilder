@@ -71,7 +71,7 @@ __PICKER_CSS__
 <header>
   __PICKER_HTML__
   <a class="nav" id="navDeck" href="/">Deck Builder</a><a class="nav" id="navMaker" href="/maker">Card Maker</a>
-  <a class="nav on" id="navViewer" href="/viewer">Viewer</a>
+  <a class="nav on" id="navViewer" href="/viewer">Viewer</a><a class="nav" id="navTable" href="/table">Table</a>
   <input id="q" placeholder="Search name, code, type, effect..." style="width:230px">
   <select id="setSel" style="width:130px"><option value="">All sets</option></select>
   <button id="fltBtn">Filters</button>
@@ -104,7 +104,8 @@ __PICKER_CSS__
   <div class="f"><label>&nbsp;</label><button id="fClear">Clear</button></div>
 </div>
 <main>
-  <div id="grid"></div>
+  <div><div id="pagerTop" class="pager"></div><div id="grid"></div>
+    <div id="pagerBot" class="pager"></div></div>
   <aside id="detail"><div class="hint">Click a card to see its details.
     Use &larr; and &rarr; to step through the results.</div></aside>
 </main>
@@ -166,23 +167,40 @@ function filtered(){
   return out;
 }
 
+// one page of PAGE_SIZE cards at a time; data-i stays the index into VIS so
+// the arrow keys can step across page boundaries
+const PAGE_SIZE=120;
+let PAGE_NO=0;
 function render(){
   VIS=filtered();
+  PAGE_NO=0;
   const n=activeCount();
   $('#fltBtn').classList.toggle('active',n>0);
   $('#fltBtn').textContent='Filters'+(n?' ('+n+')':'');
   $('#stat').textContent=VIS.length+' of '+CARDS.length+' cards';
   const w=fv('#sizeSel');
   $('#grid').style.gridTemplateColumns='repeat(auto-fill,minmax('+w+'px,1fr))';
-  $('#grid').innerHTML=VIS.map((c,i)=>
-    '<div class="c'+(i===SEL?' sel':'')+'" data-i="'+i+'">'
-    +'<img loading="lazy" src="'+thumb(c.id,220)+'">'
-    +'<div class="nm" title="'+esc(c.id)+'">'+esc(c.name||c.id)+'</div></div>').join('')
-    || '<div class="hint">Nothing matches these filters.</div>';
+  renderPage();
 }
+function renderPage(){
+  const n=Math.max(1,Math.ceil(VIS.length/PAGE_SIZE));
+  PAGE_NO=Math.min(Math.max(0,PAGE_NO),n-1);
+  const from=PAGE_NO*PAGE_SIZE;
+  $('#grid').innerHTML=VIS.slice(from,from+PAGE_SIZE).map((c,k)=>{
+    const i=from+k;
+    return '<div class="c'+(i===SEL?' sel':'')+'" data-i="'+i+'">'
+      +'<img loading="lazy" src="'+thumb(c.id,220)+'">'
+      +'<div class="nm" title="'+esc(c.id)+'">'+esc(c.name||c.id)+'</div></div>';
+  }).join('') || '<div class="hint">Nothing matches these filters.</div>';
+  const ph=pagerHtml(PAGE_NO,VIS.length,PAGE_SIZE);
+  $('#pagerTop').innerHTML=ph; $('#pagerBot').innerHTML=ph;
+}
+function goPage(p){ PAGE_NO=p; renderPage(); window.scrollTo(0,0); }
 
 function show(i){
   if(i<0||i>=VIS.length) return;
+  const pg=Math.floor(i/PAGE_SIZE);
+  if(pg!==PAGE_NO){ PAGE_NO=pg; SEL=i; renderPage(); }
   SEL=i; const c=VIS[i];
   document.querySelectorAll('#grid .c').forEach(e=>
     e.classList.toggle('sel',+e.dataset.i===i));
@@ -214,6 +232,7 @@ function show(i){
   if(el) el.scrollIntoView({block:'nearest'});
 }
 
+wirePager([$('#pagerTop'),$('#pagerBot')],goPage);
 $('#grid').addEventListener('click',e=>{
   const c=e.target.closest('.c'); if(c) show(+c.dataset.i);});
 $('#q').addEventListener('input',()=>{clearTimeout(qTimer);
@@ -286,6 +305,7 @@ __PICKER_JS__
   const q=GAME?('?game='+encodeURIComponent(GAME)):'';
   $('#navDeck').href='/'+q; $('#navMaker').href='/maker'+q;
   $('#navViewer').href='/viewer'+q;   // the active tab too
+  $('#navTable').href='/table'+q;
   if(!d.hasMaker) $('#navMaker').style.display='none';
   buildGamePicker(d.games, GAME, c=>'/viewer?game='+encodeURIComponent(c));
   buildFilters(d.facets||{}); render();

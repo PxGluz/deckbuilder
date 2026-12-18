@@ -182,15 +182,41 @@ def _clean(t):
     return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _html.unescape(t))).strip()
 
 
+SERIES_TTL = 6 * 3600       # re-read the set list from the site this often
+_SERIES_SELECT = re.compile(r'<select[^>]*name="series"[^>]*>(.*?)</select>', re.S)
+
+
+def _stale(stamp):
+    try:
+        t = datetime.fromisoformat(stamp)
+    except (TypeError, ValueError):
+        return True
+    return (datetime.now(timezone.utc) - t).total_seconds() > SERIES_TTL
+
+
 def list_series(force=False):
-    """All sets the site offers, newest first. Cached in the state file."""
+    """All sets the site offers, newest first.
+
+    Cached in the state file, but only for SERIES_TTL: new sets (OP18, a new
+    starter deck...) appear on the site without notice, and a list cached
+    forever never showed them. If the site can't be reached, the cached list
+    is used.
+    """
     st = load_state()
-    if st.get("series_list") and not force:
+    if st.get("series_list") and not force and not _stale(st.get("series_list_fetched")):
         return st["series_list"]
-    page = _get(LIST_URL)
+    try:
+        page = _get(LIST_URL)
+    except Exception:
+        if st.get("series_list"):
+            return st["series_list"]
+        raise
+    # only the set picker: the page's cost/power range dropdowns are <option>s
+    # with numeric values too, and would otherwise show up as sets "0", "1000"
+    m = _SERIES_SELECT.search(page)
     out = []
     seen = set()
-    for sid, label in _OPT_RE.findall(page):
+    for sid, label in _OPT_RE.findall(m.group(1) if m else page):
         if sid in seen:
             continue
         seen.add(sid)

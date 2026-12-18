@@ -28,6 +28,19 @@ work) and it is picked up automatically. None are bundled.
 | `onepiece` | One Piece TCG | en.onepiece-cardgame.com (HTML) | ~4800 |
 | `cyberpunk` | Cyberpunk TCG | api.netdeck.gg (JSON API) | 151 |
 | `riftbound` | Riftbound | content.publishing.riotgames.com (the gallery's JSON API) | ~1400 |
+| `mtg` | Magic: The Gathering (Commander) | Scryfall "Oracle Cards" bulk file | ~32 700 |
+
+Magic is too big to download whole, so its library is built from card data
+alone (`lazy_images`). Each image is fetched from Scryfall's CDN the first time a
+thumbnail, preview or PDF needs it, and kept in `data/mtg/cards/`. **Refresh
+libraries** re-downloads the daily bulk file (~25 MB). It holds one record per
+card, on its most recent recognisable printing, so there are no reprint
+duplicates. Double-faced cards print their back face right after the front.
+
+Every gallery (deck builder and viewer, all games) shows **120 cards per
+page**, with first / prev / page number / next / last controls above and
+below. Changing the search or filters goes back to page 1; adding cards to the
+deck does not. In the viewer, the arrow keys step across page boundaries.
 
 Each game lives in one file under `games/`, declaring its scraper, how its
 card records map onto the common schema, and its deck rules. Everything else
@@ -40,6 +53,9 @@ games/base.py        Zone + Game dataclasses, the common card record
 games/onepiece.py    scraper orchestration + One Piece rules
 games/cyberpunk.py   netdeck API scraper + Cyberpunk rules
 games/riftbound.py   Riot content API scraper + Riftbound rules
+tabletop_ui.py       the /table play table and its per-game layouts
+online.py            online rooms, live sync, guest limits, Cloudflare tunnel
+games/mtg.py         Scryfall bulk data + on-demand images + Commander rules
 games/__init__.py    registry, shared fetch runner, per-game metadata
 ```
 
@@ -75,7 +91,18 @@ you click becomes the Chosen Champion (further copies go to the main deck).
 Battlefield and rune cards go to their own zones. The rune panel starts at an
 even split. A slider sets the ratio, and each domain has a dropdown for which
 rune printing gets printed. Battlefields are rotated to portrait on download
-so they print in the same 3×3 grid. Signature cards are not limited or
+so they print in the same 3×3 grid.
+
+Magic (Commander): pick a commander. Only legendary creatures, cards that say
+"can be your commander", and Backgrounds are offered. **Change** adds a second
+commander when both have Partner, Friends forever, Choose a Background or
+Doctor's companion. The deck is **100 cards including the commander(s)**,
+singleton by name. Basic lands and "a deck can have any number of cards named
+…" cards are unlimited. Every card's colour identity must be within the
+commanders'. Banned cards are rejected. Other legendary creatures can still
+go in the 99.
+
+Riftbound signature cards are not limited or
 tied to the Legend's champion (set `signature_max` in `games/riftbound.py` to
 turn that rule on).
 
@@ -95,6 +122,88 @@ opens its details instead of adding it to anything.
 - **&larr;** and **&rarr;** step through the current results
 
 Read-only: it reuses `/api/cards` and `/thumb`, and holds no state of its own.
+
+## Table
+
+`/table` (the **Table** tab) is a manual play table for any game: the app
+holds the cards and zones, and the players apply the rules, like on a real
+table. Nothing is enforced.
+
+- Pick a **layout** in the header. Each game has its own (One Piece, Cyberpunk,
+  Riftbound, Commander) and every game also gets **Generic**. Layouts are data
+  in `LAYOUTS` in `tabletop_ui.py`: zones, where they sit (CSS grid areas),
+  which are face-down piles, trackers, and how a deck is laid out on Start.
+- Each of the two players picks a saved deck and presses **Start**: identity
+  cards go to their zone, extra zones (Chosen Champion, battlefields, rune
+  deck) to theirs, the deck is shuffled, One Piece life cards are dealt from
+  the Leader's life value, and the opening hand is drawn. **Mulligan**
+  reshuffles the hand and redraws.
+- **Drag** cards between zones (a pile gives its top card). **Click** a
+  face-down pile to draw, an open pile to browse it, a card on the table to
+  tap / rest it; **double-click** a hand card to play it.
+- **Right-click** for the rest: flip face down, counters, transform
+  (double-faced Magic cards), move to the top or bottom of a deck, give to the
+  other player; on piles: draw X, shuffle, look at the top X, search, reveal.
+- One Piece: life cards sit face down in an overlapping column down the left,
+  so you can count them at a glance; click one to take it into your hand. DON!!
+  are real cards: 10 in the DON!! deck beside the DON!! area (click the deck to
+  bring one out), click one to rest it, and drag one onto your Leader or a
+  Character to attach it. Attached DON!! come back rested on that player's
+  next turn (**Next turn** / **Refresh active**), and also when the card leaves
+  the field. The Field shows n / 5.
+- Riftbound: Start picks one of your 3 battlefields at random for the
+  Battlefield slot (the other two stay off the table). Battlefields lie
+  sideways, and so does their hover preview. Units fighting there go in **At
+  battlefield**, the rest in **Base**. Runes have their own row under the hand,
+  like DON!!: click the rune deck to channel one, click a rune to exhaust it.
+- **Spawn token** (games with token cards, i.e. Riftbound) opens a picker:
+  choose the player, zone and how many. Tokens are marked TOKEN and disappear
+  when they leave the table. Only tokens in Riot's card gallery are listed
+  (Gold, Recruit, Sprite, Bird, Buff, Reflection, Baron Pit...).
+- The top board is mirrored: rows in reverse order and the hand at the far
+  edge, so both players' front rows meet in the middle. Hovering a card name
+  in the log previews it.
+- Trackers per player (life, points, poison...), turn counter that
+  untaps the new active player, coin, d6, a move log and **Ctrl+Z** undo.
+  **Show hands** hides one player's hand for hot-seat play.
+- The table is kept in the browser (localStorage, one per game), so a reload
+  or server restart doesn't lose a game in progress.
+
+## Playing online
+
+The Table can be played with a friend over the internet. Your PC stays the
+server, holding the card images, decks and the game; your friend only needs a
+browser.
+
+1. Install Cloudflare's free `cloudflared` once (PowerShell), then restart
+   the app:
+
+   ```powershell
+   winget install --id Cloudflare.cloudflared
+   ```
+
+2. On the Table, press **Host online game**. The app starts a Cloudflare
+   quick tunnel and shows a link like
+   `https://some-random-words.trycloudflare.com/table?game=riftbound&room=K7QX2M`.
+   Send it to your friend.
+3. Your friend opens the link and becomes Player 2. Each of you sees your own
+   board at the bottom. Pick a deck on your board, or use **Upload deck** to
+   load a deck file (`decks/<name>.json` from their own copy of this app), and
+   press **Start**.
+
+- Moves appear on the other screen right away. If you both change the same
+  board at the same moment, the second move is dropped and that player is
+  asked to redo it; moves on different boards are merged.
+- **Undo** only takes back your own moves since your opponent last moved.
+- Honour system: both browsers receive the whole table. Your opponent's hand
+  is drawn as card backs, but could be read in the browser's developer tools.
+- Guests (anyone coming through the link) can only use the Table, card
+  images, the deck list and Upload deck. They can't open the deck builder,
+  save, delete, export or refresh libraries.
+- The link lasts while the app runs; a new one is made after a restart.
+  Quick tunnels are Cloudflare's free testing service, without an uptime
+  guarantee. A third player who opens the link watches.
+- `online.py` holds the rooms, sync and tunnel; nothing is saved to disk.
 
 ## Layout fidelity
 

@@ -36,14 +36,17 @@ from .base import CACHE_DIR, Game, Zone, safe, blank_card
 # measured as translucent yet cleaned 25% darker than its own surroundings. It
 # has its own map now. OP04 and ST13 look similar on the numbers but no map
 # produced an acceptable result for them, so they keep their watermark.
-CLEANABLE_SETS = frozenset([
-    "EB01", "EB02", "EB03", "EB04",
-    "OP06", "OP07", "OP08", "OP09", "OP10", "OP11", "OP12",
-    "OP13", "OP14", "OP15", "OP16", "OP17",
-    "PRB01", "PRB02",
-    "ST11", "ST12", "ST14", "ST15", "ST16", "ST17", "ST18", "ST19", "ST20",
-    "ST21", "ST22", "ST23", "ST24", "ST25", "ST26", "ST27", "ST28", "ST29",
-    "ST30", "ST31", "ST32", "ST33", "ST34", "ST35", "ST36",
+#
+# Sets are cleanable unless listed here. Every set since OP06 / ST11 uses the
+# same translucent lettering, so a set released after this list was written
+# (OP18, EB05, ST37...) gets the common map, the one OP17 uses.
+# clean_card_glyph's own safety check still refuses any card whose result
+# would come out damaged, so a set that changed its lettering keeps its
+# watermark rather than being ruined. If one does, list it here.
+NOT_CLEANABLE_SETS = frozenset([
+    "OP01", "OP02", "OP03", "OP04", "OP05", "P",
+    "ST01", "ST02", "ST03", "ST04", "ST05", "ST06", "ST07", "ST08", "ST09",
+    "ST10", "ST13",
 ])
 
 # sets whose lettering needs its own map rather than the common one
@@ -59,7 +62,8 @@ def _alpha(cset=None):
 
 def can_clean(cset):
     """Whether this set's SAMPLE overlay is the removable kind."""
-    return safe(str(cset or "")).upper() in CLEANABLE_SETS
+    s = safe(str(cset or "")).upper()
+    return bool(s) and s != "CUSTOM" and s not in NOT_CLEANABLE_SETS
 
 
 def _cleaned_path(game):

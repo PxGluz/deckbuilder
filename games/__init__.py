@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 
 from .base import CACHE_DIR, CUSTOM_SET, DATA_DIR, LOOSE_SET, Game, Zone, safe  # noqa: F401
 
-_MODULES = ["onepiece", "cyberpunk", "riftbound"]
+_MODULES = ["onepiece", "cyberpunk", "riftbound", "mtg"]
 
 GAMES = {}
 for _name in _MODULES:

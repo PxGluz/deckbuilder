@@ -1,0 +1,11 @@
+{
+ "series": {
+  "oracle": {
+   "label": "Scryfall Oracle Cards (one printing per card)",
+   "fetched": "2026-12-17T23:21:10+00:00",
+   "cards": 32735,
+   "meta": 32735,
+   "source": "2026-12-17T22:02:03.506+00:00"
+  }
+ }
+}

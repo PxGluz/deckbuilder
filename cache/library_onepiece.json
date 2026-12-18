@@ -866,7 +866,7 @@
     "ST19",
     "ST21"
    ],
-   "meta": 374
+   "meta": 376
   },
   "569801": {
    "label": "Other Product Card",
@@ -906,7 +906,39 @@
     "ST17",
     "ST21"
    ],
-   "meta": 177
+   "meta": 196
+  },
+  "569205": {
+   "label": "EXTRA BOOSTER -ONE PIECE HEROINES EDITION vol.2- [EB-05]",
+   "meta": 96,
+   "fetched": "2026-12-17T23:36:10+00:00",
+   "cards": 96,
+   "new": 96,
+   "failed": 0
+  },
+  "569118": {
+   "label": "BOOSTER PACK -THE DOMINANCE OF GOD- [OP-18]",
+   "meta": 159,
+   "fetched": "2026-12-17T23:38:00+00:00",
+   "cards": 159,
+   "new": 159,
+   "failed": 0
+  },
+  "569038": {
+   "label": "STARTER DECK -Baroque Works- [ST-38]",
+   "meta": 17,
+   "fetched": "2026-12-17T23:38:13+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0
+  },
+  "569037": {
+   "label": "STARTER DECK -The Desert Princess and the Pirates- [ST-37]",
+   "meta": 17,
+   "fetched": "2026-12-17T23:38:27+00:00",
+   "cards": 17,
+   "new": 17,
+   "failed": 0
   }
  },
  "series_list": [

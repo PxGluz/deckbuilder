@@ -12,6 +12,11 @@ logo instead and it is picked up automatically.
 """
 
 PICKER_CSS = """
+.pager{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;
+  padding:8px 14px;color:#7c8698;font-size:13px}
+.pager button{padding:3px 10px}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager input{width:62px;padding:3px 6px;text-align:center}
 .gp{position:relative;margin:0 6px 0 0}
 .gp-btn{display:flex;align-items:center;gap:8px;background:#232833;
   border:1px solid #333a47;border-radius:8px;padding:5px 9px 5px 6px;cursor:pointer}
@@ -47,6 +52,28 @@ PICKER_HTML = """<div class="gp" id="gamePick">
 # applyFilterLabels renames the shared filter slots to the game's own terms
 # (Riftbound's "cost" is Energy, its "colour" is Domain, ...).
 PICKER_JS = """
+// ---- shared pager: the gallery shows one page of cards at a time ----
+// pagerHtml draws the bar; wirePager hooks clicks/typing on any number of
+// bars to go(page) with a 0-based page number.
+function pagerHtml(page,total,size){
+  if(total<=size) return total?`<span>${total} card${total===1?'':'s'}</span>`:'';
+  const n=Math.ceil(total/size), a=page*size+1, b=Math.min(total,(page+1)*size);
+  const dis=c=>c?'':' disabled';
+  return `<button data-pg="0"${dis(page>0)} title="First page">&laquo;</button>`
+    +`<button data-pg="${page-1}"${dis(page>0)}>&lsaquo; Prev</button>`
+    +`<span>Page <input type="number" class="pgnum" min="1" max="${n}" value="${page+1}"> of ${n}</span>`
+    +`<button data-pg="${page+1}"${dis(page<n-1)}>Next &rsaquo;</button>`
+    +`<button data-pg="${n-1}"${dis(page<n-1)} title="Last page">&raquo;</button>`
+    +`<span>&middot; cards ${a}&ndash;${b} of ${total}</span>`;
+}
+function wirePager(els,go){
+  els.forEach(el=>{
+    el.addEventListener('click',e=>{
+      const b=e.target.closest('button[data-pg]'); if(b&&!b.disabled) go(+b.dataset.pg); });
+    el.addEventListener('change',e=>{
+      if(e.target.classList.contains('pgnum')) go((+e.target.value||1)-1); });
+  });
+}
 const FILTER_SLOTS={'#fColor':'color','#fCat':'cat','#fAttr':'attr','#fRar':'rarity',
   '#fCost':'cost','#fCtr':'counter','#fRam':'ram','#fType':'type',
   '#fPmin':['power',' min'],'#fPmax':['power',' max']};

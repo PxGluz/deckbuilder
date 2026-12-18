@@ -22,7 +22,7 @@ This walks the source as a small state machine rather than counting quotes:
 import re
 import sys
 
-DEFAULT = ["deckbuilder.py", "maker_ui.py", "viewer_ui.py"]
+DEFAULT = ["deckbuilder.py", "maker_ui.py", "viewer_ui.py", "tabletop_ui.py"]
 
 NL = chr(10)
 BACKSLASH = chr(92)
