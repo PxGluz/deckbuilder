@@ -1,5 +1,8 @@
 # Proxy Deck Builder + Custom Card Maker
 
+On Windows: double-click **`setup.bat`** once, then **`run.bat`** to start the
+app. By hand (see [Requirements](#requirements)):
+
 ```bash
 python deckbuilder.py
 ```
@@ -442,6 +445,23 @@ recorded in `cache/cleaned_<game>.json`, because un-blending is **not**
 idempotent — running it twice over-corrects and visibly washes the card out.
 
 ## Requirements
+
+`setup.bat` does all of this for you:
+
+- finds Python 3.10 or newer (offers to install 3.12 with winget if missing)
+- creates a private `.venv` folder in the project and installs the packages
+  there, so your other Python installs are left alone
+- offers to install `cloudflared`, needed only to host online games
+
+It asks before installing Python or cloudflared, and is safe to run again to
+repair or finish a setup. It doesn't download any cards: use **Refresh
+libraries** in the app for that.
+
+`run.bat` starts the app from that `.venv` and opens the browser; close its
+window to stop the app. It runs setup first if needed, and if the app is already
+running it just opens the page. Options are passed on: `run.bat --port 9000`.
+
+By hand:
 
 ```bash
 pip install pymupdf opencv-python numpy pillow psd-tools aggdraw

@@ -1,0 +1,7 @@
+# Needed by the deck builder, viewer and table.
+# The Card Maker also uses psd-tools and aggdraw; setup.bat installs those
+# separately, because the rest of the app runs without them.
+pymupdf
+opencv-python
+numpy
+pillow
